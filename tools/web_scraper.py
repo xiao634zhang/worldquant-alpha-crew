@@ -5,9 +5,17 @@
 
 import time
 import random
+import json
 from typing import Dict, Any, List, Optional
 import requests
 from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from webdriver_manager.chrome import ChromeDriverManager
 from utils.logger import setup_logger
 from utils.config_loader import get_config
 
@@ -112,13 +120,31 @@ class EastmoneyScraper(WebScraper):
         self,
         industry: Optional[str] = None,
         page: int = 1,
-        limit: int = 10
+        limit: int = 10,
+        use_selenium: bool = False
     ) -> List[Dict[str, Any]]:
         """
         获取研报列表
 
         Args:
             industry: 行业（可选）
+            page: 页码
+            limit: 数量限制
+            use_selenium: 是否使用Selenium（模拟浏览器）
+
+        Returns:
+            研报列表
+        """
+        if use_selenium:
+            return self._get_report_list_selenium(page, limit)
+        else:
+            return self._get_report_list_requests(page, limit)
+
+    def _get_report_list_requests(self, page: int = 1, limit: int = 10) -> List[Dict[str, Any]]:
+        """
+        使用requests获取研报列表（原始方法）
+
+        Args:
             page: 页码
             limit: 数量限制
 
@@ -128,7 +154,7 @@ class EastmoneyScraper(WebScraper):
         url = f"{self.base_url}/stock.jshtml"
         
         try:
-            self.logger.info(f"获取研报列表，页码: {page}")
+            self.logger.info(f"获取研报列表（requests方法），页码: {page}")
 
             # 发送请求
             response = requests.get(
@@ -146,6 +172,66 @@ class EastmoneyScraper(WebScraper):
 
         except Exception as e:
             self.logger.error(f"获取研报列表失败: {str(e)}")
+            import traceback
+            traceback.print_exc()
+            return []
+
+    def _get_report_list_selenium(self, page: int = 1, limit: int = 10) -> List[Dict[str, Any]]:
+        """
+        使用Selenium（模拟浏览器）获取研报列表
+
+        Args:
+            page: 页码
+            limit: 数量限制
+
+        Returns:
+            研报列表
+        """
+        try:
+            self.logger.info(f"获取研报列表（Selenium方法），页码: {page}")
+
+            # 配置Chrome选项
+            chrome_options = Options()
+            chrome_options.add_argument('--headless')  # 无头模式
+            chrome_options.add_argument('--no-sandbox')
+            chrome_options.add_argument('--disable-dev-shm-usage')
+            chrome_options.add_argument('--disable-gpu')
+            chrome_options.add_argument('--window-size=1920,1080')
+            chrome_options.add_argument(f'--user-agent={self.user_agent}')
+
+            # 初始化WebDriver
+            service = Service(ChromeDriverManager().install())
+            driver = webdriver.Chrome(service=service, options=chrome_options)
+
+            try:
+                # 访问页面
+                url = f"{self.base_url}/stock.jshtml"
+                self.logger.info(f"访问URL: {url}")
+                driver.get(url)
+
+                # 等待页面加载完成
+                WebDriverWait(driver, 30).until(
+                    EC.presence_of_element_located((By.TAG_NAME, "body"))
+                )
+
+                # 等待JavaScript执行完成（等待initdata_stock变量出现）
+                self.logger.info("等待JavaScript加载...")
+                time.sleep(5)  # 给JavaScript额外时间执行
+
+                # 获取页面HTML
+                html_content = driver.page_source
+
+                # 从HTML中提取initdata_stock变量
+                reports = self._extract_initdata_from_html(html_content, limit)
+
+                self.logger.info(f"成功获取 {len(reports)} 篇研报")
+                return reports
+
+            finally:
+                driver.quit()
+
+        except Exception as e:
+            self.logger.error(f"获取研报列表失败（Selenium方法）: {str(e)}")
             import traceback
             traceback.print_exc()
             return []
