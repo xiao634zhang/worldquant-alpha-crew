@@ -1,0 +1,41 @@
+# Alpha因子研究与回测系统配置文件
+
+# WordQuant平台配置
+wordquant:
+  api_key: "YOUR_API_KEY"
+  base_url: "https://api.wordquant.com"
+  timeout: 30
+  retry_times: 3
+  retry_delay: 2
+
+# AI模型配置
+ai:
+  api_key: "YOUR_DEEPSEEK_KEY"
+  model: "deepseek-chat"
+  temperature: 0.1
+  max_tokens: 2000
+  timeout: 30
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/alpha_research.log"
+  max_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+# 研报爬取配置
+crawler:
+  timeout: 30
+  retry_times: 3
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  delay_between_requests: 2
+
+# 回测配置
+backtest:
+  default_universe: "all"
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  frequency: "daily"
+  benchmark: "000300.SH"

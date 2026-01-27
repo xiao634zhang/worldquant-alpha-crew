@@ -1,0 +1,50 @@
+# Alpha因子研究与回测系统依赖包
+
+# 核心框架
+crewai>=0.1.0
+crewai-tools>=0.0.1
+
+# AI模型集成
+openai>=1.0.0  # DeepSeek API兼容OpenAI格式
+
+# 配置管理
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# 日志系统
+colorlog>=6.7.0
+
+# HTTP请求
+requests>=2.31.0
+httpx>=0.24.0
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+
+# 数据验证
+pydantic>=2.0.0
+
+# 测试框架
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+
+# 代码质量
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.5.0
+
+# 类型提示
+typing-extensions>=4.7.0
+
+# 异步支持
+aiohttp>=3.8.0
+asyncio>=3.4.3
+
+# 网页爬虫（可选）
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 时间处理
+python-dateutil>=2.8.2

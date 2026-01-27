@@ -1,0 +1,10 @@
+2026-01-27 12:22:27 - ResearchCrawler - INFO - 智能体 ResearchCrawler 初始化成功
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 研报爬取智能体初始化完成
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 开始执行研报爬取任务
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 使用传入的研报文本，长度: 110 字符
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 成功获取研报，长度: 110 字符
+2026-01-27 12:22:27 - ResearchCrawler - INFO - 智能体 ResearchCrawler 初始化成功
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 研报爬取智能体初始化完成
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 开始执行研报爬取任务
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 从文件加载研报: test_report.txt
+2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 成功获取研报，长度: 62 字符
