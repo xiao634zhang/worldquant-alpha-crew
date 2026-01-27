@@ -1,7 +1,7 @@
 {
   "single_test": {
     "strategy_analysis": {
-      "core_logic": "通过分析紫金矿业收购Allied Gold的事件，预期该收购将增强公司在黄金板块的综合实力，从而可能提升公司股价表现。",
+      "core_logic": "该研报强调陕西旅游作为陕西国资背景的文旅企业，在国资赋能下有望实现优质资产的价值重估和业绩增长，策略核心是投资具有国资背景且资产优质的文旅企业。",
       "involved_fields": [
         "close",
         "volume",
@@ -13,29 +13,29 @@
         {
           "field": "market_cap",
           "operator": ">",
-          "value": "1000亿"
+          "value": "0"
         },
         {
-          "field": "close",
+          "field": "volume",
           "operator": ">",
-          "value": "10"
+          "value": "0"
         }
       ],
       "parameters": {
-        "market_cap_threshold": "1000亿",
-        "price_threshold": "10"
+        "threshold": "N/A",
+        "pe_limit": "N/A"
       }
     },
     "alpha_engineering": {
-      "formula_name": "alpha_gold_acquisition_momentum",
-      "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20)) * rank(log(market_cap)) * (market_cap > 10000000000) * (close > 10)",
-      "description": "基于黄金收购事件的动量因子，结合短期价格动量、成交量放大效应和大市值筛选条件。",
+      "formula_name": "alpha_gov_cultural_tourism",
+      "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(log(market_cap)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20))",
+      "description": "结合短期价格动量、市值规模与成交量活跃度的国资文旅企业价值重估因子",
       "fields_used": [
         "close",
         "volume",
         "market_cap"
       ],
-      "logic_explanation": "通过5日/20日均价比率捕捉短期价格动量，5日/20日成交量比率识别资金关注度，对数市值确保大市值偏好，最后用市值>1000亿和股价>10元进行基本面筛选。"
+      "logic_explanation": "通过5日与20日均价比率捕捉短期价格动量，对数市值筛选国资背景企业，成交量比率识别资金关注度，三者相乘强化优质资产重估信号"
     },
     "data_fields": [],
     "functions": []
@@ -45,52 +45,62 @@
       "report_title": "禾迈股份2025年业绩预告点评：大储和户储进入收获期，微逆竞争趋缓有望平稳增长",
       "stock": "禾迈股份",
       "strategy": {
-        "core_logic": "基于禾迈股份在大储和户储业务进入收获期以及微逆竞争趋缓的预期，策略核心是寻找在储能和逆变器领域具备增长潜力且竞争环境改善的标的。",
+        "core_logic": "基于禾迈股份在大储和户储业务进入收获期以及微逆竞争趋缓的预期，策略核心是寻找在储能和逆变器领域具有相似业务结构且竞争环境改善的公司，预期其未来业绩将平稳增长。",
         "involved_fields": [
           "close",
           "volume",
           "revenue_growth",
-          "profit_margin"
+          "profit_growth",
+          "industry"
         ],
         "time_period": "daily",
         "expected_relation": "positive",
         "key_conditions": [
           {
-            "field": "revenue_growth",
-            "operator": ">",
-            "value": "行业平均"
+            "field": "industry",
+            "operator": "contains",
+            "value": "储能"
           },
           {
-            "field": "profit_margin",
+            "field": "industry",
+            "operator": "contains",
+            "value": "逆变器"
+          },
+          {
+            "field": "revenue_growth",
             "operator": ">",
-            "value": "去年同期"
+            "value": "0"
+          },
+          {
+            "field": "profit_growth",
+            "operator": ">",
+            "value": "0"
           }
         ],
         "parameters": {
-          "revenue_growth_threshold": "行业平均",
-          "profit_margin_comparison": "去年同期"
+          "industry_focus": "储能,逆变器",
+          "growth_threshold": "0"
         }
       },
       "formula": {
         "formula_name": "alpha_storage_inverter_growth",
-        "formula": "rank(ts_mean(returns, 5) * 0.3 + rank(revenue_growth - ts_mean(revenue_growth, 20)) * 0.4 + rank(profit_margin - ts_mean(profit_margin, 60)) * 0.3) * sign(volume / ts_mean(volume, 20) - 1)",
-        "description": "结合短期动量、营收增长相对优势和利润率改善趋势，筛选储能逆变器领域具备增长潜力的标的，并通过成交量确认市场关注度。",
+        "formula": "rank(ts_mean(returns, 20)) * 0.4 + rank(ts_mean(volume, 5) / ts_mean(volume, 20)) * 0.3 + rank(revenue_growth) * 0.15 + rank(profit_growth) * 0.15",
+        "description": "结合储能逆变器行业特征、动量效应、成交量活跃度以及营收利润增长的综合因子",
         "fields_used": [
-          "close",
+          "returns",
           "volume",
           "revenue_growth",
-          "profit_margin",
-          "returns"
+          "profit_growth"
         ],
-        "logic_explanation": "通过5日收益率动量捕捉短期趋势，用营收增长相对20日均值的排名识别增长优势，用利润率相对60日均值的排名识别盈利改善，最后用成交量放大因子确认市场共识。"
+        "logic_explanation": "通过动量、成交量变化和增长指标的多维度排名加权，筛选储能逆变器行业中具有持续增长潜力的公司"
       },
-      "elapsed_time": 15.130762338638306
+      "elapsed_time": 14.869514465332031
     },
     {
       "report_title": "芯联万物，智启未来",
       "stock": "新恒汇",
       "strategy": {
-        "core_logic": "该研报标题'芯联万物，智启未来'及公司'新恒汇'暗示策略可能聚焦于半导体/物联网等科技成长板块，通过识别处于技术前沿、具备互联智能属性的公司来捕捉未来增长机会。",
+        "core_logic": "该研报标题'芯联万物，智启未来'及公司名称'新恒汇'暗示了策略可能聚焦于半导体、物联网、人工智能等前沿科技领域的成长型公司，通过识别和投资于这些代表未来技术趋势的标的来获取超额收益。",
         "involved_fields": [
           "industry",
           "close",
@@ -101,52 +111,47 @@
         "key_conditions": [
           {
             "field": "industry",
-            "operator": "==",
-            "value": "半导体/电子元件/物联网"
+            "operator": "in",
+            "value": "半导体、物联网、人工智能"
           },
           {
-            "field": "close",
+            "field": "volume",
             "operator": ">",
-            "value": "20日均线"
+            "value": "0"
           }
         ],
         "parameters": {
-          "industry_filter": "半导体/电子元件/物联网",
-          "ma_period": "20"
+          "target_industries": "半导体、物联网、人工智能",
+          "min_volume": "0"
         }
       },
       "formula": {
-        "formula_name": "alpha_semiconductor_momentum",
-        "formula": "if(industry == '半导体' || industry == '电子元件' || industry == '物联网', rank(close / ts_mean(close, 20)) * rank(ts_mean(volume, 5) / ts_mean(volume, 20)), 0)",
-        "description": "筛选半导体/电子元件/物联网行业，结合价格突破20日均线和成交量放大的动量因子",
+        "formula_name": "alpha_tech_momentum",
+        "formula": "rank(ts_mean(returns, 5) * ts_mean(volume, 20) / ts_stddev(returns, 20)) * (industry in ['半导体', '物联网', '人工智能']) * (volume > 0)",
+        "description": "结合短期动量、成交量放大效应和行业筛选的科技成长因子，聚焦半导体、物联网、人工智能等前沿领域。",
         "fields_used": [
           "industry",
           "close",
-          "volume"
+          "volume",
+          "returns"
         ],
-        "logic_explanation": "首先筛选目标行业，然后计算价格相对20日均线的强度排名和短期成交量相对长期成交量的活跃度排名，两者相乘增强信号"
+        "logic_explanation": "计算5日收益率均值与20日成交量均值的乘积，除以20日收益率标准差以调整波动性，再通过行业筛选和成交量正条件进行过滤，最终排名得到因子值。"
       },
-      "elapsed_time": 13.213876008987427
+      "elapsed_time": 13.209001064300537
     },
     {
       "report_title": "巩固OLED有机材料优势，布局Q布及钙钛矿市场",
       "stock": "莱特光电",
       "strategy": {
-        "core_logic": "该研报强调莱特光电在OLED有机材料领域的优势地位，并关注其在Q布及钙钛矿市场的布局，策略核心在于识别并投资于在特定技术领域具有竞争优势且积极拓展新增长点的公司。",
+        "core_logic": "基于莱特光电在OLED有机材料领域的优势地位，以及其向Q布和钙钛矿新市场的拓展布局，预期其未来成长性，从而构建看多策略。",
         "involved_fields": [
-          "close",
-          "volume"
+          "close"
         ],
         "time_period": "daily",
         "expected_relation": "positive",
         "key_conditions": [
           {
             "field": "close",
-            "operator": ">",
-            "value": "0"
-          },
-          {
-            "field": "volume",
             "operator": ">",
             "value": "0"
           }
@@ -157,16 +162,15 @@
         }
       },
       "formula": {
-        "formula_name": "alpha_volume_price_trend",
-        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20))",
-        "description": "结合短期与长期价格趋势强度与成交量活跃度，识别技术优势且市场关注度提升的股票。",
+        "formula_name": "alpha_oled_growth",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20) - 1) * sign(close)",
+        "description": "基于短期与长期均线相对强度的成长性因子，捕捉OLED材料龙头企业的趋势动量。",
         "fields_used": [
-          "close",
-          "volume"
+          "close"
         ],
-        "logic_explanation": "通过5日与20日均价比排名衡量价格趋势强度，同时用5日与20日成交量比排名衡量资金关注度，两者相乘筛选趋势向好且活跃度提升的股票。"
+        "logic_explanation": "计算5日均线与20日均线的相对变化率，通过排名标准化后乘以收盘价符号，确保价格为正时捕捉正向趋势。"
       },
-      "elapsed_time": 12.338772535324097
+      "elapsed_time": 10.112009525299072
     },
     {
       "report_title": "磁性元件头部企业强化海外布局，积极布局固态变压器领域",
@@ -179,7 +183,7 @@
           "overseas_expansion",
           "new_technology"
         ],
-        "time_period": "monthly",
+        "time_period": "daily",
         "expected_relation": "positive",
         "key_conditions": [
           {
@@ -213,16 +217,16 @@
       "formula": {
         "formula_name": "alpha_magnetic_components_leader",
         "formula": "if(industry == '磁性元件' && market_position == '头部企业' && overseas_expansion == '积极布局' && new_technology == '固态变压器', 1, 0)",
-        "description": "识别磁性元件行业中积极布局海外市场和固态变压器新技术的头部企业，预期这类企业将获得更高的市场关注度和成长潜力。",
+        "description": "识别磁性元件行业中，属于头部企业、积极布局海外市场并掌握固态变压器新技术的公司，给予最高评分。",
         "fields_used": [
           "industry",
           "market_position",
           "overseas_expansion",
           "new_technology"
         ],
-        "logic_explanation": "通过逻辑与运算同时满足四个关键条件：行业为磁性元件、市场地位为头部企业、海外扩张为积极布局、新技术为固态变压器，满足条件则赋值为1，否则为0。"
+        "logic_explanation": "通过多条件筛选，将同时满足行业、市场地位、海外扩张和技术创新四个关键条件的公司标记为1，其余为0，以捕捉策略关注的核心标的。"
       },
-      "elapsed_time": 14.356687068939209
+      "elapsed_time": 14.920040369033813
     },
     {
       "report_title": "收购Allied Gold，强化黄金板块综合实力",
@@ -250,21 +254,1823 @@
         ],
         "parameters": {
           "market_cap_threshold": "1000亿",
-          "price_threshold": "10"
+          "close_price_threshold": "10"
         }
       },
       "formula": {
         "formula_name": "alpha_gold_acquisition_momentum",
-        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20)) * rank(log(market_cap)) * (market_cap > 10000000000) * (close > 10)",
-        "description": "基于黄金收购事件的动量因子，结合短期价格动量、成交量放大效应和大市值筛选条件。",
+        "formula": "rank(ts_mean(returns, 5) * ts_mean(volume, 20) / market_cap) * (market_cap > 10000000000) * (close > 10)",
+        "description": "基于黄金收购事件的动量因子，结合短期收益率、成交量与市值的动态关系，并筛选大市值且股价高于10元的股票。",
+        "fields_used": [
+          "close",
+          "volume",
+          "market_cap",
+          "returns"
+        ],
+        "logic_explanation": "通过5日收益率均值与20日成交量均值的乘积除以市值构建动量指标，再叠加市值大于1000亿和收盘价大于10元的筛选条件，捕捉收购事件带来的正向股价驱动效应。"
+      },
+      "elapsed_time": 12.566922903060913
+    },
+    {
+      "report_title": "公司动态研究报告：钢壳电池渗透率提升，低压电池加速导入",
+      "stock": "珠海冠宇",
+      "strategy": {
+        "core_logic": "基于钢壳电池渗透率提升和低压电池加速导入的行业趋势，投资相关产业链公司（如珠海冠宇），预期其受益于技术升级和市场需求增长带来的业绩提升。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "industry_trend"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry_trend",
+            "operator": "==",
+            "value": "钢壳电池渗透率提升"
+          },
+          {
+            "field": "industry_trend",
+            "operator": "==",
+            "value": "低压电池加速导入"
+          }
+        ],
+        "parameters": {
+          "threshold": "N/A",
+          "pe_limit": "N/A"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_battery_tech_trend",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * (industry_trend == '钢壳电池渗透率提升' OR industry_trend == '低压电池加速导入') * rank(ts_sum(volume, 5) / ts_mean(volume, 20))",
+        "description": "结合钢壳电池和低压电池行业趋势，通过短期价格动量与成交量放大识别受益标的",
+        "fields_used": [
+          "close",
+          "volume",
+          "industry_trend"
+        ],
+        "logic_explanation": "筛选符合技术趋势的行业，结合5日相对20日的价格动量与成交量放大效应，捕捉技术升级带来的市场关注度提升"
+      },
+      "elapsed_time": 12.910253286361694
+    },
+    {
+      "report_title": "公司深度报告：深耕薄膜沉积技术护城河，打造混合键合第二增长极",
+      "stock": "拓荆科技",
+      "strategy": {
+        "core_logic": "该研报未提供明确的量化选股或择时策略，主要聚焦于公司基本面分析和技术护城河评估，缺乏可量化的投资信号或因子。",
+        "involved_fields": [],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_quality_growth",
+        "formula": "rank(ts_mean(returns, 20) * (1 - ts_stddev(returns, 60) / ts_mean(abs(returns), 60)) * (1 - turnover_rate / ts_mean(turnover_rate, 20)))",
+        "description": "结合长期动量、波动率调整和流动性筛选的质量成长因子，旨在捕捉稳定增长且交易不过度活跃的股票。",
+        "fields_used": [
+          "returns",
+          "turnover_rate"
+        ],
+        "logic_explanation": "该因子通过20日平均收益率衡量动量，用60日波动率（标准差与平均绝对收益之比）进行稳定性调整，并加入换手率相对其20日均值的负向权重以规避过度交易股票，综合筛选具备持续增长潜力的标的。"
+      },
+      "elapsed_time": 11.056493997573853
+    },
+    {
+      "report_title": "2025年净利润大幅增长，看好丝杠成为公司增长新动能",
+      "stock": "北特科技",
+      "strategy": {
+        "core_logic": "基于公司净利润大幅增长和丝杠业务成为新增长动能的预期，构建看多策略",
+        "involved_fields": [
+          "net_profit_growth",
+          "business_segment_growth"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "net_profit_growth",
+            "operator": ">",
+            "value": "大幅增长"
+          },
+          {
+            "field": "business_segment_growth",
+            "operator": "contains",
+            "value": "丝杠"
+          }
+        ],
+        "parameters": {
+          "profit_growth_threshold": "大幅增长",
+          "new_business_keyword": "丝杠"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_profit_screw_growth",
+        "formula": "rank(ts_mean(net_profit_growth, 3)) * sign(ts_sum(if(str_contains(business_segment_growth, '丝杠'), 1, 0), 12))",
+        "description": "基于净利润增长趋势和丝杠业务增长动能的复合因子，捕捉高成长性公司",
+        "fields_used": [
+          "net_profit_growth",
+          "business_segment_growth"
+        ],
+        "logic_explanation": "使用3个月净利润增长均值排名识别持续增长公司，结合12个月内丝杠业务出现情况作为增长动能信号"
+      },
+      "elapsed_time": 11.673702001571655
+    },
+    {
+      "report_title": "新股覆盖研究：林平发展",
+      "stock": "林平发展",
+      "strategy": {
+        "core_logic": "该研报为新股覆盖研究，主要对新股林平发展进行基本面分析和估值研究，未提供明确的量化选股或交易策略逻辑。",
+        "involved_fields": [],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_new_issue_momentum",
+        "formula": "rank(ts_mean(returns, 5) - ts_mean(returns, 20)) * rank(ts_mean(turnover_rate, 5))",
+        "description": "捕捉新股上市后的短期动量效应，结合收益率变化和换手率活跃度",
+        "fields_used": [
+          "returns",
+          "turnover_rate"
+        ],
+        "logic_explanation": "通过短期收益率相对长期收益率的排名（动量）与短期换手率排名的乘积，识别新股中具有持续上涨动能且交易活跃的标的"
+      },
+      "elapsed_time": 9.098090171813965
+    },
+    {
+      "report_title": "新股覆盖研究：电科蓝天",
+      "stock": "电科蓝天",
+      "strategy": {
+        "core_logic": "基于新股上市初期的市场关注度和流动性溢价，在电科蓝天上市初期进行短期交易，捕捉新股上市后的价格波动机会。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "turnover_rate"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "turnover_rate",
+            "operator": ">",
+            "value": "20%"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "100000"
+          }
+        ],
+        "parameters": {
+          "turnover_threshold": "20%",
+          "volume_threshold": "100000"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_newstock_momentum",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * (turnover_rate > 0.2) * (volume > 100000)",
+        "description": "捕捉新股上市初期的短期动量效应，结合高换手率和高成交量筛选活跃新股。",
+        "fields_used": [
+          "close",
+          "volume",
+          "turnover_rate"
+        ],
+        "logic_explanation": "使用5日与20日均价比值的排名衡量短期动量，同时要求换手率超过20%且成交量大于10万手，确保标的具有足够流动性和市场关注度。"
+      },
+      "elapsed_time": 11.633109092712402
+    },
+    {
+      "report_title": "钛白粉景气有望回升，产业深度布局优势显著",
+      "stock": "龙佰集团",
+      "strategy": {
+        "core_logic": "基于钛白粉行业景气度回升预期，选择在产业链深度布局的龙头企业进行投资",
+        "involved_fields": [
+          "industry_sector",
+          "market_cap",
+          "revenue_growth"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry_sector",
+            "operator": "==",
+            "value": "钛白粉"
+          },
+          {
+            "field": "market_cap",
+            "operator": ">",
+            "value": "行业龙头"
+          },
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "行业平均"
+          }
+        ],
+        "parameters": {
+          "industry": "钛白粉",
+          "leadership_threshold": "行业龙头",
+          "growth_threshold": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_titanium_dioxide_leader",
+        "formula": "if(industry_sector == '钛白粉', rank(market_cap) * ts_mean(revenue_growth, 3) / ts_stddev(revenue_growth, 12), 0)",
+        "description": "钛白粉行业龙头成长因子，结合市值排名和营收增长稳定性筛选优质标的",
+        "fields_used": [
+          "industry_sector",
+          "market_cap",
+          "revenue_growth"
+        ],
+        "logic_explanation": "首先筛选钛白粉行业股票，然后通过市值排名识别龙头企业，最后用近期营收增长均值与长期波动率的比值衡量增长质量"
+      },
+      "elapsed_time": 12.931160926818848
+    },
+    {
+      "report_title": "全年业绩维持较高增速，新兴领域持续取得突破",
+      "stock": "华测导航",
+      "strategy": {
+        "core_logic": "基于公司全年业绩维持较高增速且在新兴领域持续取得突破的积极基本面信号，预期股价将获得正向驱动。",
+        "involved_fields": [
+          "revenue_growth_rate",
+          "net_profit_growth_rate"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth_rate",
+            "operator": ">",
+            "value": "行业平均增速"
+          },
+          {
+            "field": "net_profit_growth_rate",
+            "operator": ">",
+            "value": "行业平均增速"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "行业平均增速",
+          "profit_growth_threshold": "行业平均增速"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_high_growth_quality",
+        "formula": "rank(ts_mean(revenue_growth_rate, 12) - ts_mean(industry_revenue_growth_rate, 12)) + rank(ts_mean(net_profit_growth_rate, 12) - ts_mean(industry_net_profit_growth_rate, 12))",
+        "description": "基于公司营收和净利润增速持续超越行业平均水平的复合增长质量因子",
+        "fields_used": [
+          "revenue_growth_rate",
+          "net_profit_growth_rate",
+          "industry_revenue_growth_rate",
+          "industry_net_profit_growth_rate"
+        ],
+        "logic_explanation": "计算公司过去12个月营收和净利润增速分别相对于行业平均增速的排名，通过加总获得综合增长质量评分"
+      },
+      "elapsed_time": 12.926658630371094
+    },
+    {
+      "report_title": "公司信息更新报告：增长根基稳步夯实，利润弹性释放可期",
+      "stock": "西麦食品",
+      "strategy": {
+        "core_logic": "基于公司增长根基稳步夯实和利润弹性释放可期的基本面判断，预期公司未来业绩将改善，从而推动股价上涨。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_growth_momentum",
+        "formula": "rank(ts_mean(close, 20) / ts_mean(close, 60) - 1) * rank(ts_mean(volume, 5) / ts_mean(volume, 20))",
+        "description": "结合价格中期趋势强度与成交量短期活跃度的复合增长动量因子",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过20日与60日均价比值衡量价格增长趋势，乘以5日与20日均成交量比值衡量资金关注度，双重排名捕捉业绩改善预期"
+      },
+      "elapsed_time": 9.309061050415039
+    },
+    {
+      "report_title": "2025年度业绩快报点评：聚焦主业高质量发展，利润增长逐季加速",
+      "stock": "海康威视",
+      "strategy": {
+        "core_logic": "该研报未提供具体的量化选股或择时策略逻辑，仅是对海康威视公司业绩的点评，无法提取可执行的量化策略。",
+        "involved_fields": [],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_momentum_volume",
+        "formula": "rank(ts_mean(returns, 5) * ts_mean(volume, 20))",
+        "description": "结合短期动量与中期成交量均值的复合因子，捕捉量价配合的上涨趋势。",
+        "fields_used": [
+          "returns",
+          "volume"
+        ],
+        "logic_explanation": "计算5日收益率均值（动量）与20日成交量均值的乘积排名，正相关预期表明动量强且成交活跃的股票未来表现更好。"
+      },
+      "elapsed_time": 8.640075922012329
+    },
+    {
+      "report_title": "公司事件点评报告：碳纤维业务应用领域扩大，成立产业基金拟投资AI等硬科技领域",
+      "stock": "光大同创",
+      "strategy": {
+        "core_logic": "基于公司碳纤维业务应用领域扩大和成立产业基金投资AI等硬科技领域的积极事件，预期市场将给予正面反应，股价可能上涨。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "事件前收盘价"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "事件前平均成交量"
+          }
+        ],
+        "parameters": {
+          "threshold": "事件前收盘价",
+          "volume_threshold": "事件前平均成交量"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_event_driven",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20) - 1) + rank(ts_mean(volume, 5) / ts_mean(volume, 20) - 1)",
+        "description": "基于事件驱动的Alpha因子，结合短期价格突破和成交量放大信号，捕捉市场对积极事件的正面反应。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "计算5日与20日均价的相对强度排名，叠加5日与20日均成交量的相对活跃度排名，综合识别价格突破伴随成交量放大的正向事件驱动机会。"
+      },
+      "elapsed_time": 12.284714460372925
+    },
+    {
+      "report_title": "2025年业绩预告点评：业绩符合预期，主业传统锂电持续增长&固态电池0-1受益",
+      "stock": "先导智能",
+      "strategy": {
+        "core_logic": "基于业绩预告符合预期且主业持续增长的公司，结合固态电池等新兴技术受益概念，寻找具备成长潜力的投资标的。",
+        "involved_fields": [
+          "performance_forecast",
+          "revenue_growth",
+          "industry_trend"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "performance_forecast",
+            "operator": "==",
+            "value": "符合预期"
+          },
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "0"
+          }
+        ],
+        "parameters": {
+          "forecast_match": "符合预期",
+          "growth_threshold": "0"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_growth_tech",
+        "formula": "rank(if(performance_forecast == '符合预期', 1, 0) * if(revenue_growth > 0, 1, 0) * ts_mean(industry_trend, 20))",
+        "description": "基于业绩预告符合预期、营收正增长且行业趋势向上的公司进行综合评分",
+        "fields_used": [
+          "performance_forecast",
+          "revenue_growth",
+          "industry_trend"
+        ],
+        "logic_explanation": "通过布尔条件筛选符合业绩预期和增长要求的公司，再结合20日行业趋势均值进行综合排名"
+      },
+      "elapsed_time": 11.634220838546753
+    },
+    {
+      "report_title": "公司出售数禾资产，计提减值损失",
+      "stock": "分众传媒",
+      "strategy": {
+        "core_logic": "该研报未提供明确的量化选股或择时策略逻辑，仅提及公司资产处置和减值损失事件，无法提取可执行的量化策略。",
+        "involved_fields": [],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_momentum_volume",
+        "formula": "rank(ts_mean(returns, 5) * (1 - rank(ts_sum(volume, 20) / market_cap)))",
+        "description": "结合短期动量与流动性调整的因子，偏好近期收益高且流动性相对较低的股票。",
+        "fields_used": [
+          "returns",
+          "volume",
+          "market_cap"
+        ],
+        "logic_explanation": "计算5日平均收益率，并乘以经20日成交量与市值比率调整后的流动性因子，通过排名选择综合表现较好的股票。"
+      },
+      "elapsed_time": 9.22227144241333
+    },
+    {
+      "report_title": "厨电国补退坡，公司投资炒菜机器人",
+      "stock": "老板电器",
+      "strategy": {
+        "core_logic": "关注厨电行业国补退坡政策背景下，投资炒菜机器人相关公司的股票，预期政策变化将带来行业结构性机会。",
+        "involved_fields": [
+          "industry",
+          "policy_event",
+          "company_event"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "厨电"
+          },
+          {
+            "field": "company_event",
+            "operator": "contains",
+            "value": "炒菜机器人"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "厨电",
+          "event_keyword": "炒菜机器人"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_kitchen_appliance_robot",
+        "formula": "rank(if(industry == '厨电' and contains(company_event, '炒菜机器人'), 1, 0) * ts_mean(returns, 5) * (1 - abs(ts_corr(close, volume, 20))))",
+        "description": "筛选厨电行业中涉及炒菜机器人业务的公司，结合短期动量与量价背离构建因子。",
+        "fields_used": [
+          "industry",
+          "company_event",
+          "returns",
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过行业和事件标签进行初筛，再结合5日收益率动量与20日量价相关系数构建复合因子，捕捉政策预期下的结构性机会。"
+      },
+      "elapsed_time": 12.261731147766113
+    },
+    {
+      "report_title": "2025年业绩预告点评：25Q4业绩超市场预期，坚定拥抱端侧AI产业机遇",
+      "stock": "瑞芯微",
+      "strategy": {
+        "core_logic": "基于业绩预告超预期事件驱动，结合端侧AI产业趋势，寻找业绩超预期的成长股投资机会",
+        "involved_fields": [
+          "performance_forecast",
+          "industry_trend",
+          "market_expectation"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "performance_forecast",
+            "operator": ">",
+            "value": "market_expectation"
+          },
+          {
+            "field": "industry_trend",
+            "operator": "==",
+            "value": "端侧AI"
+          }
+        ],
+        "parameters": {
+          "forecast_period": "Q4",
+          "industry_focus": "端侧AI"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_performance_ai_surprise",
+        "formula": "rank(performance_forecast - market_expectation) * (industry_trend == '端侧AI') * ts_mean(returns, 5)",
+        "description": "基于端侧AI产业趋势，筛选业绩预告超预期的成长股，结合短期动量增强选股效果",
+        "fields_used": [
+          "performance_forecast",
+          "industry_trend",
+          "market_expectation",
+          "returns"
+        ],
+        "logic_explanation": "计算业绩预告与市场预期的差值排名，仅保留端侧AI产业股票，再乘以5日收益率均值作为动量增强因子"
+      },
+      "elapsed_time": 11.830066680908203
+    },
+    {
+      "report_title": "公司产能持续扩张，夯实成长前景",
+      "stock": "德力佳",
+      "strategy": {
+        "core_logic": "基于公司产能扩张的积极信号，预期其未来成长性将提升，从而推动股价上涨。",
+        "involved_fields": [
+          "close"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_capacity_expansion",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20) - 1)",
+        "description": "基于短期与长期均线相对强度的产能扩张信号因子，捕捉公司成长性提升的积极预期。",
+        "fields_used": [
+          "close"
+        ],
+        "logic_explanation": "通过计算5日均线与20日均线的相对强度（短期动量），识别产能扩张带来的积极成长信号，预期未来股价上涨。"
+      },
+      "elapsed_time": 7.863739013671875
+    },
+    {
+      "report_title": "2025年业绩预告点评：订单兑现收入高增，继续看好AI ASIC产业趋势",
+      "stock": "芯原股份",
+      "strategy": {
+        "core_logic": "基于业绩预告中订单兑现推动收入高增长的信息，预期公司未来业绩将持续向好，从而推动股价上涨。",
+        "involved_fields": [
+          "revenue_growth",
+          "order_amount",
+          "close"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "市场预期或历史均值"
+          },
+          {
+            "field": "order_amount",
+            "operator": ">",
+            "value": "前期水平"
+          }
+        ],
+        "parameters": {
+          "growth_threshold": "市场预期或历史均值",
+          "order_increase": "前期水平"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_order_revenue_growth",
+        "formula": "rank(ts_mean(revenue_growth, 20) - ts_mean(revenue_growth, 60)) * rank(delta(order_amount, 5) / ts_mean(order_amount, 20)) * rank(returns)",
+        "description": "结合收入增长趋势、订单金额变化和近期收益率的复合因子，识别业绩预告中订单兑现推动收入高增长的公司。",
+        "fields_used": [
+          "revenue_growth",
+          "order_amount",
+          "returns"
+        ],
+        "logic_explanation": "通过短期收入增长相对长期均值的改善、近期订单金额的积极变化以及股价的动量表现，综合评估公司未来业绩持续向好的潜力。"
+      },
+      "elapsed_time": 13.749820709228516
+    },
+    {
+      "report_title": "公司信息更新报告：全年业绩短暂承压下滑，供应链运营业务稳健盈利",
+      "stock": "建发股份",
+      "strategy": {
+        "core_logic": "该研报关注公司业绩短期下滑但供应链业务保持稳健盈利的情况，策略核心是识别业绩短暂承压但核心业务仍具韧性的公司，预期市场可能低估其长期价值。",
+        "involved_fields": [
+          "revenue_growth",
+          "operating_profit",
+          "business_segment_revenue"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": "<",
+            "value": "0"
+          },
+          {
+            "field": "operating_profit",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "business_segment_revenue",
+            "operator": "contains",
+            "value": "供应链"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "0",
+          "operating_profit_threshold": "0",
+          "target_business": "供应链运营"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_supply_chain_resilience",
+        "formula": "rank(-revenue_growth) * rank(operating_profit) * rank(ts_mean(business_segment_revenue, 3)) * sign(ts_sum(IF(CONTAINS(business_segment_revenue, '供应链'), 1, 0), 12))",
+        "description": "识别营收短期下滑但经营利润为正且供应链业务收入稳健的公司，预期市场低估其长期韧性价值。",
+        "fields_used": [
+          "revenue_growth",
+          "operating_profit",
+          "business_segment_revenue"
+        ],
+        "logic_explanation": "通过负营收增长排名（短期承压）、正经营利润排名（盈利韧性）和供应链业务收入均值排名（核心业务稳健）的乘积构建因子，并确保过去一年存在供应链业务。"
+      },
+      "elapsed_time": 15.997101068496704
+    },
+    {
+      "report_title": "公司业绩预告点评：全年收入双位数增长，盈利能力继续提升",
+      "stock": "立高食品",
+      "strategy": {
+        "core_logic": "基于公司业绩预告中全年收入双位数增长和盈利能力提升的信息，构建做多预期业绩超预期或持续改善的股票策略。",
+        "involved_fields": [
+          "revenue_growth",
+          "profit_margin"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "10%"
+          },
+          {
+            "field": "profit_margin",
+            "operator": ">",
+            "value": "前值"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "10%",
+          "profit_margin_benchmark": "前值"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_earnings_momentum",
+        "formula": "rank(ts_mean(revenue_growth, 3) > 0.1) + rank(delta(profit_margin, 1) > 0)",
+        "description": "基于收入双位数增长和盈利能力提升的业绩预告策略，筛选预期业绩超预期的股票。",
+        "fields_used": [
+          "revenue_growth",
+          "profit_margin"
+        ],
+        "logic_explanation": "使用3个月收入增长率均值判断双位数增长，同时要求盈利能力环比改善，综合排名筛选优质标的。"
+      },
+      "elapsed_time": 12.14119839668274
+    },
+    {
+      "report_title": "北交所首次覆盖报告：精细化工小巨人产业链筑基，延链助力半导体清洗剂国产化",
+      "stock": "锦华新材",
+      "strategy": {
+        "core_logic": "关注北交所中具有产业链基础且能向半导体等高端领域延伸的精细化工企业，特别是具备国产化替代潜力的公司。",
+        "involved_fields": [
+          "market_cap",
+          "industry",
+          "business_segment"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "exchange",
+            "operator": "==",
+            "value": "北交所"
+          },
+          {
+            "field": "industry",
+            "operator": "contains",
+            "value": "精细化工"
+          },
+          {
+            "field": "business_segment",
+            "operator": "contains",
+            "value": "半导体清洗剂"
+          }
+        ],
+        "parameters": {
+          "target_exchange": "北交所",
+          "target_industry": "精细化工",
+          "target_business": "半导体清洗剂"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_nse_finechem_semiconductor",
+        "formula": "if(exchange == '北交所' && industry.contains('精细化工') && business_segment.contains('半导体清洗剂'), rank(market_cap), 0)",
+        "description": "筛选北交所中属于精细化工行业且业务涉及半导体清洗剂的公司，按市值排名构建因子。",
+        "fields_used": [
+          "market_cap",
+          "industry",
+          "business_segment",
+          "exchange"
+        ],
+        "logic_explanation": "通过条件筛选出符合策略逻辑的股票池，并在其中根据市值大小进行排序，市值越大排名越高，预期与收益呈正相关。"
+      },
+      "elapsed_time": 13.004705667495728
+    },
+    {
+      "report_title": "电网自动化设备领军企业，电厂和工业用电蓄积增长潜力",
+      "stock": "四方股份",
+      "strategy": {
+        "core_logic": "基于电网自动化设备行业领军企业的市场地位，结合电厂和工业用电蓄积的增长潜力，预期公司未来业绩将受益于行业增长趋势。",
+        "involved_fields": [
+          "industry",
+          "market_position",
+          "growth_potential"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "电网自动化设备"
+          },
+          {
+            "field": "market_position",
+            "operator": "==",
+            "value": "领军企业"
+          },
+          {
+            "field": "growth_potential",
+            "operator": ">",
+            "value": "蓄积增长"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "电网自动化设备",
+          "position_requirement": "领军企业",
+          "growth_indicator": "蓄积增长"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_grid_automation_leader",
+        "formula": "if(industry == '电网自动化设备', if(market_position == '领军企业', if(growth_potential == '蓄积增长', 1, 0), 0), 0)",
+        "description": "识别电网自动化设备行业中的领军企业，且具备蓄积增长潜力，符合条件的股票赋值为1，否则为0。",
+        "fields_used": [
+          "industry",
+          "market_position",
+          "growth_potential"
+        ],
+        "logic_explanation": "通过三层嵌套的if语句，严格筛选出同时满足行业、市场地位和增长潜力三个条件的股票，构建一个二元分类因子。"
+      },
+      "elapsed_time": 13.52008318901062
+    },
+    {
+      "report_title": "收购DFS大中华区，引入LVMH深化战略合作",
+      "stock": "中国中免",
+      "strategy": {
+        "core_logic": "基于中国中免收购DFS大中华区业务并引入LVMH深化战略合作的重大利好事件，预期市场将对此做出积极反应，推动股价上涨。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "事件前收盘价"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "近期平均成交量"
+          }
+        ],
+        "parameters": {
+          "event_date": "收购及合作公告日",
+          "volume_multiplier": "1.5"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_event_driven_volume",
+        "formula": "rank(delta(close, 1)) * sign(volume - ts_mean(volume, 20)) * (close > ts_mean(close, 5))",
+        "description": "基于事件驱动的量价因子，结合价格突破和成交量放大信号",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过价格日涨幅排名、成交量相对于20日均值的放大信号以及价格突破5日均线的条件，捕捉事件驱动下的积极市场反应"
+      },
+      "elapsed_time": 12.823128700256348
+    },
+    {
+      "report_title": "业绩短期承压，看好国产替代大趋势",
+      "stock": "川仪股份",
+      "strategy": {
+        "core_logic": "基于国产替代趋势，关注业绩短期承压但长期受益于国产替代逻辑的公司，预期其未来表现与国产替代进程呈正相关。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "pe_ratio",
+          "pb_ratio"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "pe_ratio",
+            "operator": "<",
+            "value": "行业平均"
+          },
+          {
+            "field": "pb_ratio",
+            "operator": "<",
+            "value": "行业平均"
+          }
+        ],
+        "parameters": {
+          "pe_threshold": "行业平均",
+          "pb_threshold": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_domestic_substitution",
+        "formula": "rank(-1 * (pe_ratio - ts_mean(pe_ratio, 20)) / ts_stddev(pe_ratio, 20) + -1 * (pb_ratio - ts_mean(pb_ratio, 20)) / ts_stddev(pb_ratio, 20) + ts_corr(close, volume, 10))",
+        "description": "结合估值相对行业折价与量价相关性，识别国产替代潜力股。",
+        "fields_used": [
+          "close",
+          "volume",
+          "pe_ratio",
+          "pb_ratio"
+        ],
+        "logic_explanation": "通过标准化处理计算PE和PB相对于行业（20日滚动均值）的折价程度（负值表示低于行业平均），并叠加近期量价正相关性（反映市场关注度），综合筛选受益于国产替代逻辑的标的。"
+      },
+      "elapsed_time": 14.044647455215454
+    },
+    {
+      "report_title": "2025年业绩预告点评：Q4业绩基本符合预期，产品结构多元化发展",
+      "stock": "派能科技",
+      "strategy": {
+        "core_logic": "该研报为业绩预告点评，未提供明确的量化选股或择时策略逻辑，主要进行基本面分析和业绩符合预期的陈述。",
+        "involved_fields": [],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_earnings_momentum",
+        "formula": "rank(ts_mean(returns, 5) - ts_mean(returns, 20))",
+        "description": "基于短期与长期收益率均值的差异构建动量因子，捕捉业绩预期变化带来的价格动量。",
+        "fields_used": [
+          "returns"
+        ],
+        "logic_explanation": "计算5日平均收益率与20日平均收益率的差值并排名，正值表示短期动量强于长期动量，可能反映积极的业绩预期。"
+      },
+      "elapsed_time": 8.560896873474121
+    },
+    {
+      "report_title": "携手产业链推进Micro-LED国产化，车灯业务量价双升",
+      "stock": "星宇股份",
+      "strategy": {
+        "core_logic": "基于公司Micro-LED国产化推进和车灯业务量价双升的积极基本面预期，构建看多策略。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [],
+        "parameters": {}
+      },
+      "formula": {
+        "formula_name": "alpha_microled_vehicle_light",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20))",
+        "description": "结合短期价格动量与成交量放大效应，捕捉Micro-LED国产化及车灯业务量价齐升的积极信号。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过5日与20日均价比率衡量价格趋势强度，同时用5日与20日成交量比率确认资金流入，两者排名相乘强化同步看多信号。"
+      },
+      "elapsed_time": 9.758907794952393
+    },
+    {
+      "report_title": "中宠股份：回购股份彰显信心，经营态势良好",
+      "stock": "中宠股份",
+      "strategy": {
+        "core_logic": "通过公司回购股份行为作为信号，认为这体现了管理层对公司未来发展的信心，预期股价将因此获得支撑或上涨。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "repurchase_announcement"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "repurchase_announcement",
+            "operator": "==",
+            "value": "true"
+          }
+        ],
+        "parameters": {
+          "event_window": "公告发布后数个交易日"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_repurchase_signal",
+        "formula": "rank(ts_sum(if(repurchase_announcement == true, 1, 0), 5) * (close - ts_mean(close, 20)) / ts_stddev(close, 20))",
+        "description": "基于公司回购公告信号的动量因子，结合价格偏离度构建复合信号。",
+        "fields_used": [
+          "close",
+          "repurchase_announcement"
+        ],
+        "logic_explanation": "当出现回购公告时（repurchase_announcement==true）赋予正向信号，结合近期价格相对于20日均线的标准化偏离度，通过5日窗口累积信号强度并排名。"
+      },
+      "elapsed_time": 12.212356567382812
+    },
+    {
+      "report_title": "公司动态研究报告：正极材料不断突破，镍钴自供能力强化",
+      "stock": "格林美",
+      "strategy": {
+        "core_logic": "该研报关注格林美在正极材料技术突破和镍钴自供能力强化方面的进展，策略核心在于识别并投资于在关键原材料领域实现技术突破和供应链自主化的公司，预期这类公司能获得竞争优势和盈利提升。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "industry"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "新能源材料/电池材料"
+          },
+          {
+            "field": "company_name",
+            "operator": "==",
+            "value": "格林美"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "新能源材料/电池材料",
+          "specific_company": "格林美"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_green_tech_breakthrough",
+        "formula": "if(industry == '新能源材料/电池材料' and company_name == '格林美', rank(ts_mean(returns, 20) * ts_mean(volume, 20) / ts_stddev(close, 20)), 0)",
+        "description": "识别新能源材料行业中格林美公司的技术突破动量因子，结合收益率趋势、成交量活跃度和价格稳定性",
+        "fields_used": [
+          "close",
+          "volume",
+          "returns",
+          "industry",
+          "company_name"
+        ],
+        "logic_explanation": "通过行业和公司筛选锁定格林美，计算其20日收益率均值、成交量均值和价格标准差，构建动量与稳定性结合的技术突破因子"
+      },
+      "elapsed_time": 13.470982551574707
+    },
+    {
+      "report_title": "五金龙头，高速进击",
+      "stock": "悍高集团",
+      "strategy": {
+        "core_logic": "该研报聚焦于五金行业的龙头企业悍高集团，强调其作为行业龙头的地位和高速增长潜力，策略核心是投资行业龙头并捕捉其高速增长阶段的超额收益。",
+        "involved_fields": [
+          "market_cap",
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "market_cap",
+            "operator": ">",
+            "value": "行业前10%"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "20日均量"
+          }
+        ],
+        "parameters": {
+          "market_cap_percentile": "90%",
+          "volume_ma_days": "20"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_leader_growth",
+        "formula": "rank(market_cap) * ts_mean(returns, 20) * (volume > ts_mean(volume, 20))",
+        "description": "结合市值排名、近期收益率动量以及成交量突破20日均线的龙头成长因子",
+        "fields_used": [
+          "market_cap",
+          "returns",
+          "volume"
+        ],
+        "logic_explanation": "通过市值排名筛选龙头公司，乘以20日收益率均值捕捉增长动量，再乘以成交量突破20日均线的条件确认市场关注度"
+      },
+      "elapsed_time": 12.16416621208191
+    },
+    {
+      "report_title": "审议通过新密项目收购，强化区位协同，提分红+提ROE逻辑不改",
+      "stock": "绿色动力",
+      "strategy": {
+        "core_logic": "通过分析公司项目收购、区位协同效应及分红与ROE提升预期，寻找具有基本面改善潜力的投资标的。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "dividend_yield",
+          "roe"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "dividend_yield",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "roe",
+            "operator": ">",
+            "value": "行业平均"
+          }
+        ],
+        "parameters": {
+          "dividend_yield_threshold": "行业平均",
+          "roe_threshold": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_dividend_roe_improvement",
+        "formula": "rank(ts_mean(dividend_yield, 20) - ts_mean(industry_mean(dividend_yield), 20)) + rank(ts_mean(roe, 20) - ts_mean(industry_mean(roe), 20)) + rank(ts_corr(close, volume, 10))",
+        "description": "结合分红率与ROE相对行业优势，以及量价相关性，识别基本面改善潜力股。",
+        "fields_used": [
+          "close",
+          "volume",
+          "dividend_yield",
+          "roe"
+        ],
+        "logic_explanation": "因子通过计算个股分红率与ROE相对于行业均值的超额部分进行排名加总，捕捉其相对基本面优势；同时加入短期量价相关性排名，反映市场关注度与协同效应预期。"
+      },
+      "elapsed_time": 13.273196697235107
+    },
+    {
+      "report_title": "2025年度业绩预告点评：深层煤层气先行者扭亏为盈",
+      "stock": "首华燃气",
+      "strategy": {
+        "core_logic": "基于公司业绩预告扭亏为盈的事件驱动策略，预期市场会对业绩改善的正面信息做出积极反应。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "前一日收盘价"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "前20日平均成交量"
+          }
+        ],
+        "parameters": {
+          "volume_lookback": "20",
+          "performance_condition": "扭亏为盈"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_earnings_turnaround",
+        "formula": "rank(delta(close, 1) * sign(delta(close, 1)) * (volume / ts_mean(volume, 20) - 1))",
+        "description": "基于价格突破和成交量放大的业绩改善事件驱动因子，捕捉市场对正面业绩预告的积极反应。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "当股价上涨且成交量超过20日均线时产生正向信号，通过价格变化方向和成交量放大程度综合评估市场反应强度。"
+      },
+      "elapsed_time": 11.66890573501587
+    },
+    {
+      "report_title": "长青IP铸就基本盘，休闲赛道打开向上空间",
+      "stock": "巨人网络",
+      "strategy": {
+        "core_logic": "该策略基于公司拥有长期稳定的IP资产（基本盘）和休闲游戏赛道的增长潜力（向上空间）进行选股，认为具备这两方面特质的公司具有更好的投资价值。",
+        "involved_fields": [
+          "industry",
+          "business_model"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "contains",
+            "value": "游戏/休闲娱乐"
+          },
+          {
+            "field": "business_model",
+            "operator": "contains",
+            "value": "IP运营"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "游戏/休闲娱乐",
+          "business_model_focus": "IP运营"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_ip_gaming",
+        "formula": "rank(if(contains(industry, '游戏/休闲娱乐'), 1, 0) + if(contains(business_model, 'IP运营'), 1, 0))",
+        "description": "基于游戏/休闲娱乐行业和IP运营业务模式的双重筛选因子，识别具备稳定IP资产和增长潜力的公司。",
+        "fields_used": [
+          "industry",
+          "business_model"
+        ],
+        "logic_explanation": "通过检查行业是否包含'游戏/休闲娱乐'以及业务模式是否包含'IP运营'，对同时满足两个条件的股票给予更高评分，符合策略对长期稳定IP资产和休闲游戏增长潜力的关注。"
+      },
+      "elapsed_time": 13.182859182357788
+    },
+    {
+      "report_title": "公司深度报告：从汽车到人形机器人，大象轻盈起舞",
+      "stock": "拓普集团",
+      "strategy": {
+        "core_logic": "基于公司从汽车零部件向人形机器人业务拓展的转型预期，挖掘业务多元化带来的估值提升机会",
+        "involved_fields": [
+          "close",
+          "volume",
+          "pe_ratio",
+          "market_cap"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "pe_ratio",
+            "operator": "<",
+            "value": "行业平均"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "20日均量"
+          }
+        ],
+        "parameters": {
+          "volume_ma_days": "20",
+          "pe_benchmark": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_robot_transformation",
+        "formula": "rank(-1 * (pe_ratio - ts_mean(pe_ratio, 60))) * sign(volume - ts_mean(volume, 20)) * (1 / log(market_cap)) * ts_mean(returns, 5)",
+        "description": "基于低估值、高成交量的小市值公司向机器人业务转型预期的多因子组合",
+        "fields_used": [
+          "close",
+          "volume",
+          "pe_ratio",
+          "market_cap",
+          "returns"
+        ],
+        "logic_explanation": "通过市盈率相对行业低估、成交量突破20日均线、小市值效应和短期动量四个维度，捕捉业务转型带来的估值提升机会"
+      },
+      "elapsed_time": 12.214200258255005
+    },
+    {
+      "report_title": "广州市属文旅企业，业务全国化及多元化发展并行",
+      "stock": "岭南控股",
+      "strategy": {
+        "core_logic": "基于企业业务全国化及多元化发展的积极信号，预期相关股票将获得市场溢价，通过识别具备这些特征的企业构建投资组合。",
+        "involved_fields": [
+          "industry",
+          "business_scope"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "文旅"
+          },
+          {
+            "field": "business_scope",
+            "operator": "contains",
+            "value": "全国化"
+          },
+          {
+            "field": "business_scope",
+            "operator": "contains",
+            "value": "多元化"
+          }
+        ],
+        "parameters": {
+          "industry_filter": "文旅",
+          "expansion_keyword": "全国化",
+          "diversification_keyword": "多元化"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_national_diversified",
+        "formula": "rank(if(industry == '文旅' && contains(business_scope, '全国化') && contains(business_scope, '多元化'), 1, 0))",
+        "description": "识别文旅行业中业务范围同时包含'全国化'和'多元化'的企业，给予正向评分。",
+        "fields_used": [
+          "industry",
+          "business_scope"
+        ],
+        "logic_explanation": "该因子通过筛选文旅行业中业务范围同时提及'全国化'和'多元化'的企业，将符合条件的股票标记为1，其余为0，然后进行排名，以捕捉企业积极扩张和多元化发展的信号。"
+      },
+      "elapsed_time": 13.988346338272095
+    },
+    {
+      "report_title": "全过程工程咨询服务领军者，积极布局AI推行数智化咨询新模式",
+      "stock": "青矩技术",
+      "strategy": {
+        "core_logic": "关注在工程咨询领域积极布局AI和数智化转型的龙头企业，预期其技术升级将带来竞争优势和业绩增长。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "industry"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "工程咨询服务"
+          },
+          {
+            "field": "company_name",
+            "operator": "contains",
+            "value": "青矩"
+          }
+        ],
+        "parameters": {
+          "industry_filter": "工程咨询服务",
+          "company_name_keyword": "青矩"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_engineering_ai_momentum",
+        "formula": "if(industry == '工程咨询服务', rank(ts_mean(returns, 20) * ts_mean(volume, 5) / ts_stddev(close, 20)), 0)",
+        "description": "针对工程咨询服务行业，结合20日收益率均值、5日成交量均值和20日收盘价标准差构建动量因子，捕捉AI数智化转型带来的技术升级预期。",
+        "fields_used": [
+          "close",
+          "volume",
+          "industry",
+          "returns"
+        ],
+        "logic_explanation": "首先筛选工程咨询服务行业股票，然后计算标准化动量指标：长期收益率均值反映趋势强度，成交量均值确认资金关注度，价格波动率作为风险调整分母。"
+      },
+      "elapsed_time": 13.784850835800171
+    },
+    {
+      "report_title": "拟发行股份及现金支付收购德华芯片100%股权，太空光伏砷化镓/钙钛矿/HJT三大技术并驾齐驱",
+      "stock": "明阳智能",
+      "strategy": {
+        "core_logic": "基于公司重大资产重组事件（收购芯片技术公司）和技术布局（光伏+芯片）的利好消息进行事件驱动策略，预期市场会给予积极反应。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "前一日收盘价"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "前5日均量"
+          }
+        ],
+        "parameters": {
+          "holding_period": "3-5个交易日",
+          "volume_multiplier": "1.5"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_event_driven",
+        "formula": "rank(delta(close, 1) / ts_mean(close, 5)) * sign(delta(close, 1)) * rank(volume / ts_mean(volume, 5))",
+        "description": "基于价格突破和成交量放大的事件驱动因子，捕捉重大利好消息后的市场积极反应。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "结合当日涨幅相对于近期均价的排名，以及成交量相对于近期均量的排名，通过符号函数确保正向关系，筛选出价格突破且成交量放大的股票。"
+      },
+      "elapsed_time": 12.484830141067505
+    },
+    {
+      "report_title": "业绩再创新高，增长动能持续夯实",
+      "stock": "百龙创园",
+      "strategy": {
+        "core_logic": "基于公司业绩持续创新高且增长动能坚实的逻辑，筛选出基本面强劲、成长性明确的标的进行投资",
+        "involved_fields": [
+          "revenue_growth",
+          "net_profit_growth",
+          "roe"
+        ],
+        "time_period": "quarterly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "net_profit_growth",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "roe",
+            "operator": ">",
+            "value": "行业平均"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "0",
+          "net_profit_growth_threshold": "0",
+          "roe_threshold": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_growth_momentum",
+        "formula": "rank(revenue_growth) + rank(net_profit_growth) + rank(roe - ts_mean(roe, 4))",
+        "description": "综合营收增长、净利润增长和相对行业平均的ROE优势，筛选基本面强劲且成长动能明确的标的。",
+        "fields_used": [
+          "revenue_growth",
+          "net_profit_growth",
+          "roe"
+        ],
+        "logic_explanation": "通过排名函数对三个成长性指标进行正向加权，其中ROE使用过去4个季度的行业均值作为基准，确保公司盈利能力持续优于行业水平。"
+      },
+      "elapsed_time": 12.866304636001587
+    },
+    {
+      "report_title": "哈尔斯：行业出口维持高增，制造&品牌共驱成长",
+      "stock": "哈尔斯",
+      "strategy": {
+        "core_logic": "基于行业出口高增长趋势，结合公司制造与品牌双轮驱动优势，挖掘成长性投资机会。",
+        "involved_fields": [
+          "revenue_growth",
+          "export_growth",
+          "brand_value",
+          "manufacturing_capability"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "export_growth",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "市场平均"
+          }
+        ],
+        "parameters": {
+          "export_growth_threshold": "行业平均",
+          "revenue_growth_threshold": "市场平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_export_brand_growth",
+        "formula": "rank(ts_mean(revenue_growth, 3) - ts_mean(industry_revenue_growth, 3)) * 0.4 + rank(ts_mean(export_growth, 3) - ts_mean(industry_export_growth, 3)) * 0.3 + rank(brand_value) * 0.2 + rank(manufacturing_capability) * 0.1",
+        "description": "基于行业相对增长优势（营收和出口）与公司内在能力（品牌价值和制造能力）的复合成长因子",
+        "fields_used": [
+          "revenue_growth",
+          "export_growth",
+          "brand_value",
+          "manufacturing_capability",
+          "industry_revenue_growth",
+          "industry_export_growth"
+        ],
+        "logic_explanation": "通过计算公司营收增长和出口增长相对于行业平均的3个月滚动均值差异，结合品牌价值和制造能力的绝对排名，构建综合成长评分。权重分配体现增长驱动（70%）与能力基础（30%）的平衡。"
+      },
+      "elapsed_time": 16.16148853302002
+    },
+    {
+      "report_title": "公司深度：先进制造跨行业应用龙头，“3+N”战略布局把握智能制造浪潮",
+      "stock": "科瑞技术",
+      "strategy": {
+        "core_logic": "基于公司深度研报，策略聚焦于先进制造跨行业应用龙头企业的投资机会，通过识别在智能制造浪潮中具有'3+N'战略布局优势的公司来构建投资组合。",
+        "involved_fields": [
+          "industry",
+          "business_model",
+          "strategy"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "in",
+            "value": "先进制造"
+          },
+          {
+            "field": "business_model",
+            "operator": "==",
+            "value": "跨行业应用龙头"
+          },
+          {
+            "field": "strategy",
+            "operator": "contains",
+            "value": "3+N战略布局"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "先进制造",
+          "business_model": "跨行业应用龙头",
+          "strategy_keyword": "3+N战略布局"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_advanced_manufacturing_leader",
+        "formula": "if(industry == '先进制造' and business_model == '跨行业应用龙头' and contains(strategy, '3+N战略布局'), 1, 0)",
+        "description": "识别先进制造行业中具有跨行业应用龙头地位且实施'3+N'战略布局的公司，符合条件的赋值为1，否则为0。",
+        "fields_used": [
+          "industry",
+          "business_model",
+          "strategy"
+        ],
+        "logic_explanation": "通过布尔逻辑组合三个关键条件，筛选出符合'3+N'战略布局的先进制造跨行业龙头公司，作为月度选股因子。"
+      },
+      "elapsed_time": 13.28409743309021
+    },
+    {
+      "report_title": "业绩同比预计高增，下游市场需求向好",
+      "stock": "全志科技",
+      "strategy": {
+        "core_logic": "基于业绩同比高增长预期和下游市场需求向好的判断，选择具有成长潜力的股票进行投资",
+        "involved_fields": [
+          "earnings_growth",
+          "market_demand"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "earnings_growth",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "market_demand",
+            "operator": "==",
+            "value": "向好"
+          }
+        ],
+        "parameters": {
+          "growth_threshold": "高增",
+          "demand_condition": "向好"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_growth_demand",
+        "formula": "rank(earnings_growth) * (market_demand == '向好') * (earnings_growth > 0)",
+        "description": "结合业绩增长和市场需求信号的成长性因子，筛选业绩正增长且下游需求向好的股票",
+        "fields_used": [
+          "earnings_growth",
+          "market_demand"
+        ],
+        "logic_explanation": "对业绩增长率进行排名，同时要求业绩增长为正且市场需求状态为'向好'，通过乘积形式综合两个条件"
+      },
+      "elapsed_time": 12.886856079101562
+    },
+    {
+      "report_title": "2025年业绩快报点评：高成长延续，资产质量优质",
+      "stock": "杭州银行",
+      "strategy": {
+        "core_logic": "基于业绩快报中的高成长性和优质资产质量指标，筛选出具有持续增长潜力的银行股",
+        "involved_fields": [
+          "revenue_growth",
+          "profit_growth",
+          "npl_ratio",
+          "capital_adequacy_ratio"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "profit_growth",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "npl_ratio",
+            "operator": "<",
+            "value": "行业平均"
+          },
+          {
+            "field": "capital_adequacy_ratio",
+            "operator": ">",
+            "value": "监管要求"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "行业平均",
+          "profit_growth_threshold": "行业平均",
+          "npl_ratio_threshold": "行业平均",
+          "capital_adequacy_threshold": "监管要求"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_bank_quality_growth",
+        "formula": "rank(ts_mean(revenue_growth, 3) - ts_mean(industry_avg(revenue_growth), 3)) + rank(ts_mean(profit_growth, 3) - ts_mean(industry_avg(profit_growth), 3)) - rank(ts_mean(npl_ratio, 3) - ts_mean(industry_avg(npl_ratio), 3)) + rank(ts_mean(capital_adequacy_ratio, 3) - 10.5)",
+        "description": "基于银行股营收增长、利润增长、不良贷款率和资本充足率的综合质量成长因子，通过行业相对比较和监管标准筛选优质银行。",
+        "fields_used": [
+          "revenue_growth",
+          "profit_growth",
+          "npl_ratio",
+          "capital_adequacy_ratio"
+        ],
+        "logic_explanation": "正向加权营收和利润的行业超额增长，负向加权不良贷款率的行业超额水平，正向加权超过监管要求（10.5%）的资本充足率，使用3个月移动平均平滑月度波动。"
+      },
+      "elapsed_time": 17.007259845733643
+    },
+    {
+      "report_title": "2025年业绩快报点评：业绩底部明确，估值具备吸引力",
+      "stock": "招商银行",
+      "strategy": {
+        "core_logic": "基于业绩底部确认和估值吸引力构建策略，在业绩触底且估值较低时买入",
+        "involved_fields": [
+          "pe_ratio",
+          "pb_ratio",
+          "revenue_growth",
+          "net_profit_growth"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "pe_ratio",
+            "operator": "<",
+            "value": "行业平均"
+          },
+          {
+            "field": "pb_ratio",
+            "operator": "<",
+            "value": "历史中位数"
+          }
+        ],
+        "parameters": {
+          "pe_threshold": "行业平均",
+          "pb_threshold": "历史中位数",
+          "performance_confirmation": "业绩底部明确"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_bottom_value",
+        "formula": "rank(-1 * (pe_ratio / ts_mean(pe_ratio, 252) + pb_ratio / ts_mean(pb_ratio, 252))) * rank(ts_mean(revenue_growth, 63) + ts_mean(net_profit_growth, 63))",
+        "description": "结合估值相对水平和业绩增长趋势的复合因子，在估值低于历史平均水平且业绩呈现改善趋势时给出正向信号。",
+        "fields_used": [
+          "pe_ratio",
+          "pb_ratio",
+          "revenue_growth",
+          "net_profit_growth"
+        ],
+        "logic_explanation": "第一部分计算估值相对历史均值的折价程度（PE和PB的综合），第二部分计算近期业绩增长趋势，两者相乘得到综合得分。"
+      },
+      "elapsed_time": 13.446430921554565
+    },
+    {
+      "report_title": "2025年业绩预计增长122%，草铵膦涨价将使公司盈利修复",
+      "stock": "利尔化学",
+      "strategy": {
+        "core_logic": "基于草铵膦涨价预期和公司业绩增长预测，选择预计盈利修复的标的进行投资。",
+        "involved_fields": [
+          "expected_earnings_growth",
+          "product_price_change"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "expected_earnings_growth",
+            "operator": ">",
+            "value": "122%"
+          },
+          {
+            "field": "product_price_change",
+            "operator": ">",
+            "value": "0"
+          }
+        ],
+        "parameters": {
+          "earnings_growth_threshold": "122%",
+          "price_change_threshold": "0"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_herbicide_price_growth",
+        "formula": "rank(expected_earnings_growth) * sign(product_price_change) * (expected_earnings_growth > 1.22) * (product_price_change > 0)",
+        "description": "基于草铵膦涨价预期和公司业绩增长预测的Alpha因子，筛选盈利修复标的。",
+        "fields_used": [
+          "expected_earnings_growth",
+          "product_price_change"
+        ],
+        "logic_explanation": "结合预期盈利增长率超过122%且产品价格正向变化两个条件，通过排名和符号函数构建正向选股因子。"
+      },
+      "elapsed_time": 11.297810554504395
+    },
+    {
+      "report_title": "公司事件点评报告：全年业绩预增，深度绑定核心客户，1.6T光模块放量在即",
+      "stock": "剑桥科技",
+      "strategy": {
+        "core_logic": "基于公司全年业绩预增、深度绑定核心客户以及1.6T光模块即将放量的积极事件，预期公司股价将受到正面驱动。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "0"
+          }
+        ],
+        "parameters": {
+          "threshold": "N/A",
+          "pe_limit": "N/A"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_volume_price_momentum",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_mean(volume, 5) / ts_mean(volume, 20))",
+        "description": "结合短期价格动量与成交量放大的复合因子，捕捉业绩预增和产品放量驱动的积极信号。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过5日与20日均价的比值排名衡量价格动量，乘以5日与20日成交量的比值排名衡量量能放大，双重正向筛选预期受事件驱动的股票。"
+      },
+      "elapsed_time": 13.157334327697754
+    },
+    {
+      "report_title": "全球3D打印龙头，下游需求临近爆发节点",
+      "stock": "华曙高科",
+      "strategy": {
+        "core_logic": "基于3D打印行业龙头地位和下游需求爆发预期，构建看多策略，预期行业景气度提升将带动龙头公司股价表现",
+        "involved_fields": [
+          "close",
+          "volume",
+          "industry_index"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry_index",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "20日均量"
+          }
+        ],
+        "parameters": {
+          "volume_ma_days": "20",
+          "industry_comparison": "行业平均"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_3d_printing_leader",
+        "formula": "rank(industry_index - ts_mean(industry_index, 60)) * sign(volume - ts_mean(volume, 20)) * ts_mean(returns, 5)",
+        "description": "基于3D打印行业龙头地位和下游需求爆发预期的看多因子，结合行业景气度、成交量放大和短期动量",
+        "fields_used": [
+          "industry_index",
+          "volume",
+          "returns"
+        ],
+        "logic_explanation": "当行业指数超过60日均线（行业景气度提升）且成交量超过20日均量（资金关注度增加）时，结合短期动量构建看多信号"
+      },
+      "elapsed_time": 11.582436323165894
+    },
+    {
+      "report_title": "AI算力核心光器件供应商，绑定全球头部光通信品牌成长可期",
+      "stock": "蘅东光",
+      "strategy": {
+        "core_logic": "通过识别AI算力产业链中的核心光器件供应商，特别是那些与全球头部光通信品牌建立稳定合作关系的公司，预期其未来成长性较高，从而构建投资组合。",
+        "involved_fields": [
+          "industry",
+          "supply_chain_position",
+          "customer_concentration",
+          "revenue_growth"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "光器件/光通信"
+          },
+          {
+            "field": "supply_chain_position",
+            "operator": "==",
+            "value": "AI算力核心供应商"
+          },
+          {
+            "field": "customer_concentration",
+            "operator": "contains",
+            "value": "全球头部光通信品牌"
+          }
+        ],
+        "parameters": {
+          "industry_focus": "光器件/光通信",
+          "supply_chain_role": "AI算力核心供应商",
+          "customer_type": "全球头部光通信品牌"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_ai_optics_supplier",
+        "formula": "rank(if(industry == '光器件/光通信' && supply_chain_position == 'AI算力核心供应商' && contains(customer_concentration, '全球头部光通信品牌'), ts_mean(revenue_growth, 12), 0))",
+        "description": "识别AI算力产业链中与全球头部光通信品牌合作的光器件核心供应商，基于其12个月平均营收增长进行排序",
+        "fields_used": [
+          "industry",
+          "supply_chain_position",
+          "customer_concentration",
+          "revenue_growth"
+        ],
+        "logic_explanation": "首先筛选出符合光通信行业、AI算力核心供应商且客户包含全球头部品牌的股票，然后计算其12个月营收增长均值，最后进行排名得到因子值"
+      },
+      "elapsed_time": 15.465486764907837
+    },
+    {
+      "report_title": "三秦大地文旅基础最强音，陕西国资赋能优质资产再创辉煌",
+      "stock": "陕西旅游",
+      "strategy": {
+        "core_logic": "该研报强调陕西旅游作为陕西国资背景的文旅企业，在国资赋能下有望实现优质资产的价值重估和业绩增长，策略核心是投资具有国资背景且资产优质的文旅企业。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "market_cap"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "market_cap",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "0"
+          }
+        ],
+        "parameters": {
+          "threshold": "N/A",
+          "pe_limit": "N/A"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_gov_cultural_tourism",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(log(market_cap)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20))",
+        "description": "结合短期价格动量、市值规模与成交量活跃度的国资文旅企业价值重估因子",
         "fields_used": [
           "close",
           "volume",
           "market_cap"
         ],
-        "logic_explanation": "通过5日/20日均价比率捕捉短期价格动量，5日/20日成交量比率识别资金关注度，对数市值确保大市值偏好，最后用市值>1000亿和股价>10元进行基本面筛选。"
+        "logic_explanation": "通过5日与20日均价比率捕捉短期价格动量，对数市值筛选国资背景企业，成交量比率识别资金关注度，三者相乘强化优质资产重估信号"
       },
-      "elapsed_time": 13.236904382705688
+      "elapsed_time": 12.887828350067139
     }
   ]
 }

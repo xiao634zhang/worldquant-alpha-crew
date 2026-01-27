@@ -94,7 +94,7 @@ pip install -r requirements.txt
 3. **配置文件**
 编辑 `config.yaml`，设置API密钥：
 ```yaml
-wordquant:
+worldquant:
   api_key: "YOUR_API_KEY"
 
 ai:
@@ -164,10 +164,10 @@ wq自动化/
 ### config.yaml
 
 ```yaml
-# WordQuant平台配置
-wordquant:
+# WorldQuant平台配置
+worldquant:
   api_key: "YOUR_API_KEY"
-  base_url: "https://api.wordquant.com"
+  base_url: "https://api.worldquantbrain.com"
   timeout: 30
 
 # AI模型配置

@@ -308,19 +308,32 @@ class WordQuantClient:
             "error": "重试次数耗尽"
         }
 
-    def get_data_fields_sync(self, data_set: Optional[str] = None) -> Dict[str, Any]:
+    def get_data_fields_sync(
+        self,
+        instrument_type: str = 'EQUITY',
+        region: str = 'USA',
+        delay: int = 1,
+        universe: str = 'TOP3000',
+        dataset_id: str = '',
+        search: str = ''
+    ) -> Dict[str, Any]:
         """
         同步获取数据字段（参考machine_lib.py实现）
-        
+
         Args:
-            data_set: 数据集ID（可选）
-            
+            instrument_type: 证券类型（默认EQUITY）
+            region: 区域（默认USA）
+            delay: 延迟（默认1）
+            universe: 股票池（默认TOP3000）
+            dataset_id: 数据集ID（可选）
+            search: 搜索关键词（可选）
+
         Returns:
             数据字段列表
         """
         import requests
         import time
-        
+
         try:
             # 重新登录
             login_result = self.login_sync()
@@ -330,63 +343,132 @@ class WordQuantClient:
                     "error": "登录失败",
                     "data": []
                 }
-            
+
             # 获取session
             session = self.session
-            
+
             # 构建URL（参考machine_lib.py）
-            if data_set:
-                url_template = f"{self.base_url}/data-fields?dataset.id={data_set}&limit=50&offset={{offset}}"
+            if len(search) == 0:
+                url_template = f"{self.base_url}/data-fields?" + \
+                    f"instrumentType={instrument_type}" + \
+                    f"&region={region}&delay={str(delay)}&universe={universe}&dataset.id={dataset_id}&limit=50" + \
+                    "&offset={x}"
                 # 获取总数
-                count_response = session.get(url_template.format(offset=0))
+                count_response = session.get(url_template.format(x=0))
                 if count_response.status_code == 200:
                     count = count_response.json().get('count', 50)
                 else:
                     count = 50
             else:
-                url_template = f"{self.base_url}/data-fields?limit=50&offset={{offset}}"
-                count = 50
-            
+                url_template = f"{self.base_url}/data-fields?" + \
+                    f"instrumentType={instrument_type}" + \
+                    f"&region={region}&delay={str(delay)}&universe={universe}&limit=50" + \
+                    f"&search={search}" + \
+                    "&offset={x}"
+                count = 100
+
             self.logger.info(f"开始获取数据字段，总数: {count}")
-            
+
             # 分页获取
             datafields_list = []
-            for offset in range(0, count, 50):
+            for x in range(0, count, 50):
                 try:
-                    response = session.get(url_template.format(offset=offset))
+                    response = session.get(url_template.format(x=x))
                     response.raise_for_status()
-                    
+
                     result = response.json()
                     datafields_list.append(result.get('results', []))
-                    
+
                     # 避免频率限制
                     time.sleep(1)
-                    
+
                 except Exception as e:
-                    self.logger.error(f"获取数据字段失败（offset={offset}）: {str(e)}")
+                    self.logger.error(f"获取数据字段失败（offset={x}）: {str(e)}")
                     time.sleep(5)
                     # 重新登录
                     login_result = self.login_sync()
                     if login_result["success"]:
                         session = self.session
                         # 重试
-                        response = session.get(url_template.format(offset=offset))
+                        response = session.get(url_template.format(x=x))
                         if response.status_code == 200:
                             datafields_list.append(response.json().get('results', []))
-            
+
             # 展平列表
             datafields_list_flat = [item for sublist in datafields_list for item in sublist]
-            
+
             self.logger.info(f"成功获取 {len(datafields_list_flat)} 个数据字段")
-            
+
             return {
                 "success": True,
                 "data": datafields_list_flat,
                 "count": len(datafields_list_flat)
             }
-            
+
         except Exception as e:
             self.logger.error(f"获取数据字段失败: {str(e)}")
+            return {
+                "success": False,
+                "error": str(e),
+                "data": []
+            }
+
+    def get_data_sets_sync(
+        self,
+        instrument_type: str = 'EQUITY',
+        region: str = 'USA',
+        delay: int = 1,
+        universe: str = 'TOP3000'
+    ) -> Dict[str, Any]:
+        """
+        同步获取数据集列表（参考machine_lib.py实现）
+
+        Args:
+            instrument_type: 证券类型（默认EQUITY）
+            region: 区域（默认USA）
+            delay: 延迟（默认1）
+            universe: 股票池（默认TOP3000）
+
+        Returns:
+            数据集列表
+        """
+        import requests
+
+        try:
+            # 重新登录
+            login_result = self.login_sync()
+            if not login_result["success"]:
+                return {
+                    "success": False,
+                    "error": "登录失败",
+                    "data": []
+                }
+
+            # 获取session
+            session = self.session
+
+            # 构建URL（参考machine_lib.py）
+            url = f"{self.base_url}/data-sets?" + \
+                f"instrumentType={instrument_type}&region={region}&delay={str(delay)}&universe={universe}"
+
+            self.logger.info(f"获取数据集: {url}")
+
+            response = session.get(url)
+            response.raise_for_status()
+
+            result = response.json()
+            datasets = result.get('results', [])
+
+            self.logger.info(f"成功获取 {len(datasets)} 个数据集")
+
+            return {
+                "success": True,
+                "data": datasets,
+                "count": len(datasets)
+            }
+
+        except Exception as e:
+            self.logger.error(f"获取数据集失败: {str(e)}")
             return {
                 "success": False,
                 "error": str(e),

@@ -44,8 +44,8 @@ class ConfigLoader:
     def _apply_env_overrides(self) -> None:
         """应用环境变量覆盖配置"""
         # WorldQuant API密钥
-        if "WORDQUANT_API_KEY" in os.environ:
-            self.config.setdefault("worldquant", {})["api_key"] = os.environ["WORDQUANT_API_KEY"]
+        if "WORLDQUANT_API_KEY" in os.environ:
+            self.config.setdefault("worldquant", {})["api_key"] = os.environ["WORLDQUANT_API_KEY"]
 
         # DeepSeek API密钥
         if "DEEPSEEK_API_KEY" in os.environ:
@@ -57,7 +57,7 @@ class ConfigLoader:
 
     def get(self, key: str, default: Any = None) -> Any:
         """
-        获取配置项（支持嵌套键，如 "wordquant.api_key"）
+        获取配置项（支持嵌套键，如 "worldquant.api_key"）
 
         Args:
             key: 配置键，支持点号分隔的嵌套键

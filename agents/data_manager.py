@@ -1,6 +1,6 @@
 """
 数据字段管理智能体
-维护WordQuant平台的数据字段和操作符规范
+维护WorldQuant平台的数据字段和操作符规范
 """
 
 import re
@@ -24,15 +24,15 @@ class DataManagerAgent(BaseAgent):
         """
         super().__init__(
             name="DataManager",
-            role="WordQuant数据字段管理专家",
-            goal="维护和管理WordQuant平台的数据字段、操作符和函数规范",
-            backstory="你是WordQuant平台的数据字段管理专家，熟悉平台的所有数据字段、操作符和函数，能够验证Alpha公式的语法正确性，并提供准确的字段使用建议。",
+            role="WorldQuant数据字段管理专家",
+            goal="维护和管理WorldQuant平台的数据字段、操作符和函数规范",
+            backstory="你是WorldQuant平台的数据字段管理专家，熟悉平台的所有数据字段、操作符和函数，能够验证Alpha公式的语法正确性，并提供准确的字段使用建议。",
             config_path=config_path
         )
         self.log_info("数据字段管理智能体初始化完成")
 
-        # 初始化WordQuant客户端
-        self.wq_client = WordQuantClient(config_path)
+        # 初始化WorldQuant客户端
+        self.wq_client = WorldQuantClient(config_path)
 
         # 数据字段和操作符集合
         self.all_fields = set()
@@ -44,13 +44,13 @@ class DataManagerAgent(BaseAgent):
 
     def load_data_from_api(self) -> bool:
         """
-        从WordQuant API加载数据规范
+        从WorldQuant API加载数据规范
 
         Returns:
             是否加载成功
         """
         try:
-            self.log_info("从WordQuant API加载数据规范...")
+            self.log_info("从WorldQuant API加载数据规范...")
 
             # 登录
             login_result = self.wq_client.login_sync()
@@ -59,7 +59,12 @@ class DataManagerAgent(BaseAgent):
                 return False
 
             # 获取数据字段
-            fields_result = self.wq_client.get_data_fields_sync()
+            fields_result = self.wq_client.get_data_fields_sync(
+                instrument_type='EQUITY',
+                region='USA',
+                delay=1,
+                universe='TOP3000'
+            )
             if fields_result["success"]:
                 fields_data = fields_result["data"]
                 self._parse_fields_data(fields_data)
@@ -134,7 +139,7 @@ class DataManagerAgent(BaseAgent):
         公式: {formula}
 
         请检查：
-        1. 数据字段是否存在于WordQuant平台
+        1. 数据字段是否存在于WorldQuant平台
         2. 操作符使用是否正确
         3. 函数参数是否符合规范
         4. 公式结构是否完整

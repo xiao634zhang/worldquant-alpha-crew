@@ -384,3 +384,339 @@
 2026-01-27 20:27:33 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
 2026-01-27 20:27:40 - AIClient - INFO - API调用成功
 2026-01-27 20:27:40 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gold_acquisition_momentum
+2026-01-27 21:24:12 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 21:24:12 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 21:24:12 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 21:24:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 21:24:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:24:18 - AIClient - INFO - API调用成功
+2026-01-27 21:24:18 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:24:18 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 21:24:18 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 21:24:18 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 21:24:18 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 21:24:18 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:24:23 - AIClient - INFO - API调用成功
+2026-01-27 21:24:23 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_valuation_recovery
+2026-01-27 21:24:23 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 21:24:23 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 21:24:23 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 21:24:23 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 21:24:23 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 21:24:24 - WordQuantClient - INFO - 登录成功
+2026-01-27 21:24:24 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 21:24:26 - WordQuantClient - INFO - 登录成功
+2026-01-27 21:24:26 - WordQuantClient - INFO - 开始获取数据字段，总数: 50
+2026-01-27 21:24:26 - WordQuantClient - ERROR - 获取数据字段失败（offset=0）: 400 Client Error: Bad Request for url: https://api.worldquantbrain.com/data-fields?limit=50&offset=0
+2026-01-27 21:24:31 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 21:24:32 - WordQuantClient - INFO - 登录成功
+2026-01-27 21:24:32 - WordQuantClient - INFO - 成功获取 0 个数据字段
+2026-01-27 21:24:32 - DataManager - INFO - [DataManager] 成功加载 0 个数据字段
+2026-01-27 21:24:32 - DataManager - ERROR - [DataManager] 加载数据规范失败: 'WordQuantClient' object has no attribute 'get_data_sets_sync'
+2026-01-27 21:24:32 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:24:41 - AIClient - INFO - API调用成功
+2026-01-27 21:24:41 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-27 21:24:41 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:24:47 - AIClient - INFO - API调用成功
+2026-01-27 21:24:47 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_storage_inverter_growth
+2026-01-27 21:24:47 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:24:54 - AIClient - INFO - API调用成功
+2026-01-27 21:24:54 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:24:54 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:25:00 - AIClient - INFO - API调用成功
+2026-01-27 21:25:00 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_tech_momentum
+2026-01-27 21:25:00 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:25:05 - AIClient - INFO - API调用成功
+2026-01-27 21:25:05 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 1 个字段
+2026-01-27 21:25:05 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:25:10 - AIClient - INFO - API调用成功
+2026-01-27 21:25:10 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_oled_growth
+2026-01-27 21:25:10 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:25:19 - AIClient - INFO - API调用成功
+2026-01-27 21:25:19 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:25:19 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:25:25 - AIClient - INFO - API调用成功
+2026-01-27 21:25:25 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_magnetic_components_leader
+2026-01-27 21:25:25 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:25:31 - AIClient - INFO - API调用成功
+2026-01-27 21:25:31 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:25:31 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:25:38 - AIClient - INFO - API调用成功
+2026-01-27 21:25:38 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gold_acquisition_momentum
+2026-01-27 21:25:38 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:25:44 - AIClient - INFO - API调用成功
+2026-01-27 21:25:44 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:25:44 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:25:51 - AIClient - INFO - API调用成功
+2026-01-27 21:25:51 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_battery_tech_trend
+2026-01-27 21:25:51 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:25:54 - AIClient - INFO - API调用成功
+2026-01-27 21:25:54 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-27 21:25:54 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:26:02 - AIClient - INFO - API调用成功
+2026-01-27 21:26:02 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_quality_growth
+2026-01-27 21:26:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:26:08 - AIClient - INFO - API调用成功
+2026-01-27 21:26:08 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:26:08 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:26:14 - AIClient - INFO - API调用成功
+2026-01-27 21:26:14 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_profit_screw_growth
+2026-01-27 21:26:14 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:26:17 - AIClient - INFO - API调用成功
+2026-01-27 21:26:17 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-27 21:26:17 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:26:23 - AIClient - INFO - API调用成功
+2026-01-27 21:26:23 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_new_issue_momentum
+2026-01-27 21:26:23 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:26:28 - AIClient - INFO - API调用成功
+2026-01-27 21:26:28 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:26:28 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:26:34 - AIClient - INFO - API调用成功
+2026-01-27 21:26:34 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_newstock_momentum
+2026-01-27 21:26:34 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:26:41 - AIClient - INFO - API调用成功
+2026-01-27 21:26:41 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:26:41 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:26:47 - AIClient - INFO - API调用成功
+2026-01-27 21:26:47 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_titanium_dioxide_leader
+2026-01-27 21:26:47 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:26:53 - AIClient - INFO - API调用成功
+2026-01-27 21:26:53 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:26:53 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:00 - AIClient - INFO - API调用成功
+2026-01-27 21:27:00 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_high_growth_quality
+2026-01-27 21:27:00 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:04 - AIClient - INFO - API调用成功
+2026-01-27 21:27:04 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:27:04 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:10 - AIClient - INFO - API调用成功
+2026-01-27 21:27:10 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_growth_momentum
+2026-01-27 21:27:10 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:13 - AIClient - INFO - API调用成功
+2026-01-27 21:27:13 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-27 21:27:13 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:18 - AIClient - INFO - API调用成功
+2026-01-27 21:27:18 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_momentum_volume
+2026-01-27 21:27:18 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:24 - AIClient - INFO - API调用成功
+2026-01-27 21:27:24 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:27:24 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:30 - AIClient - INFO - API调用成功
+2026-01-27 21:27:30 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_driven
+2026-01-27 21:27:30 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:36 - AIClient - INFO - API调用成功
+2026-01-27 21:27:36 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:27:36 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:42 - AIClient - INFO - API调用成功
+2026-01-27 21:27:42 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_growth_tech
+2026-01-27 21:27:42 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:46 - AIClient - INFO - API调用成功
+2026-01-27 21:27:46 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-27 21:27:46 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:27:51 - AIClient - INFO - API调用成功
+2026-01-27 21:27:51 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_momentum_volume
+2026-01-27 21:27:51 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:27:57 - AIClient - INFO - API调用成功
+2026-01-27 21:27:57 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:27:57 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:28:04 - AIClient - INFO - API调用成功
+2026-01-27 21:28:04 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_kitchen_appliance_robot
+2026-01-27 21:28:04 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:28:09 - AIClient - INFO - API调用成功
+2026-01-27 21:28:09 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:28:09 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:28:15 - AIClient - INFO - API调用成功
+2026-01-27 21:28:15 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_performance_ai_surprise
+2026-01-27 21:28:15 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:28:19 - AIClient - INFO - API调用成功
+2026-01-27 21:28:19 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 1 个字段
+2026-01-27 21:28:19 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:28:23 - AIClient - INFO - API调用成功
+2026-01-27 21:28:23 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_capacity_expansion
+2026-01-27 21:28:23 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:28:30 - AIClient - INFO - API调用成功
+2026-01-27 21:28:30 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:28:30 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:28:37 - AIClient - INFO - API调用成功
+2026-01-27 21:28:37 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_order_revenue_growth
+2026-01-27 21:28:37 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:28:45 - AIClient - INFO - API调用成功
+2026-01-27 21:28:45 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:28:45 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:28:53 - AIClient - INFO - API调用成功
+2026-01-27 21:28:53 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_supply_chain_resilience
+2026-01-27 21:28:53 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:29:00 - AIClient - INFO - API调用成功
+2026-01-27 21:29:00 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:29:00 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:29:05 - AIClient - INFO - API调用成功
+2026-01-27 21:29:05 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_momentum
+2026-01-27 21:29:05 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:29:12 - AIClient - INFO - API调用成功
+2026-01-27 21:29:12 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:29:12 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:29:18 - AIClient - INFO - API调用成功
+2026-01-27 21:29:18 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_nse_finechem_semiconductor
+2026-01-27 21:29:18 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:29:25 - AIClient - INFO - API调用成功
+2026-01-27 21:29:25 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:29:25 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:29:32 - AIClient - INFO - API调用成功
+2026-01-27 21:29:32 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_grid_automation_leader
+2026-01-27 21:29:32 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:29:39 - AIClient - INFO - API调用成功
+2026-01-27 21:29:39 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:29:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:29:44 - AIClient - INFO - API调用成功
+2026-01-27 21:29:44 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_driven_volume
+2026-01-27 21:29:44 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:29:51 - AIClient - INFO - API调用成功
+2026-01-27 21:29:51 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:29:51 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:29:59 - AIClient - INFO - API调用成功
+2026-01-27 21:29:59 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_domestic_substitution
+2026-01-27 21:29:59 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:30:02 - AIClient - INFO - API调用成功
+2026-01-27 21:30:02 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-27 21:30:02 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:30:07 - AIClient - INFO - API调用成功
+2026-01-27 21:30:07 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_momentum
+2026-01-27 21:30:07 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:30:11 - AIClient - INFO - API调用成功
+2026-01-27 21:30:11 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:30:11 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:30:17 - AIClient - INFO - API调用成功
+2026-01-27 21:30:17 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_microled_vehicle_light
+2026-01-27 21:30:17 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:30:23 - AIClient - INFO - API调用成功
+2026-01-27 21:30:23 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:30:23 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:30:29 - AIClient - INFO - API调用成功
+2026-01-27 21:30:29 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_repurchase_signal
+2026-01-27 21:30:29 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:30:36 - AIClient - INFO - API调用成功
+2026-01-27 21:30:36 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:30:36 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:30:43 - AIClient - INFO - API调用成功
+2026-01-27 21:30:43 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_green_tech_breakthrough
+2026-01-27 21:30:43 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:30:49 - AIClient - INFO - API调用成功
+2026-01-27 21:30:49 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:30:49 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:30:55 - AIClient - INFO - API调用成功
+2026-01-27 21:30:55 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_leader_growth
+2026-01-27 21:30:55 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:31:01 - AIClient - INFO - API调用成功
+2026-01-27 21:31:01 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:31:01 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:31:08 - AIClient - INFO - API调用成功
+2026-01-27 21:31:08 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_dividend_roe_improvement
+2026-01-27 21:31:08 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:31:14 - AIClient - INFO - API调用成功
+2026-01-27 21:31:14 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:31:14 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:31:20 - AIClient - INFO - API调用成功
+2026-01-27 21:31:20 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_turnaround
+2026-01-27 21:31:20 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:31:26 - AIClient - INFO - API调用成功
+2026-01-27 21:31:26 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:31:26 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:31:33 - AIClient - INFO - API调用成功
+2026-01-27 21:31:33 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_ip_gaming
+2026-01-27 21:31:33 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:31:39 - AIClient - INFO - API调用成功
+2026-01-27 21:31:39 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:31:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:31:45 - AIClient - INFO - API调用成功
+2026-01-27 21:31:45 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_robot_transformation
+2026-01-27 21:31:45 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:31:53 - AIClient - INFO - API调用成功
+2026-01-27 21:31:53 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:31:53 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:31:59 - AIClient - INFO - API调用成功
+2026-01-27 21:31:59 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_national_diversified
+2026-01-27 21:31:59 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:32:06 - AIClient - INFO - API调用成功
+2026-01-27 21:32:06 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:32:06 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:32:13 - AIClient - INFO - API调用成功
+2026-01-27 21:32:13 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_engineering_ai_momentum
+2026-01-27 21:32:13 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:32:19 - AIClient - INFO - API调用成功
+2026-01-27 21:32:19 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:32:19 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:32:25 - AIClient - INFO - API调用成功
+2026-01-27 21:32:25 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_driven
+2026-01-27 21:32:25 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:32:32 - AIClient - INFO - API调用成功
+2026-01-27 21:32:32 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:32:32 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:32:38 - AIClient - INFO - API调用成功
+2026-01-27 21:32:38 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_growth_momentum
+2026-01-27 21:32:38 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:32:44 - AIClient - INFO - API调用成功
+2026-01-27 21:32:44 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:32:44 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:32:54 - AIClient - INFO - API调用成功
+2026-01-27 21:32:54 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_export_brand_growth
+2026-01-27 21:32:54 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:33:02 - AIClient - INFO - API调用成功
+2026-01-27 21:33:02 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:33:02 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:33:08 - AIClient - INFO - API调用成功
+2026-01-27 21:33:08 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_advanced_manufacturing_leader
+2026-01-27 21:33:08 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:33:14 - AIClient - INFO - API调用成功
+2026-01-27 21:33:14 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:33:14 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:33:20 - AIClient - INFO - API调用成功
+2026-01-27 21:33:20 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_growth_demand
+2026-01-27 21:33:20 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:33:29 - AIClient - INFO - API调用成功
+2026-01-27 21:33:29 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:33:29 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:33:37 - AIClient - INFO - API调用成功
+2026-01-27 21:33:37 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_bank_quality_growth
+2026-01-27 21:33:37 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:33:44 - AIClient - INFO - API调用成功
+2026-01-27 21:33:44 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:33:44 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:33:51 - AIClient - INFO - API调用成功
+2026-01-27 21:33:51 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_bottom_value
+2026-01-27 21:33:51 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:33:57 - AIClient - INFO - API调用成功
+2026-01-27 21:33:57 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:33:57 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:34:02 - AIClient - INFO - API调用成功
+2026-01-27 21:34:02 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_herbicide_price_growth
+2026-01-27 21:34:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:34:09 - AIClient - INFO - API调用成功
+2026-01-27 21:34:09 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 21:34:09 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:34:15 - AIClient - INFO - API调用成功
+2026-01-27 21:34:15 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_volume_price_momentum
+2026-01-27 21:34:15 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:34:21 - AIClient - INFO - API调用成功
+2026-01-27 21:34:21 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:34:21 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:34:27 - AIClient - INFO - API调用成功
+2026-01-27 21:34:27 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_3d_printing_leader
+2026-01-27 21:34:27 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:34:35 - AIClient - INFO - API调用成功
+2026-01-27 21:34:35 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 21:34:35 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:34:42 - AIClient - INFO - API调用成功
+2026-01-27 21:34:42 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_ai_optics_supplier
+2026-01-27 21:34:42 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 21:34:49 - AIClient - INFO - API调用成功
+2026-01-27 21:34:49 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 21:34:49 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 21:34:55 - AIClient - INFO - API调用成功
+2026-01-27 21:34:55 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gov_cultural_tourism
+2026-01-27 21:52:04 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 21:52:04 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 21:52:06 - WordQuantClient - INFO - 登录成功
+2026-01-27 21:52:06 - WordQuantClient - INFO - 开始获取数据字段，总数: 2645
+2026-01-27 21:53:24 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 21:53:24 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 21:53:25 - WordQuantClient - INFO - 登录成功
