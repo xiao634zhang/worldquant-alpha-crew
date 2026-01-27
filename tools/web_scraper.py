@@ -125,58 +125,123 @@ class EastmoneyScraper(WebScraper):
         Returns:
             研报列表
         """
-        url = f"{self.base_url}/stock_list.html"
-        params = {
-            "page": page,
-            "pagesize": limit
-        }
-
-        if industry:
-            params["industry"] = industry
-
+        url = f"{self.base_url}/stock.jshtml"
+        
         try:
             self.logger.info(f"获取研报列表，页码: {page}")
 
+            # 发送请求
             response = requests.get(
                 url,
-                params=params,
                 headers=self.headers,
                 timeout=self.timeout
             )
             response.raise_for_status()
 
-            soup = BeautifulSoup(response.text, 'html.parser')
-
-            reports = []
-
-            # 解析研报列表（需要根据实际HTML结构调整）
-            # 这里是一个示例，需要根据实际页面结构调整
-            report_items = soup.find_all('div', class_='report_item')
-
-            for item in report_items:
-                try:
-                    report = {
-                        "title": self._extract_text(item, 'a', class_='title'),
-                        "author": self._extract_text(item, 'span', class_='author'),
-                        "date": self._extract_text(item, 'span', class_='date'),
-                        "institution": self._extract_text(item, 'span', class_='institution'),
-                        "rating": self._extract_text(item, 'span', class_='rating'),
-                        "target_price": self._extract_text(item, 'span', class_='target_price'),
-                        "url": self._extract_attr(item, 'a', class_='title', 'href')
-                    }
-
-                    if report["title"]:
-                        reports.append(report)
-
-                except Exception as e:
-                    self.logger.warning(f"解析研报项失败: {str(e)}")
-                    continue
+            # 直接从HTML中提取initdata_stock变量
+            reports = self._extract_initdata_from_html(response.text, limit)
 
             self.logger.info(f"成功获取 {len(reports)} 篇研报")
             return reports
 
         except Exception as e:
             self.logger.error(f"获取研报列表失败: {str(e)}")
+            import traceback
+            traceback.print_exc()
+            return []
+
+    def _extract_initdata_from_html(self, html_content: str, limit: int = 10) -> List[Dict[str, Any]]:
+        """
+        从HTML中提取initdata_stock变量数据
+
+        Args:
+            html_content: HTML内容
+            limit: 数量限制
+
+        Returns:
+            研报列表
+        """
+        try:
+            import re
+            import json
+
+            # 查找initdata_stock变量
+            # 注意：实际格式是 var initdata_stock= {...}，等号后可能没有空格
+            # 使用更灵活的匹配方式
+            start_marker = 'var initdata_stock='
+            if start_marker not in html_content:
+                self.logger.warning("未找到initdata_stock变量")
+                return []
+
+            # 找到起始位置
+            start_pos = html_content.find(start_marker)
+            if start_pos == -1:
+                self.logger.warning("未找到initdata_stock变量起始位置")
+                return []
+
+            # 从等号后开始查找JSON
+            json_start = start_pos + len(start_marker)
+
+            # 查找JSON的结束位置（找到匹配的右大括号）
+            brace_count = 0
+            json_end = json_start
+            for i, char in enumerate(html_content[json_start:], json_start):
+                if char == '{':
+                    brace_count += 1
+                elif char == '}':
+                    brace_count -= 1
+                    if brace_count == 0:
+                        json_end = i + 1
+                        break
+
+            if brace_count != 0:
+                self.logger.warning("无法找到完整的JSON数据")
+                return []
+
+            # 提取JSON字符串
+            json_str = html_content[json_start:json_end]
+            data = json.loads(json_str)
+
+            # 提取数据列表
+            reports_data = data.get('data', [])
+
+            # 限制返回数量
+            if limit > 0:
+                reports_data = reports_data[:limit]
+
+            # 转换为标准格式
+            reports = []
+            for item in reports_data:
+                report = {
+                    "title": item.get("title", ""),
+                    "stock_code": item.get("stockCode", ""),
+                    "stock_name": item.get("stockName", ""),
+                    "org_name": item.get("orgName", ""),
+                    "org_short_name": item.get("orgSName", ""),
+                    "author": item.get("researcher", ""),
+                    "publish_date": item.get("publishDate", ""),
+                    "rating": item.get("emRatingName", ""),
+                    "rating_change": item.get("ratingChange", ""),
+                    "industry": item.get("indvInduName", ""),
+                    "info_code": item.get("infoCode", ""),
+                    "encode_url": item.get("encodeUrl", ""),
+                    "target_price": item.get("indvAimPriceT", ""),
+                    "eps_this_year": item.get("predictThisYearEps", ""),
+                    "eps_next_year": item.get("predictNextYearEps", ""),
+                    "pe_this_year": item.get("predictThisYearPe", ""),
+                    "pe_next_year": item.get("predictNextYearPe", ""),
+                }
+
+                if report["title"]:
+                    reports.append(report)
+
+            self.logger.info(f"从HTML中提取到 {len(reports)} 条研报")
+            return reports
+
+        except Exception as e:
+            self.logger.error(f"提取initdata数据失败: {str(e)}")
+            import traceback
+            traceback.print_exc()
             return []
 
     def get_report_detail(self, report_url: str) -> Dict[str, Any]:

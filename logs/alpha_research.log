@@ -22,3 +22,53 @@
 2026-01-27 14:07:35 - AIClient - INFO - AI客户端初始化完成
 2026-01-27 14:07:35 - AIClient - INFO - Qwen3-vl-plus客户端初始化完成，模型: qwen-plus
 2026-01-27 14:07:47 - AIClient - INFO - Qwen API调用成功
+2026-01-27 16:03:29 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 16:03:29 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 16:03:29 - WebScraper - INFO - 获取研报列表，页码: 1
+2026-01-27 16:03:29 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 16:03:29 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 16:03:29 - WebScraper - INFO - 巨潮资讯爬虫初始化完成
+2026-01-27 16:03:29 - WebScraper - INFO - 搜索研报，关键词: 研报
+2026-01-27 16:03:30 - WebScraper - ERROR - 搜索研报失败: 500 Server Error: Internal Server Error for url: http://www.cninfo.com.cn/new/hisAnnouncement/query?keyword=%E7%A0%94%E6%8A%A5&pageNum=1&pageSize=3
+2026-01-27 16:10:01 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 17:21:54 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 17:21:54 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 17:21:54 - WebScraper - INFO - 获取研报列表，页码: 1
+2026-01-27 17:21:54 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 17:21:54 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 17:22:51 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 17:22:51 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 17:22:51 - WebScraper - INFO - 获取研报列表，页码: 1
+2026-01-27 17:22:51 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 17:22:51 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 17:27:56 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 17:27:56 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 17:27:56 - WebScraper - INFO - 从HTML中提取到 5 条研报
+2026-01-27 17:28:56 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 17:28:56 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 17:28:56 - WebScraper - INFO - 从HTML中提取到 5 条研报
+2026-01-27 17:30:12 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 17:30:12 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 17:30:12 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 17:30:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 17:30:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 17:30:18 - AIClient - INFO - API调用成功
+2026-01-27 17:30:18 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 1 个字段
+2026-01-27 17:30:39 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 17:30:39 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 17:30:39 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 17:30:39 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 17:30:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 17:30:45 - AIClient - INFO - API调用成功
+2026-01-27 17:30:45 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_titanium_leader
+2026-01-27 17:36:37 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 17:36:37 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 17:36:37 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 17:36:37 - DataManager - INFO - [DataManager] 开始验证公式: rank(ts_mean(eps, 3) - 0.87) * rank(ts_mean(roe, 3))...
+2026-01-27 17:36:37 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 17:36:37 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 17:36:38 - WordQuantClient - ERROR - 登录失败: 429 - {
+  "message":"API rate limit exceeded"
+}
+2026-01-27 17:36:38 - DataManager - ERROR - [DataManager] 登录失败: HTTP错误: 429
+2026-01-27 17:36:38 - DataManager - INFO - [DataManager] 公式验证完成，是否有效: True，错误: 0，警告: 1
