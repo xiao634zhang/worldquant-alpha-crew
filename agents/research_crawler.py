@@ -5,6 +5,7 @@
 
 from typing import Dict, Any, Optional
 from pathlib import Path
+from crewai import Task
 from agents.base_agent import BaseAgent
 
 
@@ -20,12 +21,21 @@ class ResearchCrawlerAgent(BaseAgent):
         Args:
             config_path: 配置文件路径
         """
-        super().__init__("ResearchCrawler", config_path)
+        super().__init__(
+            name="ResearchCrawler",
+            role="金融研报爬取专家",
+            goal="从各种数据源获取高质量的金融研报文本",
+            backstory="你是一位经验丰富的金融研报爬取专家，擅长从聚宽、东方财富等金融平台提取研报文本，能够准确识别和提取策略观点与量化逻辑。",
+            config_path=config_path
+        )
         self.log_info("研报爬取智能体初始化完成")
 
-    def execute(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+    def create_crawl_task(
+        self,
+        input_data: Dict[str, Any]
+    ) -> Task:
         """
-        执行研报爬取任务
+        创建研报爬取任务
 
         Args:
             input_data: 输入数据，可包含:
@@ -34,11 +44,55 @@ class ResearchCrawlerAgent(BaseAgent):
                 - source: 数据源（可选，用于标识来源）
 
         Returns:
-            执行结果，包含:
-                - success: 是否成功
-                - report_text: 研报文本
-                - metadata: 元数据（来源、日期等）
-                - error: 错误信息（如果失败）
+            CrewAI Task对象
+        """
+        # 构建任务描述
+        if "file_path" in input_data:
+            description = f"""
+            从文件路径读取研报内容：
+            文件路径: {input_data['file_path']}
+
+            请读取该文件内容并返回完整的研报文本。
+            """
+        elif "text" in input_data:
+            description = f"""
+            处理直接提供的研报文本：
+            来源: {input_data.get('source', 'direct_input')}
+
+            研报文本: {input_data['text']}
+
+            请返回该研报文本，并提取基本元数据（长度、字数、是否包含中文等）。
+            """
+        else:
+            description = "请从指定的数据源获取研报文本。"
+
+        expected_output = """
+        {
+            "success": true,
+            "report_text": "完整的研报文本内容",
+            "source": "数据来源",
+            "metadata": {
+                "length": 文本长度,
+                "word_count": 字数,
+                "has_chinese": 是否包含中文
+            }
+        }
+        """
+
+        return self.create_task(
+            description=description,
+            expected_output=expected_output
+        )
+
+    def execute(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        执行研报爬取任务（向后兼容的方法）
+
+        Args:
+            input_data: 输入数据
+
+        Returns:
+            执行结果
         """
         try:
             self.log_info("开始执行研报爬取任务")

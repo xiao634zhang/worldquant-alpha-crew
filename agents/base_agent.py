@@ -4,24 +4,36 @@
 """
 
 import logging
-from abc import ABC, abstractmethod
 from typing import Any, Dict, Optional
+from crewai import Agent, Task
 from utils.logger import setup_logger
 from utils.config_loader import get_config
 
 
-class BaseAgent(ABC):
+class BaseAgent:
     """
-    基础智能体抽象类
+    基础智能体类，包装CrewAI的Agent
     """
 
-    def __init__(self, name: str, config_path: str = "config.yaml"):
+    def __init__(
+        self,
+        name: str,
+        role: str,
+        goal: str,
+        backstory: str,
+        config_path: str = "config.yaml",
+        verbose: bool = True
+    ):
         """
         初始化智能体
 
         Args:
             name: 智能体名称
+            role: 智能体角色
+            goal: 智能体目标
+            backstory: 智能体背景故事
             config_path: 配置文件路径
+            verbose: 是否详细输出
         """
         self.name = name
         self.config = get_config(config_path)
@@ -36,20 +48,41 @@ class BaseAgent(ABC):
             backup_count=log_config.get("backup_count", 5)
         )
 
+        # 创建CrewAI Agent
+        self.agent = Agent(
+            role=role,
+            goal=goal,
+            backstory=backstory,
+            verbose=verbose,
+            allow_delegation=False
+        )
+
         self.logger.info(f"智能体 {name} 初始化成功")
 
-    @abstractmethod
-    def execute(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+    def create_task(
+        self,
+        description: str,
+        expected_output: str,
+        context: Optional[Task] = None
+    ) -> Task:
         """
-        执行智能体任务（抽象方法，子类必须实现）
+        创建CrewAI任务
 
         Args:
-            input_data: 输入数据字典
+            description: 任务描述
+            expected_output: 期望输出
+            context: 上下文任务
 
         Returns:
-            执行结果字典
+            CrewAI Task对象
         """
-        pass
+        task = Task(
+            description=description,
+            expected_output=expected_output,
+            agent=self.agent,
+            context=context
+        )
+        return task
 
     def validate_input(self, input_data: Dict[str, Any], required_keys: list) -> bool:
         """
