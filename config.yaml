@@ -10,11 +10,23 @@ wordquant:
 
 # AI模型配置
 ai:
-  api_key: "YOUR_DEEPSEEK_KEY"
+  # DeepSeek配置
+  api_key: "sk-cb304dc7540b4b858aac0bc716551d04"
+  base_url: "https://api.deepseek.com/v1"
   model: "deepseek-chat"
   temperature: 0.1
   max_tokens: 2000
   timeout: 30
+  max_retries: 3
+  retry_delay: 2
+
+  # Qwen3-vl-plus配置（支持图片识别）
+  qwen:
+    api_key: "sk-31e47d038da142009ff80dc0e73dbf28"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-vl-plus"
+    temperature: 0.1
+    max_tokens: 2000
 
 # 日志配置
 logging:
