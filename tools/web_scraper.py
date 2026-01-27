@@ -118,21 +118,78 @@ class EastmoneyScraper(WebScraper):
         use_selenium: bool = False
     ) -> List[Dict[str, Any]]:
         """
-        获取研报列表
+        获取研报列表（支持多页爬取）
 
         Args:
             industry: 行业（可选）
-            page: 页码
-            limit: 数量限制
-            use_selenium: 是否使用Selenium（模拟浏览器）
+            page: 起始页码
+            limit: 数量限制（当limit > 50时，自动进行多页爬取）
+            use_selenium: 是否使用Playwright（模拟浏览器）
 
         Returns:
             研报列表
         """
-        if use_selenium:
-            return self._get_report_list_selenium(page, limit)
-        else:
-            return self._get_report_list_requests(page, limit)
+        # 如果limit <= 50，直接爬取单页
+        if limit <= 50:
+            if use_selenium:
+                return self._get_report_list_selenium(page, limit)
+            else:
+                return self._get_report_list_requests(page, limit)
+
+        # 否则进行多页爬取
+        return self._get_report_list_multipage(page, limit, use_selenium)
+
+    def _get_report_list_multipage(
+        self,
+        start_page: int = 1,
+        total_limit: int = 100,
+        use_selenium: bool = False
+    ) -> List[Dict[str, Any]]:
+        """
+        多页爬取研报列表
+
+        Args:
+            start_page: 起始页码
+            total_limit: 总数量限制
+            use_selenium: 是否使用Playwright
+
+        Returns:
+            研报列表
+        """
+        all_reports = []
+        current_page = start_page
+        remaining = total_limit
+
+        self.logger.info(f"开始多页爬取，目标数量: {total_limit}")
+
+        while remaining > 0:
+            # 每页最多50条
+            current_limit = min(remaining, 50)
+
+            if use_selenium:
+                reports = self._get_report_list_selenium(current_page, current_limit)
+            else:
+                reports = self._get_report_list_requests(current_page, current_limit)
+
+            if not reports:
+                self.logger.warning(f"第 {current_page} 页没有数据，停止爬取")
+                break
+
+            all_reports.extend(reports)
+            remaining -= len(reports)
+            current_page += 1
+
+            # 如果获取的数据少于请求的数量，说明没有更多数据了
+            if len(reports) < current_limit:
+                self.logger.info(f"第 {current_page-1} 页数据不足，已获取所有可用数据")
+                break
+
+            # 如果已经获取了足够的数据，停止爬取
+            if len(all_reports) >= total_limit:
+                break
+
+        self.logger.info(f"多页爬取完成，共获取 {len(all_reports)} 篇研报")
+        return all_reports[:total_limit]
 
     def _get_report_list_requests(self, page: int = 1, limit: int = 10) -> List[Dict[str, Any]]:
         """
@@ -188,6 +245,7 @@ class EastmoneyScraper(WebScraper):
                 # 启动Chromium浏览器
                 browser = p.chromium.launch(
                     headless=True,  # 无头模式
+                    channel='chrome',  # 使用chrome而不是headless_shell
                     args=[
                         '--no-sandbox',
                         '--disable-dev-shm-usage',
@@ -209,18 +267,24 @@ class EastmoneyScraper(WebScraper):
                     self.logger.info(f"访问URL: {url}")
                     page_obj.goto(url, timeout=60000)
 
-                    # 等待页面加载完成
+                    # 等待DOM加载完成（不等待所有网络请求）
                     self.logger.info("等待页面加载...")
-                    page_obj.wait_for_load_state('networkidle', timeout=60000)
-                    
-                    # 额外等待JavaScript执行
-                    time.sleep(5)
+                    page_obj.wait_for_load_state('domcontentloaded', timeout=30000)
+
+                    # 额外等待JavaScript执行和数据加载
+                    time.sleep(12)
+
+                    # 等待特定的script标签加载完成（如果有的话）
+                    try:
+                        page_obj.wait_for_selector('script', timeout=5000)
+                    except:
+                        pass
 
                     # 获取页面HTML
                     html_content = page_obj.content()
 
                     # 从HTML中提取initdata_stock变量
-                    reports = self._extract_initdata_from_html(html_content.decode('utf-8'), limit)
+                    reports = self._extract_initdata_from_html(html_content, limit)
 
                     self.logger.info(f"成功获取 {len(reports)} 篇研报")
                     return reports
@@ -237,7 +301,7 @@ class EastmoneyScraper(WebScraper):
 
     def _extract_initdata_from_html(self, html_content: str, limit: int = 10) -> List[Dict[str, Any]]:
         """
-        从HTML中提取initdata_stock变量数据
+        从HTML中提取initdata变量数据
 
         Args:
             html_content: HTML内容
@@ -250,22 +314,30 @@ class EastmoneyScraper(WebScraper):
             import re
             import json
 
-            # 查找initdata_stock变量
-            # 注意：实际格式是 var initdata_stock= {...}，等号后可能没有空格
-            # 使用更灵活的匹配方式
-            start_marker = 'var initdata_stock='
+            # 查找initdata变量
+            # 注意：实际格式是 var initdata= {...} 或 var initdata = {...}
+            # 使用更灵活的匹配方式，去除空格
+            start_marker = 'var initdata'
             if start_marker not in html_content:
-                self.logger.warning("未找到initdata_stock变量")
+                self.logger.warning("未找到initdata变量")
                 return []
 
             # 找到起始位置
             start_pos = html_content.find(start_marker)
             if start_pos == -1:
-                self.logger.warning("未找到initdata_stock变量起始位置")
+                self.logger.warning("未找到initdata变量起始位置")
                 return []
 
-            # 从等号后开始查找JSON
-            json_start = start_pos + len(start_marker)
+            # 找到等号位置
+            eq_pos = html_content.find('=', start_pos)
+            if eq_pos == -1:
+                self.logger.warning("未找到等号")
+                return []
+
+            # 从等号后开始查找JSON，跳过空格
+            json_start = eq_pos + 1
+            while json_start < len(html_content) and html_content[json_start] == ' ':
+                json_start += 1
 
             # 查找JSON的结束位置（找到匹配的右大括号）
             brace_count = 0
