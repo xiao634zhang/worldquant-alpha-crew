@@ -101,63 +101,29 @@ ai:
   api_key: "YOUR_DEEPSEEK_KEY"
 ```
 
-### 环境变量配置
+### 启动项目（重要）
 
-由于CrewAI框架需要使用OpenAI兼容的环境变量，请使用提供的启动脚本：
+**由于CrewAI框架需要OpenAI兼容的环境变量，请使用提供的启动脚本：**
 
-**方法1：使用启动脚本（推荐）**
+**Windows：**
 ```bash
-# Windows
 run_with_env.bat python main.py
+```
 
-# Linux/Mac
+**Linux/Mac：**
+```bash
 chmod +x run_with_env.sh
 ./run_with_env.sh python main.py
 ```
 
-启动脚本会自动设置以下环境变量：
+启动脚本会自动设置：
 - `OPENAI_API_KEY`：从config.yaml读取的DeepSeek密钥
 - `OPENAI_API_BASE`：DeepSeek API地址
 - `PYTHONIOENCODING`：UTF-8编码（解决中文乱码）
 
-**方法2：手动设置环境变量**
-```bash
-# Windows PowerShell
-$env:OPENAI_API_KEY="sk-cb304dc7540b4b858aac0bc716551d04"
-$env:OPENAI_API_BASE="https://api.deepseek.com"
-$env:PYTHONIOENCODING="utf-8"
-python main.py
-
-# Linux/Mac
-export OPENAI_API_KEY="sk-cb304dc7540b4b858aac0bc716551d04"
-export OPENAI_API_BASE="https://api.deepseek.com"
-export PYTHONIOENCODING="utf-8"
-python main.py
-```
-
-### 运行程序
-
-**测试完整工作流程（推荐）：**
-```bash
-# Windows
-run_with_env.bat python main.py
-
-# Linux/Mac
-./run_with_env.sh python main.py
-```
-
-**测试各个智能体：**
-```bash
-# Windows
-run_with_env.bat python main.py --test-agents
-
-# Linux/Mac
-./run_with_env.sh python main.py --test-agents
-```
-
-### 解决中文乱码问题
-
-如果在Windows PowerShell中遇到中文乱码，请使用启动脚本 `run_with_env.bat`，它会自动设置正确的编码。
+**注意**：
+- 不要直接运行 `python main.py`，否则会报错
+- 如果遇到中文乱码，使用启动脚本即可解决
 
 ---
 
