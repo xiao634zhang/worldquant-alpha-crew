@@ -1,43 +1,270 @@
 {
-  "strategy_analysis": {
-    "core_logic": "基于禾迈股份大储和户储业务进入收获期、微逆竞争趋缓的积极预期，策略关注其未来业绩改善带来的股价上涨机会。",
-    "involved_fields": [
-      "eps",
-      "pe_ratio",
-      "close"
-    ],
-    "time_period": "daily",
-    "expected_relation": "positive",
-    "key_conditions": [
-      {
-        "field": "eps",
-        "operator": ">",
-        "value": "0"
-      },
-      {
-        "field": "pe_ratio",
-        "operator": "<",
-        "value": "50"
+  "single_test": {
+    "strategy_analysis": {
+      "core_logic": "通过分析紫金矿业收购Allied Gold的事件，预期该收购将增强公司在黄金板块的综合实力，从而可能提升公司股价表现。",
+      "involved_fields": [
+        "close",
+        "volume",
+        "market_cap"
+      ],
+      "time_period": "daily",
+      "expected_relation": "positive",
+      "key_conditions": [
+        {
+          "field": "market_cap",
+          "operator": ">",
+          "value": "1000亿"
+        },
+        {
+          "field": "close",
+          "operator": ">",
+          "value": "10"
+        }
+      ],
+      "parameters": {
+        "market_cap_threshold": "1000亿",
+        "price_threshold": "10"
       }
-    ],
-    "parameters": {
-      "eps_threshold": "0",
-      "pe_limit": "50"
+    },
+    "alpha_engineering": {
+      "formula_name": "alpha_gold_acquisition_momentum",
+      "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20)) * rank(log(market_cap)) * (market_cap > 10000000000) * (close > 10)",
+      "description": "基于黄金收购事件的动量因子，结合短期价格动量、成交量放大效应和大市值筛选条件。",
+      "fields_used": [
+        "close",
+        "volume",
+        "market_cap"
+      ],
+      "logic_explanation": "通过5日/20日均价比率捕捉短期价格动量，5日/20日成交量比率识别资金关注度，对数市值确保大市值偏好，最后用市值>1000亿和股价>10元进行基本面筛选。"
+    },
+    "data_fields": [],
+    "functions": []
+  },
+  "multi_test": [
+    {
+      "report_title": "禾迈股份2025年业绩预告点评：大储和户储进入收获期，微逆竞争趋缓有望平稳增长",
+      "stock": "禾迈股份",
+      "strategy": {
+        "core_logic": "基于禾迈股份在大储和户储业务进入收获期以及微逆竞争趋缓的预期，策略核心是寻找在储能和逆变器领域具备增长潜力且竞争环境改善的标的。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "revenue_growth",
+          "profit_margin"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "revenue_growth",
+            "operator": ">",
+            "value": "行业平均"
+          },
+          {
+            "field": "profit_margin",
+            "operator": ">",
+            "value": "去年同期"
+          }
+        ],
+        "parameters": {
+          "revenue_growth_threshold": "行业平均",
+          "profit_margin_comparison": "去年同期"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_storage_inverter_growth",
+        "formula": "rank(ts_mean(returns, 5) * 0.3 + rank(revenue_growth - ts_mean(revenue_growth, 20)) * 0.4 + rank(profit_margin - ts_mean(profit_margin, 60)) * 0.3) * sign(volume / ts_mean(volume, 20) - 1)",
+        "description": "结合短期动量、营收增长相对优势和利润率改善趋势，筛选储能逆变器领域具备增长潜力的标的，并通过成交量确认市场关注度。",
+        "fields_used": [
+          "close",
+          "volume",
+          "revenue_growth",
+          "profit_margin",
+          "returns"
+        ],
+        "logic_explanation": "通过5日收益率动量捕捉短期趋势，用营收增长相对20日均值的排名识别增长优势，用利润率相对60日均值的排名识别盈利改善，最后用成交量放大因子确认市场共识。"
+      },
+      "elapsed_time": 15.130762338638306
+    },
+    {
+      "report_title": "芯联万物，智启未来",
+      "stock": "新恒汇",
+      "strategy": {
+        "core_logic": "该研报标题'芯联万物，智启未来'及公司'新恒汇'暗示策略可能聚焦于半导体/物联网等科技成长板块，通过识别处于技术前沿、具备互联智能属性的公司来捕捉未来增长机会。",
+        "involved_fields": [
+          "industry",
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "半导体/电子元件/物联网"
+          },
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "20日均线"
+          }
+        ],
+        "parameters": {
+          "industry_filter": "半导体/电子元件/物联网",
+          "ma_period": "20"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_semiconductor_momentum",
+        "formula": "if(industry == '半导体' || industry == '电子元件' || industry == '物联网', rank(close / ts_mean(close, 20)) * rank(ts_mean(volume, 5) / ts_mean(volume, 20)), 0)",
+        "description": "筛选半导体/电子元件/物联网行业，结合价格突破20日均线和成交量放大的动量因子",
+        "fields_used": [
+          "industry",
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "首先筛选目标行业，然后计算价格相对20日均线的强度排名和短期成交量相对长期成交量的活跃度排名，两者相乘增强信号"
+      },
+      "elapsed_time": 13.213876008987427
+    },
+    {
+      "report_title": "巩固OLED有机材料优势，布局Q布及钙钛矿市场",
+      "stock": "莱特光电",
+      "strategy": {
+        "core_logic": "该研报强调莱特光电在OLED有机材料领域的优势地位，并关注其在Q布及钙钛矿市场的布局，策略核心在于识别并投资于在特定技术领域具有竞争优势且积极拓展新增长点的公司。",
+        "involved_fields": [
+          "close",
+          "volume"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "0"
+          },
+          {
+            "field": "volume",
+            "operator": ">",
+            "value": "0"
+          }
+        ],
+        "parameters": {
+          "threshold": "N/A",
+          "pe_limit": "N/A"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_volume_price_trend",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20))",
+        "description": "结合短期与长期价格趋势强度与成交量活跃度，识别技术优势且市场关注度提升的股票。",
+        "fields_used": [
+          "close",
+          "volume"
+        ],
+        "logic_explanation": "通过5日与20日均价比排名衡量价格趋势强度，同时用5日与20日成交量比排名衡量资金关注度，两者相乘筛选趋势向好且活跃度提升的股票。"
+      },
+      "elapsed_time": 12.338772535324097
+    },
+    {
+      "report_title": "磁性元件头部企业强化海外布局，积极布局固态变压器领域",
+      "stock": "可立克",
+      "strategy": {
+        "core_logic": "关注磁性元件行业中积极布局海外市场和固态变压器新技术的头部企业，预期这类企业将获得更高的市场关注度和成长潜力。",
+        "involved_fields": [
+          "industry",
+          "market_position",
+          "overseas_expansion",
+          "new_technology"
+        ],
+        "time_period": "monthly",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "industry",
+            "operator": "==",
+            "value": "磁性元件"
+          },
+          {
+            "field": "market_position",
+            "operator": "==",
+            "value": "头部企业"
+          },
+          {
+            "field": "overseas_expansion",
+            "operator": "==",
+            "value": "积极布局"
+          },
+          {
+            "field": "new_technology",
+            "operator": "==",
+            "value": "固态变压器"
+          }
+        ],
+        "parameters": {
+          "industry": "磁性元件",
+          "market_position": "头部企业",
+          "overseas_expansion": "积极布局",
+          "new_technology": "固态变压器"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_magnetic_components_leader",
+        "formula": "if(industry == '磁性元件' && market_position == '头部企业' && overseas_expansion == '积极布局' && new_technology == '固态变压器', 1, 0)",
+        "description": "识别磁性元件行业中积极布局海外市场和固态变压器新技术的头部企业，预期这类企业将获得更高的市场关注度和成长潜力。",
+        "fields_used": [
+          "industry",
+          "market_position",
+          "overseas_expansion",
+          "new_technology"
+        ],
+        "logic_explanation": "通过逻辑与运算同时满足四个关键条件：行业为磁性元件、市场地位为头部企业、海外扩张为积极布局、新技术为固态变压器，满足条件则赋值为1，否则为0。"
+      },
+      "elapsed_time": 14.356687068939209
+    },
+    {
+      "report_title": "收购Allied Gold，强化黄金板块综合实力",
+      "stock": "紫金矿业",
+      "strategy": {
+        "core_logic": "通过分析紫金矿业收购Allied Gold的事件，预期该收购将增强公司在黄金板块的综合实力，从而可能提升公司股价表现。",
+        "involved_fields": [
+          "close",
+          "volume",
+          "market_cap"
+        ],
+        "time_period": "daily",
+        "expected_relation": "positive",
+        "key_conditions": [
+          {
+            "field": "market_cap",
+            "operator": ">",
+            "value": "1000亿"
+          },
+          {
+            "field": "close",
+            "operator": ">",
+            "value": "10"
+          }
+        ],
+        "parameters": {
+          "market_cap_threshold": "1000亿",
+          "price_threshold": "10"
+        }
+      },
+      "formula": {
+        "formula_name": "alpha_gold_acquisition_momentum",
+        "formula": "rank(ts_mean(close, 5) / ts_mean(close, 20)) * rank(ts_sum(volume, 5) / ts_sum(volume, 20)) * rank(log(market_cap)) * (market_cap > 10000000000) * (close > 10)",
+        "description": "基于黄金收购事件的动量因子，结合短期价格动量、成交量放大效应和大市值筛选条件。",
+        "fields_used": [
+          "close",
+          "volume",
+          "market_cap"
+        ],
+        "logic_explanation": "通过5日/20日均价比率捕捉短期价格动量，5日/20日成交量比率识别资金关注度，对数市值确保大市值偏好，最后用市值>1000亿和股价>10元进行基本面筛选。"
+      },
+      "elapsed_time": 13.236904382705688
     }
-  },
-  "alpha_formula": {
-    "formula_name": "alpha_hema_improvement",
-    "formula": "rank(ts_mean(eps, 5) * (50 - pe_ratio) / (abs(pe_ratio) + 1) * sign(ts_sum(close, 5) - ts_sum(close, 10)))",
-    "description": "结合EPS增长趋势、低估值PE以及短期价格动量，筛选禾迈股份业绩改善期的正向Alpha机会。",
-    "fields_used": [
-      "eps",
-      "pe_ratio",
-      "close"
-    ],
-    "logic_explanation": "使用5日平均EPS衡量业绩趋势，用(50-PE)构建低估值得分，结合5日与10日价格和的正负号捕捉短期动量方向，通过rank标准化后得到综合因子。"
-  },
-  "data_fields": [],
-  "operators": [],
-  "test_time": 1769515902.7880907,
-  "reports_used": 200
+  ]
 }

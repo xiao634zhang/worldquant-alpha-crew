@@ -50,63 +50,58 @@ class WordQuantClient:
 
         self.logger.info(f"WordQuant客户端初始化完成，API地址: {self.base_url}")
 
-    async def login(self) -> Dict[str, Any]:
+    def login_sync(self) -> Dict[str, Any]:
         """
-        登录WordQuant平台
+        同步登录WordQuant平台（使用requests.Session()）
 
         Returns:
             登录结果
         """
+        import requests
+        
         url = f"{self.base_url}/authentication"
-
-        payload = {
-            "username": self.username,
-            "password": self.password
-        }
-
-        headers = {
-            "Content-Type": "application/json"
-        }
-
+        
         try:
             self.logger.info("正在登录WordQuant平台...")
-
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.post(url, json=payload, headers=headers)
-                response.raise_for_status()
-
-                result = response.json()
-
-                # 保存token
-                if "token" in result:
-                    self.token = result["token"]
-                    self.logger.info("登录成功，已获取token")
-                    return {
-                        "success": True,
-                        "token": self.token,
-                        "user": result.get("user", {})
-                    }
-                else:
-                    self.logger.error(f"登录失败，响应中未找到token: {result}")
-                    return {
-                        "success": False,
-                        "error": "登录失败，未获取到token"
-                    }
-
-        except httpx.HTTPStatusError as e:
+            
+            # 创建session
+            self.session = requests.Session()
+            
+            # 设置认证
+            self.session.auth = (self.username, self.password)
+            
+            # 发送登录请求
+            response = self.session.post(url)
+            response.raise_for_status()
+            
+            self.logger.info("登录成功")
+            return {
+                "success": True,
+                "session": self.session
+            }
+            
+        except requests.exceptions.HTTPError as e:
             self.logger.error(f"登录失败: {e.response.status_code} - {e.response.text}")
             return {
                 "success": False,
                 "error": f"HTTP错误: {e.response.status_code}",
-                "detail": e.response.text
+                "details": e.response.text
             }
         except Exception as e:
-            self.logger.error(f"登录异常: {str(e)}")
+            self.logger.error(f"登录失败: {str(e)}")
             return {
                 "success": False,
-                "error": str(e),
-                "error_type": type(e).__name__
+                "error": str(e)
             }
+    
+    async def login(self) -> Dict[str, Any]:
+        """
+        登录WordQuant平台（异步方法，调用同步版本）
+
+        Returns:
+            登录结果
+        """
+        return self.login_sync()
 
     def _get_headers(self) -> Dict[str, str]:
         """
@@ -313,20 +308,90 @@ class WordQuantClient:
             "error": "重试次数耗尽"
         }
 
-    # 同步方法封装
-    def login_sync(self) -> Dict[str, Any]:
-        """
-        同步登录
-        """
-        import asyncio
-        return asyncio.run(self.login())
-
     def get_data_fields_sync(self, data_set: Optional[str] = None) -> Dict[str, Any]:
         """
-        同步获取数据字段
+        同步获取数据字段（参考machine_lib.py实现）
+        
+        Args:
+            data_set: 数据集ID（可选）
+            
+        Returns:
+            数据字段列表
         """
-        import asyncio
-        return asyncio.run(self.get_data_fields(data_set))
+        import requests
+        import time
+        
+        try:
+            # 重新登录
+            login_result = self.login_sync()
+            if not login_result["success"]:
+                return {
+                    "success": False,
+                    "error": "登录失败",
+                    "data": []
+                }
+            
+            # 获取session
+            session = self.session
+            
+            # 构建URL
+            if data_set:
+                url = f"{self.base_url}/data-fields?dataset.id={data_set}&limit=50&offset={{offset}}"
+                # 获取总数
+                count_response = session.get(url.format(offset=0))
+                if count_response.status_code == 200:
+                    count = count_response.json().get('count', 50)
+                else:
+                    count = 50
+            else:
+                url = f"{self.base_url}/data-fields?limit=50&offset={{offset}}"
+                count = 50
+            
+            self.logger.info(f"开始获取数据字段，总数: {count}")
+            
+            # 分页获取
+            datafields_list = []
+            for offset in range(0, count, 50):
+                try:
+                    response = session.get(url.format(offset=offset))
+                    response.raise_for_status()
+                    
+                    result = response.json()
+                    datafields_list.append(result.get('results', []))
+                    
+                    # 避免频率限制
+                    time.sleep(1)
+                    
+                except Exception as e:
+                    self.logger.error(f"获取数据字段失败（offset={offset}）: {str(e)}")
+                    time.sleep(5)
+                    # 重新登录
+                    login_result = self.login_sync()
+                    if login_result["success"]:
+                        session = self.session
+                        # 重试
+                        response = session.get(url.format(offset=offset))
+                        if response.status_code == 200:
+                            datafields_list.append(response.json().get('results', []))
+            
+            # 展平列表
+            datafields_list_flat = [item for sublist in datafields_list for item in sublist]
+            
+            self.logger.info(f"成功获取 {len(datafields_list_flat)} 个数据字段")
+            
+            return {
+                "success": True,
+                "data": datafields_list_flat,
+                "count": len(datafields_list_flat)
+            }
+            
+        except Exception as e:
+            self.logger.error(f"获取数据字段失败: {str(e)}")
+            return {
+                "success": False,
+                "error": str(e),
+                "data": []
+            }
 
     def create_simulation_sync(
         self,

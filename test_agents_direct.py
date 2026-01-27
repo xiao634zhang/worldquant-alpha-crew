@@ -90,43 +90,72 @@ if isinstance(fields_result, list) and len(fields_result) > 0:
     for field in fields_result[:5]:
         print(f"  - {field}")
 
-# 5. 测试数据管理智能体 - 获取操作符
-print("\n" + "=" * 60)
-print("5. 测试数据管理智能体 - 获取操作符")
-print("=" * 60)
+print("\n============================================================")
+print("5. 测试数据管理智能体 - 获取函数")
+print("============================================================\n")
 
-start_time = time.time()
+functions_result = data_manager.get_all_functions()
+print(f"✅ 函数获取完成，耗时 {elapsed:.2f}秒")
+print(f"结果类型: {type(functions_result)}")
+print(f"结果数量: {len(functions_result)}")
 
-operators_result = data_manager.get_all_functions()
+print("\n============================================================")
+print("6. 测试多个研报（前5条）")
+print("============================================================\n")
 
-elapsed = time.time() - start_time
-print(f"\n✅ 操作符获取完成，耗时 {elapsed:.2f} 秒")
-print(f"结果类型: {type(operators_result)}")
-print(f"结果数量: {len(operators_result) if isinstance(operators_result, list) else 'N/A'}")
+test_reports_count = min(5, len(reports))
+multi_results = []
 
-if isinstance(operators_result, list) and len(operators_result) > 0:
-    print(f"前5个操作符:")
-    for op in operators_result[:5]:
-        print(f"  - {op}")
+for i in range(test_reports_count):
+    report = reports[i]
+    print(f"\n--- 研报 {i+1}/{test_reports_count}: {report['title'][:30]}... ---")
+    
+    start_time = time.time()
+    
+    # 分析研报
+    strategy_result = strategy_analyst.analyze(report['title'] + "\n" + report.get('stock_name', ''))
+    
+    # 生成公式
+    if strategy_result:
+        formula_result = alpha_engineer.generate_formula(strategy_result)
+    else:
+        formula_result = None
+    
+    elapsed = time.time() - start_time
+    
+    multi_results.append({
+        "report_title": report['title'],
+        "stock": report['stock_name'],
+        "strategy": strategy_result,
+        "formula": formula_result,
+        "elapsed_time": elapsed
+    })
+    
+    print(f"✅ 处理完成，耗时 {elapsed:.2f}秒")
 
-# 保存测试结果
-test_results = {
-    "strategy_analysis": strategy_result,
-    "alpha_formula": formula_result,
-    "data_fields": fields_result,
-    "operators": operators_result,
-    "test_time": time.time(),
-    "reports_used": len(reports)
-}
+print(f"\n✅ 多研报测试完成，共处理 {len(multi_results)} 条")
 
-with open('test_agents_results.json', 'w', encoding='utf-8') as f:
-    json.dump(test_results, f, ensure_ascii=False, indent=2)
-
-print("\n" + "=" * 60)
-print("测试完成！")
-print("=" * 60)
+print("\n============================================================")
+print("测试完成")
+print("============================================================")
 print("✅ 策略分析师: 成功分析研报")
 print("✅ Alpha工程师: 成功生成公式")
 print("✅ 数据管理: 成功获取数据字段和操作符")
-print("\n测试结果已保存到 test_agents_results.json")
-print("\n下一步: 测试WordQuant API登录和回测功能")
+print(f"✅ 多研报测试: 成功处理 {len(multi_results)} 条")
+
+# 保存测试结果
+test_results = {
+    "single_test": {
+        "strategy_analysis": strategy_result,
+        "alpha_engineering": formula_result,
+        "data_fields": fields_result,
+        "functions": functions_result
+    },
+    "multi_test": multi_results
+}
+
+with open("test_agents_results.json", "w", encoding="utf-8") as f:
+    json.dump(test_results, f, ensure_ascii=False, indent=2)
+
+print(f"\n测试结果已保存到 test_agents_results.json")
+print(f"\n下一步: 测试WordQuant API登录和回测功能")
