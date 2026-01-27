@@ -24,7 +24,7 @@ class WordQuantClient:
             config_path: 配置文件路径
         """
         self.config = get_config(config_path)
-        self.wq_config = self.config.get_section("wordquant")
+        self.wq_config = self.config.get_section("worldquant")
 
         # 配置日志
         log_config = self.config.get_section("logging")
@@ -334,17 +334,17 @@ class WordQuantClient:
             # 获取session
             session = self.session
             
-            # 构建URL
+            # 构建URL（参考machine_lib.py）
             if data_set:
-                url = f"{self.base_url}/data-fields?dataset.id={data_set}&limit=50&offset={{offset}}"
+                url_template = f"{self.base_url}/data-fields?dataset.id={data_set}&limit=50&offset={{offset}}"
                 # 获取总数
-                count_response = session.get(url.format(offset=0))
+                count_response = session.get(url_template.format(offset=0))
                 if count_response.status_code == 200:
                     count = count_response.json().get('count', 50)
                 else:
                     count = 50
             else:
-                url = f"{self.base_url}/data-fields?limit=50&offset={{offset}}"
+                url_template = f"{self.base_url}/data-fields?limit=50&offset={{offset}}"
                 count = 50
             
             self.logger.info(f"开始获取数据字段，总数: {count}")
@@ -353,7 +353,7 @@ class WordQuantClient:
             datafields_list = []
             for offset in range(0, count, 50):
                 try:
-                    response = session.get(url.format(offset=offset))
+                    response = session.get(url_template.format(offset=offset))
                     response.raise_for_status()
                     
                     result = response.json()
@@ -370,7 +370,7 @@ class WordQuantClient:
                     if login_result["success"]:
                         session = self.session
                         # 重试
-                        response = session.get(url.format(offset=offset))
+                        response = session.get(url_template.format(offset=offset))
                         if response.status_code == 200:
                             datafields_list.append(response.json().get('results', []))
             

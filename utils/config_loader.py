@@ -43,9 +43,9 @@ class ConfigLoader:
 
     def _apply_env_overrides(self) -> None:
         """应用环境变量覆盖配置"""
-        # WordQuant API密钥
+        # WorldQuant API密钥
         if "WORDQUANT_API_KEY" in os.environ:
-            self.config.setdefault("wordquant", {})["api_key"] = os.environ["WORDQUANT_API_KEY"]
+            self.config.setdefault("worldquant", {})["api_key"] = os.environ["WORDQUANT_API_KEY"]
 
         # DeepSeek API密钥
         if "DEEPSEEK_API_KEY" in os.environ:
@@ -96,14 +96,14 @@ class ConfigLoader:
         Returns:
             验证是否通过
         """
-        required_sections = ["wordquant", "ai", "logging"]
+        required_sections = ["worldquant", "ai", "logging"]
         for section in required_sections:
             if section not in self.config:
                 return False
 
         # 检查必需的配置项
-        wordquant = self.config.get("wordquant", {})
-        if "api_key" not in wordquant or wordquant["api_key"] == "YOUR_API_KEY":
+        worldquant = self.config.get("worldquant", {})
+        if "api_key" not in worldquant or worldquant["api_key"] == "YOUR_API_KEY":
             return False
 
         ai = self.config.get("ai", {})

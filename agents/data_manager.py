@@ -7,7 +7,7 @@ import re
 from typing import Dict, Any, List
 from crewai import Task
 from agents.base_agent import BaseAgent
-from tools.wordquant_client import WordQuantClient
+from tools.worldquant_client import WordQuantClient
 
 
 class DataManagerAgent(BaseAgent):

@@ -1,7 +1,7 @@
 # Alpha因子研究与回测系统配置文件
 
-# WordQuant平台配置
-wordquant:
+# WorldQuant平台配置
+worldquant:
   base_url: "https://api.worldquantbrain.com"
   platform_url: "https://platform.worldquantbrain.com"
   timeout: 30

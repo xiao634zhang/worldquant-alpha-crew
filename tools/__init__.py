@@ -3,7 +3,7 @@
 """
 
 from .ai_client import AIClient, DeepSeekClient, QwenVLClient, get_ai_client
-from .wordquant_client import WordQuantClient
+from .worldquant_client import WordQuantClient
 from .web_scraper import WebScraper, EastmoneyScraper, CninfoScraper, get_scraper
 
 __all__ = [

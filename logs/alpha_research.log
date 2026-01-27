@@ -81,3 +81,306 @@
 2026-01-27 18:28:09 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
 2026-01-27 18:28:09 - WebScraper - WARNING - 未找到initdata_stock变量
 2026-01-27 18:28:09 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:25:58 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:25:58 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:25:58 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:25:59 - WebScraper - ERROR - 获取研报列表失败（Playwright方法）: BrowserType.launch: Executable doesn't exist at C:\Users\ASUS\AppData\Local\ms-playwright\chromium_headless_shell-1200\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+2026-01-27 19:27:58 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:27:58 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:27:58 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:27:58 - WebScraper - ERROR - 获取研报列表失败（Playwright方法）: BrowserType.launch: Executable doesn't exist at C:\Users\ASUS\AppData\Local\ms-playwright\chromium_headless_shell-1200\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+2026-01-27 19:30:09 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:30:09 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:30:09 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:30:10 - WebScraper - ERROR - 获取研报列表失败（Playwright方法）: BrowserType.launch: Executable doesn't exist at C:\Users\ASUS\AppData\Local\ms-playwright\chromium_headless_shell-1200\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+2026-01-27 19:31:07 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:31:07 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:31:07 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:31:08 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:31:11 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:32:12 - WebScraper - ERROR - 获取研报列表失败（Playwright方法）: Timeout 60000ms exceeded.
+2026-01-27 19:35:08 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:35:08 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:35:08 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:35:09 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:35:12 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:35:20 - WebScraper - ERROR - 获取研报列表失败（Playwright方法）: 'str' object has no attribute 'decode'
+2026-01-27 19:35:46 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:35:46 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:35:46 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:35:47 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:35:49 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:35:57 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 19:35:57 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:36:39 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:36:39 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:36:39 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:36:40 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:36:42 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:36:50 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 19:36:50 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:36:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:36:51 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 19:36:51 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:38:34 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:38:34 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:39:33 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:39:33 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:39:33 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:39:34 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:39:36 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:39:44 - WebScraper - WARNING - 未找到initdata变量
+2026-01-27 19:39:44 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:39:44 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:39:44 - WebScraper - WARNING - 未找到initdata变量
+2026-01-27 19:39:44 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:40:43 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:40:43 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:40:43 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:40:44 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:40:47 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:41:04 - WebScraper - WARNING - 未找到initdata变量
+2026-01-27 19:41:04 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:41:08 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:41:08 - WebScraper - WARNING - 未找到initdata变量
+2026-01-27 19:41:08 - WebScraper - INFO - 成功获取 0 篇研报
+2026-01-27 19:41:33 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:41:33 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:43:41 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:43:41 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:43:41 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:43:41 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:43:44 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:44:01 - WebScraper - INFO - 从HTML中提取到 5 条研报
+2026-01-27 19:44:01 - WebScraper - INFO - 成功获取 5 篇研报
+2026-01-27 19:44:04 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:44:05 - WebScraper - INFO - 从HTML中提取到 5 条研报
+2026-01-27 19:44:05 - WebScraper - INFO - 成功获取 5 篇研报
+2026-01-27 19:55:16 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:55:16 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:55:16 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:55:17 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:55:17 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:55:17 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:55:18 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:55:20 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:55:37 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:55:37 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:56:39 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:56:39 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:56:39 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:56:39 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:56:39 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:56:39 - WebScraper - INFO - 获取研报列表（requests方法），页码: 2
+2026-01-27 19:56:40 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:56:40 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:56:40 - WebScraper - INFO - 获取研报列表（requests方法），页码: 3
+2026-01-27 19:56:40 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:56:40 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:56:40 - WebScraper - INFO - 获取研报列表（requests方法），页码: 4
+2026-01-27 19:56:40 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:56:40 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 19:57:50 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:57:50 - WebScraper - INFO - 从HTML中提取到 10 条研报
+2026-01-27 19:57:50 - WebScraper - INFO - 成功获取 10 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 开始多页爬取，目标数量: 200
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 19:57:50 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:57:50 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 2
+2026-01-27 19:57:50 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:57:50 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 3
+2026-01-27 19:57:50 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:57:50 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（requests方法），页码: 4
+2026-01-27 19:57:50 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:57:50 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 多页爬取完成，共获取 200 篇研报
+2026-01-27 19:57:50 - WebScraper - INFO - 开始多页爬取，目标数量: 100
+2026-01-27 19:57:50 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 1
+2026-01-27 19:57:51 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:57:54 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:58:11 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:58:11 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:58:15 - WebScraper - INFO - 获取研报列表（Playwright方法），页码: 2
+2026-01-27 19:58:16 - WebScraper - INFO - 访问URL: https://data.eastmoney.com/report/stock.jshtml
+2026-01-27 19:58:19 - WebScraper - INFO - 等待页面加载...
+2026-01-27 19:58:36 - WebScraper - INFO - 从HTML中提取到 50 条研报
+2026-01-27 19:58:36 - WebScraper - INFO - 成功获取 50 篇研报
+2026-01-27 19:58:39 - WebScraper - INFO - 多页爬取完成，共获取 100 篇研报
+2026-01-27 20:07:05 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:07:05 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:07:05 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:07:05 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:08:57 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:08:57 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:08:57 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:08:57 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:10:29 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:10:29 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:10:29 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:10:29 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:10:29 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:10:35 - AIClient - INFO - API调用成功
+2026-01-27 20:10:35 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 20:10:35 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 20:10:35 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:10:35 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:10:35 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:10:35 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:10:42 - AIClient - INFO - API调用成功
+2026-01-27 20:10:42 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_growth
+2026-01-27 20:10:42 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 20:10:42 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 20:10:42 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:11:26 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:11:26 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:11:26 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:11:26 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:11:26 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:11:33 - AIClient - INFO - API调用成功
+2026-01-27 20:11:33 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 20:11:33 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 20:11:33 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:11:33 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:11:33 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:11:33 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:11:41 - AIClient - INFO - API调用成功
+2026-01-27 20:11:41 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hema_improvement
+2026-01-27 20:11:41 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 20:11:41 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 20:11:41 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:11:41 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 20:11:41 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 20:11:42 - WordQuantClient - ERROR - 登录失败: 429 - {
+  "message":"API rate limit exceeded"
+}
+2026-01-27 20:11:42 - DataManager - ERROR - [DataManager] 登录失败: HTTP错误: 429
+2026-01-27 20:23:02 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:23:02 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:23:02 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:23:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:23:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:23:08 - AIClient - INFO - API调用成功
+2026-01-27 20:23:08 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 20:23:08 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 20:23:08 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:23:08 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:23:08 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:23:08 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:23:16 - AIClient - INFO - API调用成功
+2026-01-27 20:23:16 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_valuation_recovery
+2026-01-27 20:23:16 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 20:23:16 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 20:23:16 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:23:16 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 20:23:16 - DataManager - ERROR - [DataManager] 加载数据规范失败: asyncio.run() cannot be called from a running event loop
+2026-01-27 20:23:47 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:23:47 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:23:47 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:23:47 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:23:47 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:23:53 - AIClient - INFO - API调用成功
+2026-01-27 20:23:53 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 20:23:53 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 20:23:53 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:23:53 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:23:53 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:23:53 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:24:00 - AIClient - INFO - API调用成功
+2026-01-27 20:24:00 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_valuation_recovery
+2026-01-27 20:24:00 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 20:24:00 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 20:24:00 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:24:00 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 20:24:00 - DataManager - ERROR - [DataManager] 加载数据规范失败: asyncio.run() cannot be called from a running event loop
+2026-01-27 20:25:30 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:25:53 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:25:53 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 20:25:55 - WordQuantClient - INFO - 登录成功
+2026-01-27 20:26:09 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-27 20:26:09 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:26:09 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:26:09 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:26:09 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:26:15 - AIClient - INFO - API调用成功
+2026-01-27 20:26:15 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 20:26:15 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-27 20:26:15 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 20:26:15 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 20:26:15 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-27 20:26:15 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:26:23 - AIClient - INFO - API调用成功
+2026-01-27 20:26:23 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_valuation_recovery
+2026-01-27 20:26:23 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-27 20:26:23 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-27 20:26:23 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 20:26:23 - DataManager - INFO - [DataManager] 从WordQuant API加载数据规范...
+2026-01-27 20:26:23 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 20:26:24 - WordQuantClient - INFO - 登录成功
+2026-01-27 20:26:24 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 20:26:25 - WordQuantClient - INFO - 登录成功
+2026-01-27 20:26:25 - WordQuantClient - INFO - 开始获取数据字段，总数: 50
+2026-01-27 20:26:26 - WordQuantClient - ERROR - 获取数据字段失败（offset=0）: 400 Client Error: Bad Request for url: https://api.worldquantbrain.com/data-fields?limit=50&offset=0
+2026-01-27 20:26:31 - WordQuantClient - INFO - 正在登录WordQuant平台...
+2026-01-27 20:26:32 - WordQuantClient - INFO - 登录成功
+2026-01-27 20:26:32 - WordQuantClient - INFO - 成功获取 0 个数据字段
+2026-01-27 20:26:32 - DataManager - INFO - [DataManager] 成功加载 0 个数据字段
+2026-01-27 20:26:32 - DataManager - ERROR - [DataManager] 加载数据规范失败: 'WordQuantClient' object has no attribute 'get_data_sets_sync'
+2026-01-27 20:26:32 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:26:39 - AIClient - INFO - API调用成功
+2026-01-27 20:26:39 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 20:26:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:26:47 - AIClient - INFO - API调用成功
+2026-01-27 20:26:47 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_storage_inverter_growth
+2026-01-27 20:26:47 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:26:54 - AIClient - INFO - API调用成功
+2026-01-27 20:26:54 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 20:26:54 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:27:00 - AIClient - INFO - API调用成功
+2026-01-27 20:27:00 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_semiconductor_momentum
+2026-01-27 20:27:00 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:27:06 - AIClient - INFO - API调用成功
+2026-01-27 20:27:06 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-27 20:27:06 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:27:13 - AIClient - INFO - API调用成功
+2026-01-27 20:27:13 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_volume_price_trend
+2026-01-27 20:27:13 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:27:21 - AIClient - INFO - API调用成功
+2026-01-27 20:27:21 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-27 20:27:21 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:27:27 - AIClient - INFO - API调用成功
+2026-01-27 20:27:27 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_magnetic_components_leader
+2026-01-27 20:27:27 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-27 20:27:33 - AIClient - INFO - API调用成功
+2026-01-27 20:27:33 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-27 20:27:33 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-27 20:27:40 - AIClient - INFO - API调用成功
+2026-01-27 20:27:40 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gold_acquisition_momentum

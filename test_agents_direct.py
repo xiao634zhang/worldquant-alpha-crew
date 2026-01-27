@@ -100,10 +100,10 @@ print(f"结果类型: {type(functions_result)}")
 print(f"结果数量: {len(functions_result)}")
 
 print("\n============================================================")
-print("6. 测试多个研报（前5条）")
+print("6. 测试多个研报（前50条）")
 print("============================================================\n")
 
-test_reports_count = min(5, len(reports))
+test_reports_count = min(50, len(reports))
 multi_results = []
 
 for i in range(test_reports_count):
