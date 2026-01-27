@@ -72,3 +72,12 @@
 }
 2026-01-27 17:36:38 - DataManager - ERROR - [DataManager] 登录失败: HTTP错误: 429
 2026-01-27 17:36:38 - DataManager - INFO - [DataManager] 公式验证完成，是否有效: True，错误: 0，警告: 1
+2026-01-27 18:27:02 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 18:27:02 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 18:27:02 - WebScraper - INFO - 获取研报列表（Selenium方法），页码: 1
+2026-01-27 18:27:54 - WebScraper - ERROR - 获取研报列表失败（Selenium方法）: Could not reach host. Are you offline?
+2026-01-27 18:28:09 - WebScraper - INFO - 网页爬虫初始化完成
+2026-01-27 18:28:09 - WebScraper - INFO - 东方财富研报爬虫初始化完成
+2026-01-27 18:28:09 - WebScraper - INFO - 获取研报列表（requests方法），页码: 1
+2026-01-27 18:28:09 - WebScraper - WARNING - 未找到initdata_stock变量
+2026-01-27 18:28:09 - WebScraper - INFO - 成功获取 0 篇研报

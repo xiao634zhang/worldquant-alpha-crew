@@ -9,13 +9,7 @@ import json
 from typing import Dict, Any, List, Optional
 import requests
 from bs4 import BeautifulSoup
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from webdriver_manager.chrome import ChromeDriverManager
+from playwright.sync_api import sync_playwright
 from utils.logger import setup_logger
 from utils.config_loader import get_config
 
@@ -178,7 +172,7 @@ class EastmoneyScraper(WebScraper):
 
     def _get_report_list_selenium(self, page: int = 1, limit: int = 10) -> List[Dict[str, Any]]:
         """
-        使用Selenium（模拟浏览器）获取研报列表
+        使用Playwright（模拟浏览器）获取研报列表
 
         Args:
             page: 页码
@@ -188,50 +182,55 @@ class EastmoneyScraper(WebScraper):
             研报列表
         """
         try:
-            self.logger.info(f"获取研报列表（Selenium方法），页码: {page}")
+            self.logger.info(f"获取研报列表（Playwright方法），页码: {page}")
 
-            # 配置Chrome选项
-            chrome_options = Options()
-            chrome_options.add_argument('--headless')  # 无头模式
-            chrome_options.add_argument('--no-sandbox')
-            chrome_options.add_argument('--disable-dev-shm-usage')
-            chrome_options.add_argument('--disable-gpu')
-            chrome_options.add_argument('--window-size=1920,1080')
-            chrome_options.add_argument(f'--user-agent={self.user_agent}')
-
-            # 初始化WebDriver
-            service = Service(ChromeDriverManager().install())
-            driver = webdriver.Chrome(service=service, options=chrome_options)
-
-            try:
-                # 访问页面
-                url = f"{self.base_url}/stock.jshtml"
-                self.logger.info(f"访问URL: {url}")
-                driver.get(url)
-
-                # 等待页面加载完成
-                WebDriverWait(driver, 30).until(
-                    EC.presence_of_element_located((By.TAG_NAME, "body"))
+            with sync_playwright() as p:
+                # 启动Chromium浏览器
+                browser = p.chromium.launch(
+                    headless=True,  # 无头模式
+                    args=[
+                        '--no-sandbox',
+                        '--disable-dev-shm-usage',
+                        '--disable-gpu'
+                    ]
                 )
+                
+                # 创建新页面
+                page_obj = browser.new_page()
+                
+                # 设置User-Agent
+                page_obj.set_extra_http_headers({
+                    'User-Agent': self.user_agent
+                })
 
-                # 等待JavaScript执行完成（等待initdata_stock变量出现）
-                self.logger.info("等待JavaScript加载...")
-                time.sleep(5)  # 给JavaScript额外时间执行
+                try:
+                    # 访问页面
+                    url = f"{self.base_url}/stock.jshtml"
+                    self.logger.info(f"访问URL: {url}")
+                    page_obj.goto(url, timeout=60000)
 
-                # 获取页面HTML
-                html_content = driver.page_source
+                    # 等待页面加载完成
+                    self.logger.info("等待页面加载...")
+                    page_obj.wait_for_load_state('networkidle', timeout=60000)
+                    
+                    # 额外等待JavaScript执行
+                    time.sleep(5)
 
-                # 从HTML中提取initdata_stock变量
-                reports = self._extract_initdata_from_html(html_content, limit)
+                    # 获取页面HTML
+                    html_content = page_obj.content()
 
-                self.logger.info(f"成功获取 {len(reports)} 篇研报")
-                return reports
+                    # 从HTML中提取initdata_stock变量
+                    reports = self._extract_initdata_from_html(html_content.decode('utf-8'), limit)
 
-            finally:
-                driver.quit()
+                    self.logger.info(f"成功获取 {len(reports)} 篇研报")
+                    return reports
+
+                finally:
+                    page_obj.close()
+                    browser.close()
 
         except Exception as e:
-            self.logger.error(f"获取研报列表失败（Selenium方法）: {str(e)}")
+            self.logger.error(f"获取研报列表失败（Playwright方法）: {str(e)}")
             import traceback
             traceback.print_exc()
             return []
