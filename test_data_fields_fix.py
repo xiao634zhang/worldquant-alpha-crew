@@ -1,9 +1,9 @@
-from tools.worldquant_client import WordQuantClient
+from tools.worldquant_client import WorldQuantClient
 import requests
 
 print("测试修复后的数据字段获取...")
 print("步骤1: 创建客户端")
-client = WordQuantClient('config.yaml')
+client = WorldQuantClient('config.yaml')
 
 print("\n步骤2: 登录WorldQuant平台")
 login_result = client.login_sync()

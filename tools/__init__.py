@@ -3,7 +3,7 @@
 """
 
 from .ai_client import AIClient, DeepSeekClient, QwenVLClient, get_ai_client
-from .worldquant_client import WordQuantClient
+from .worldquant_client import WorldQuantClient
 from .web_scraper import WebScraper, EastmoneyScraper, CninfoScraper, get_scraper
 
 __all__ = [
@@ -11,7 +11,7 @@ __all__ = [
     "DeepSeekClient",
     "QwenVLClient",
     "get_ai_client",
-    "WordQuantClient",
+    "WorldQuantClient",
     "WebScraper",
     "EastmoneyScraper",
     "CninfoScraper",

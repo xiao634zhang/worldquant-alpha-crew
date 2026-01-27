@@ -1,5 +1,5 @@
 """
-WordQuant API客户端
+WorldQuant API客户端
 对接WorldQuant Brain平台的API
 """
 
@@ -11,14 +11,14 @@ from utils.logger import setup_logger
 from utils.config_loader import get_config
 
 
-class WordQuantClient:
+class WorldQuantClient:
     """
-    WordQuant API客户端
+    WorldQuant API客户端
     """
 
     def __init__(self, config_path: str = "config.yaml"):
         """
-        初始化WordQuant客户端
+        初始化WorldQuant客户端
 
         Args:
             config_path: 配置文件路径
@@ -29,7 +29,7 @@ class WordQuantClient:
         # 配置日志
         log_config = self.config.get_section("logging")
         self.logger = setup_logger(
-            name="WordQuantClient",
+            name="WorldQuantClient",
             log_file=log_config.get("file", "logs/alpha_research.log"),
             level=log_config.get("level", "INFO"),
             max_size_mb=log_config.get("max_size_mb", 10),
@@ -48,11 +48,11 @@ class WordQuantClient:
         self.session = None
         self.token = None
 
-        self.logger.info(f"WordQuant客户端初始化完成，API地址: {self.base_url}")
+        self.logger.info(f"WorldQuant客户端初始化完成，API地址: {self.base_url}")
 
     def login_sync(self) -> Dict[str, Any]:
         """
-        同步登录WordQuant平台（使用requests.Session()）
+        同步登录WorldQuant平台（使用requests.Session()）
 
         Returns:
             登录结果
@@ -62,7 +62,7 @@ class WordQuantClient:
         url = f"{self.base_url}/authentication"
         
         try:
-            self.logger.info("正在登录WordQuant平台...")
+            self.logger.info("正在登录WorldQuant平台...")
             
             # 创建session
             self.session = requests.Session()
@@ -96,7 +96,7 @@ class WordQuantClient:
     
     async def login(self) -> Dict[str, Any]:
         """
-        登录WordQuant平台（异步方法，调用同步版本）
+        登录WorldQuant平台（异步方法，调用同步版本）
 
         Returns:
             登录结果

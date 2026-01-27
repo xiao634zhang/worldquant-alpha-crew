@@ -126,7 +126,7 @@ start_time = time.time()
 data_manager = DataManagerAgent()
 task = Task(
     description="""
-    从WordQuant平台获取可用的数据字段列表。
+    从WorldQuant平台获取可用的数据字段列表。
 
     请返回：
     1. 基础财务字段（如eps、roe、revenue等）

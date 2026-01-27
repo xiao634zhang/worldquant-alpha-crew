@@ -158,4 +158,4 @@ with open("test_agents_results.json", "w", encoding="utf-8") as f:
     json.dump(test_results, f, ensure_ascii=False, indent=2)
 
 print(f"\n测试结果已保存到 test_agents_results.json")
-print(f"\n下一步: 测试WordQuant API登录和回测功能")
+print(f"\n下一步: 测试WorldQuant API登录和回测功能")

@@ -121,11 +121,11 @@ for i, strategy in enumerate(strategies[:2], 1):  # 只测试前2个
     print(f"✅ 公式生成完成，耗时 {elapsed:.2f} 秒")
     print(f"   结果: {result[:200] if len(result) > 200 else result}...")
 
-# 4. 测试数据管理智能体（获取WordQuant数据字段）
+# 4. 测试数据管理智能体（获取WorldQuant数据字段）
 print("\n" + "=" * 60)
 print("4. 测试数据管理智能体")
 print("=" * 60)
-print("\n正在获取WordQuant数据字段...")
+print("\n正在获取WorldQuant数据字段...")
 
 start_time = time.time()
 
@@ -141,7 +141,7 @@ crew = Crew(
 # 创建任务
 task = Task(
     description="""
-    从WordQuant平台获取可用的数据字段列表。
+    从WorldQuant平台获取可用的数据字段列表。
 
     请返回：
     1. 基础财务字段（如eps、roe、revenue等）
@@ -165,7 +165,7 @@ print(f"   结果: {result[:300] if len(result) > 300 else result}...")
 print("\n" + "=" * 60)
 print("5. 测试数据管理智能体 - 获取操作符")
 print("=" * 60)
-print("\n正在获取WordQuant操作符列表...")
+print("\n正在获取WorldQuant操作符列表...")
 
 start_time = time.time()
 
@@ -210,4 +210,4 @@ print("✅ 策略分析师: 成功分析研报")
 print("✅ Alpha工程师: 成功生成公式")
 print("✅ 数据管理: 成功获取数据字段和操作符")
 print("\n测试结果已保存到 test_agents_results.json")
-print("\n下一步: 测试WordQuant API登录和回测功能")
+print("\n下一步: 测试WorldQuant API登录和回测功能")

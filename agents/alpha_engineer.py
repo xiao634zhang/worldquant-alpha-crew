@@ -1,6 +1,6 @@
 """
 Alpha工程师智能体
-将量化逻辑转换为WordQuant语法的Alpha公式
+将量化逻辑转换为WorldQuant语法的Alpha公式
 """
 
 import json
@@ -26,8 +26,8 @@ class AlphaEngineerAgent(BaseAgent):
         super().__init__(
             name="AlphaEngineer",
             role="Alpha因子工程师",
-            goal="将量化策略逻辑转化为符合WordQuant语法的Alpha因子公式",
-            backstory="你是一位精通WordQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。你能够将复杂的量化逻辑转化为高效、准确的Alpha公式。",
+            goal="将量化策略逻辑转化为符合WorldQuant语法的Alpha因子公式",
+            backstory="你是一位精通WorldQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。你能够将复杂的量化逻辑转化为高效、准确的Alpha公式。",
             config_path=config_path
         )
         self.ai_client = get_ai_client(ai_model, config_path)
@@ -47,13 +47,13 @@ class AlphaEngineerAgent(BaseAgent):
             CrewAI Task对象
         """
         description = f"""
-        根据以下策略分析结果，生成WordQuant语法的Alpha因子公式：
+        根据以下策略分析结果，生成WorldQuant语法的Alpha因子公式：
 
         策略分析:
         {strategy_analysis}
 
         要求：
-        1. 使用WordQuant平台支持的数据字段和操作符
+        1. 使用WorldQuant平台支持的数据字段和操作符
         2. 公式结构清晰，易于理解和维护
         3. 充分利用时间序列函数（如ts_mean、rank等）
         4. 处理异常值和极端情况
@@ -65,7 +65,7 @@ class AlphaEngineerAgent(BaseAgent):
         expected_output = """
         {
             "formula_name": "alpha_xxx",
-            "formula": "完整的WordQuant公式",
+            "formula": "完整的WorldQuant公式",
             "description": "公式描述",
             "fields_used": ["使用的字段列表"],
             "logic_explanation": "逻辑说明"
@@ -91,11 +91,11 @@ class AlphaEngineerAgent(BaseAgent):
             self.log_info("开始使用AI生成Alpha因子公式")
 
             # 构建AI提示
-            system_prompt = """你是一位精通WordQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。
+            system_prompt = """你是一位精通WorldQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。
 
-请根据策略分析结果，生成符合WordQuant语法的Alpha因子公式。
+请根据策略分析结果，生成符合WorldQuant语法的Alpha因子公式。
 
-WordQuant常用字段：
+WorldQuant常用字段：
 - market_cap: 市值
 - pe_ratio: 市盈率
 - pb_ratio: 市净率
@@ -107,7 +107,7 @@ WordQuant常用字段：
 - returns: 收益率
 - turnover_rate: 换手率
 
-WordQuant常用函数：
+WorldQuant常用函数：
 - rank(x): 计算排名
 - ts_mean(x, n): 计算n日均值
 - ts_stddev(x, n): 计算n日标准差
@@ -122,14 +122,14 @@ WordQuant常用函数：
 返回格式要求：
 {
     "formula_name": "alpha_xxx",
-    "formula": "完整的WordQuant公式",
+    "formula": "完整的WorldQuant公式",
     "description": "公式描述（1-2句话）",
     "fields_used": ["market_cap", "pe_ratio", ...],
     "logic_explanation": "逻辑说明（1-2句话）"
 }
 
 注意事项：
-1. 公式必须使用WordQuant支持的语法
+1. 公式必须使用WorldQuant支持的语法
 2. 充分利用rank、ts_mean等函数
 3. 处理异常值和极端情况
 4. 确保公式结构清晰、高效
@@ -144,7 +144,7 @@ WordQuant常用函数：
 预期关系：{strategy_analysis.get('expected_relation', 'positive')}
 关键条件：{strategy_analysis.get('key_conditions', [])}
 
-请生成WordQuant语法的Alpha因子公式。"""
+请生成WorldQuant语法的Alpha因子公式。"""
 
             # 调用AI
             messages = [

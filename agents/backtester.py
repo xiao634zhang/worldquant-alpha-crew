@@ -1,12 +1,12 @@
 """
 回测师智能体
-调用WordQuant平台API执行回测并返回指标
+调用WorldQuant平台API执行回测并返回指标
 """
 
 from typing import Dict, Any
 from crewai import Task
 from agents.base_agent import BaseAgent
-from tools.worldquant_client import WordQuantClient
+from tools.worldquant_client import WorldQuantClient
 
 
 class BacktesterAgent(BaseAgent):
@@ -30,8 +30,8 @@ class BacktesterAgent(BaseAgent):
         )
         self.log_info("回测师智能体初始化完成")
 
-        # 初始化WordQuant客户端
-        self.wq_client = WordQuantClient(config_path)
+        # 初始化WorldQuant客户端
+        self.wq_client = WorldQuantClient(config_path)
 
     def create_backtest_task(
         self,
@@ -104,7 +104,7 @@ class BacktesterAgent(BaseAgent):
         backtest_config: Dict[str, Any] = None
     ) -> Dict[str, Any]:
         """
-        执行回测（使用真实WordQuant API）
+        执行回测（使用真实WorldQuant API）
 
         Args:
             formula: Alpha因子公式
@@ -128,7 +128,7 @@ class BacktesterAgent(BaseAgent):
                 "neutralization": "SECTOR"
             }
 
-            # 调用WordQuant API创建回测
+            # 调用WorldQuant API创建回测
             sim_result = self.wq_client.create_simulation_sync(formula, wq_settings)
 
             if not sim_result["success"]:
