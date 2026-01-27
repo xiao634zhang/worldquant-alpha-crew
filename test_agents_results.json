@@ -1,0 +1,43 @@
+{
+  "strategy_analysis": {
+    "core_logic": "基于禾迈股份大储和户储业务进入收获期、微逆竞争趋缓的积极预期，策略关注其未来业绩改善带来的股价上涨机会。",
+    "involved_fields": [
+      "eps",
+      "pe_ratio",
+      "close"
+    ],
+    "time_period": "daily",
+    "expected_relation": "positive",
+    "key_conditions": [
+      {
+        "field": "eps",
+        "operator": ">",
+        "value": "0"
+      },
+      {
+        "field": "pe_ratio",
+        "operator": "<",
+        "value": "50"
+      }
+    ],
+    "parameters": {
+      "eps_threshold": "0",
+      "pe_limit": "50"
+    }
+  },
+  "alpha_formula": {
+    "formula_name": "alpha_hema_improvement",
+    "formula": "rank(ts_mean(eps, 5) * (50 - pe_ratio) / (abs(pe_ratio) + 1) * sign(ts_sum(close, 5) - ts_sum(close, 10)))",
+    "description": "结合EPS增长趋势、低估值PE以及短期价格动量，筛选禾迈股份业绩改善期的正向Alpha机会。",
+    "fields_used": [
+      "eps",
+      "pe_ratio",
+      "close"
+    ],
+    "logic_explanation": "使用5日平均EPS衡量业绩趋势，用(50-PE)构建低估值得分，结合5日与10日价格和的正负号捕捉短期动量方向，通过rank标准化后得到综合因子。"
+  },
+  "data_fields": [],
+  "operators": [],
+  "test_time": 1769515902.7880907,
+  "reports_used": 200
+}
