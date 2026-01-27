@@ -2,11 +2,14 @@
 
 # WordQuant平台配置
 wordquant:
-  api_key: "YOUR_API_KEY"
-  base_url: "https://api.wordquant.com"
+  base_url: "https://api.worldquantbrain.com"
+  platform_url: "https://platform.worldquantbrain.com"
   timeout: 30
   retry_times: 3
   retry_delay: 2
+  # 登录凭据
+  username: "m18241715918@163.com"
+  password: "XiaoZhang&771219"
 
 # AI模型配置
 ai:
@@ -20,11 +23,11 @@ ai:
   max_retries: 3
   retry_delay: 2
 
-  # Qwen3-vl-plus配置（支持图片识别）
+  # Qwen配置（支持图片识别）
   qwen:
     api_key: "sk-31e47d038da142009ff80dc0e73dbf28"
     base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    model: "qwen-vl-plus"
+    model: "qwen-plus"
     temperature: 0.1
     max_tokens: 2000
 

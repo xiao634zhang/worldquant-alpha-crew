@@ -8,3 +8,17 @@
 2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 开始执行研报爬取任务
 2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 从文件加载研报: test_report.txt
 2026-01-27 12:22:27 - ResearchCrawler - INFO - [ResearchCrawler] 成功获取研报，长度: 62 字符
+2026-01-27 14:06:35 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 14:06:35 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 14:06:52 - AIClient - INFO - API调用成功
+2026-01-27 14:06:52 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 14:06:52 - AIClient - INFO - Qwen3-vl-plus客户端初始化完成，模型: qwen-vl-plus
+2026-01-27 14:06:52 - AIClient - ERROR - Qwen API调用失败: 403 - {"error":{"message":"Model access denied.","type":"Model.AccessDenied","param":null,"code":"Model.AccessDenied"},"id":"chatcmpl-989fa572-2c10-9d46-ba78-2485af1b02b9","request_id":"989fa572-2c10-9d46-ba78-2485af1b02b9"}
+2026-01-27 14:06:54 - AIClient - ERROR - Qwen API调用失败: 403 - {"error":{"message":"Model access denied.","type":"Model.AccessDenied","param":null,"code":"Model.AccessDenied"},"id":"chatcmpl-ff287ebd-aaf9-9401-8588-5fe6c52d9ce7","request_id":"ff287ebd-aaf9-9401-8588-5fe6c52d9ce7"}
+2026-01-27 14:06:57 - AIClient - ERROR - Qwen API调用失败: 403 - {"error":{"message":"Model access denied.","type":"Model.AccessDenied","param":null,"code":"Model.AccessDenied"},"id":"chatcmpl-8f31020d-2169-9a7d-af48-1118d68e6a43","request_id":"8f31020d-2169-9a7d-af48-1118d68e6a43"}
+2026-01-27 14:07:16 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 14:07:16 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-27 14:07:35 - AIClient - INFO - API调用成功
+2026-01-27 14:07:35 - AIClient - INFO - AI客户端初始化完成
+2026-01-27 14:07:35 - AIClient - INFO - Qwen3-vl-plus客户端初始化完成，模型: qwen-plus
+2026-01-27 14:07:47 - AIClient - INFO - Qwen API调用成功

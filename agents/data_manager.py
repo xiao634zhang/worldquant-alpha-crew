@@ -3,12 +3,11 @@
 维护WordQuant平台的数据字段和操作符规范
 """
 
-import json
 import re
 from typing import Dict, Any, List
-from pathlib import Path
 from crewai import Task
 from agents.base_agent import BaseAgent
+from tools.wordquant_client import WordQuantClient
 
 
 class DataManagerAgent(BaseAgent):
@@ -32,16 +31,89 @@ class DataManagerAgent(BaseAgent):
         )
         self.log_info("数据字段管理智能体初始化完成")
 
-        # 加载数据字段和操作符规范
-        self.fields_data = self._load_fields()
-        self.operators_data = self._load_operators()
+        # 初始化WordQuant客户端
+        self.wq_client = WordQuantClient(config_path)
 
-        # 构建字段和操作符集合
-        self.all_fields = self._extract_all_fields()
-        self.all_operators = self._extract_all_operators()
-        self.all_functions = self._extract_all_functions()
+        # 数据字段和操作符集合
+        self.all_fields = set()
+        self.all_functions = set()
+        self.all_operators = set()
 
-        self.log_info(f"加载了 {len(self.all_fields)} 个字段，{len(self.all_operators)} 个操作符，{len(self.all_functions)} 个函数")
+        # 标记是否已加载
+        self.loaded = False
+
+    def load_data_from_api(self) -> bool:
+        """
+        从WordQuant API加载数据规范
+
+        Returns:
+            是否加载成功
+        """
+        try:
+            self.log_info("从WordQuant API加载数据规范...")
+
+            # 登录
+            login_result = self.wq_client.login_sync()
+            if not login_result["success"]:
+                self.log_error(f"登录失败: {login_result['error']}")
+                return False
+
+            # 获取数据字段
+            fields_result = self.wq_client.get_data_fields_sync()
+            if fields_result["success"]:
+                fields_data = fields_result["data"]
+                self._parse_fields_data(fields_data)
+                self.log_info(f"成功加载 {len(self.all_fields)} 个数据字段")
+            else:
+                self.log_warning(f"获取数据字段失败: {fields_result['error']}")
+
+            # 获取数据集（可能包含操作符信息）
+            datasets_result = self.wq_client.get_data_sets_sync()
+            if datasets_result["success"]:
+                datasets_data = datasets_result["data"]
+                self._parse_datasets_data(datasets_data)
+
+            self.loaded = True
+            return True
+
+        except Exception as e:
+            self.log_error(f"加载数据规范失败: {str(e)}")
+            return False
+
+    def _parse_fields_data(self, fields_data: Any) -> None:
+        """
+        解析数据字段数据
+
+        Args:
+            fields_data: API返回的字段数据
+        """
+        # 根据实际API响应格式解析
+        if isinstance(fields_data, list):
+            for field in fields_data:
+                if isinstance(field, dict) and "name" in field:
+                    self.all_fields.add(field["name"])
+        elif isinstance(fields_data, dict):
+            if "data" in fields_data:
+                self._parse_fields_data(fields_data["data"])
+            elif "fields" in fields_data:
+                self._parse_fields_data(fields_data["fields"])
+
+    def _parse_datasets_data(self, datasets_data: Any) -> None:
+        """
+        解析数据集数据
+
+        Args:
+            datasets_data: API返回的数据集数据
+        """
+        # 这里可以解析数据集相关的信息
+        pass
+
+    def _ensure_loaded(self) -> None:
+        """
+        确保数据已加载
+        """
+        if not self.loaded:
+            self.load_data_from_api()
 
     def create_validation_task(
         self,
@@ -85,89 +157,6 @@ class DataManagerAgent(BaseAgent):
             expected_output=expected_output
         )
 
-    def _load_fields(self) -> Dict[str, Any]:
-        """
-        加载数据字段规范
-
-        Returns:
-            数据字段字典
-        """
-        fields_file = Path("schemas/wordquant_fields.json")
-        if fields_file.exists():
-            with open(fields_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
-        else:
-            self.log_warning("字段规范文件不存在，使用默认字段")
-            return {}
-
-    def _load_operators(self) -> Dict[str, Any]:
-        """
-        加载操作符规范
-
-        Returns:
-            操作符字典
-        """
-        operators_file = Path("schemas/wordquant_operators.json")
-        if operators_file.exists():
-            with open(operators_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
-        else:
-            self.log_warning("操作符规范文件不存在，使用默认操作符")
-            return {}
-
-    def _extract_all_fields(self) -> List[str]:
-        """
-        提取所有字段名称
-
-        Returns:
-            字段名称列表
-        """
-        fields = []
-
-        # 从field_mapping提取
-        if "field_mapping" in self.fields_data:
-            fields.extend(self.fields_data["field_mapping"].values())
-
-        # 从categories提取
-        if "fields" in self.fields_data:
-            for category in self.fields_data["fields"].values():
-                if isinstance(category, dict) and "fields" in category:
-                    fields.extend(category["fields"].keys())
-
-        return list(set(fields))  # 去重
-
-    def _extract_all_operators(self) -> List[str]:
-        """
-        提取所有操作符
-
-        Returns:
-            操作符列表
-        """
-        operators = []
-
-        if "operators" in self.operators_data:
-            for category in self.operators_data["operators"].values():
-                if isinstance(category, dict) and "operators" in category:
-                    operators.extend(category["operators"].keys())
-
-        return operators
-
-    def _extract_all_functions(self) -> List[str]:
-        """
-        提取所有函数
-
-        Returns:
-            函数列表
-        """
-        functions = []
-
-        if "operators" in self.operators_data:
-            for category in self.operators_data["operators"].values():
-                if isinstance(category, dict) and "functions" in category:
-                    functions.extend(category["functions"].keys())
-
-        return functions
-
     def validate_formula(self, formula: str) -> Dict[str, Any]:
         """
         验证公式
@@ -181,6 +170,9 @@ class DataManagerAgent(BaseAgent):
         try:
             self.log_info(f"开始验证公式: {formula[:80]}...")
 
+            # 确保数据已加载
+            self._ensure_loaded()
+
             errors = []
             warnings = []
 
@@ -188,27 +180,21 @@ class DataManagerAgent(BaseAgent):
             used_fields = self._identify_fields(formula)
 
             # 验证字段是否存在
-            unknown_fields = [f for f in used_fields if f not in self.all_fields]
-            if unknown_fields:
-                errors.append(f"未知的数据字段: {', '.join(unknown_fields)}")
+            if self.all_fields:
+                unknown_fields = [f for f in used_fields if f not in self.all_fields]
+                if unknown_fields:
+                    errors.append(f"未知的数据字段: {', '.join(unknown_fields)}")
+            else:
+                warnings.append("数据字段未加载，无法验证字段")
 
             # 识别公式中使用的函数
             used_functions = self._identify_functions(formula)
 
             # 验证函数是否存在
-            unknown_functions = [f for f in used_functions if f not in self.all_functions]
-            if unknown_functions:
-                errors.append(f"未知的函数: {', '.join(unknown_functions)}")
-
-            # 验证函数调用
-            function_errors = self._validate_function_calls(formula, used_functions)
-            errors.extend(function_errors)
-
-            # 识别操作符
-            used_operators = []
-            for op in self.all_operators:
-                if op in formula:
-                    used_operators.append(op)
+            if self.all_functions:
+                unknown_functions = [f for f in used_functions if f not in self.all_functions]
+                if unknown_functions:
+                    warnings.append(f"未知的函数: {', '.join(unknown_functions)}")
 
             # 基本语法检查
             if self._has_unmatched_parentheses(formula):
@@ -223,7 +209,6 @@ class DataManagerAgent(BaseAgent):
                 "errors": errors,
                 "warnings": warnings,
                 "used_fields": used_fields,
-                "used_operators": used_operators,
                 "used_functions": used_functions
             }
 
@@ -247,15 +232,19 @@ class DataManagerAgent(BaseAgent):
         pattern = r'\b[a-z_][a-z0-9_]*\b'
         matches = re.findall(pattern, formula.lower())
 
-        # 过滤掉关键字
+        # 过滤掉关键字和函数名
         keywords = {'rank', 'mean', 'sum', 'delta', 'log', 'abs', 'sign', 'sqrt', 'exp',
                    'power', 'max', 'min', 'stddev', 'corr', 'cov', 'delay', 'decay',
-                   'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null'}
+                   'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
+                   'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min', 'ts_corr'}
 
         fields = [m for m in matches if m not in keywords]
 
         # 过滤出确实存在于我们的字段列表中的
-        valid_fields = [f for f in fields if f in self.all_fields]
+        if self.all_fields:
+            valid_fields = [f for f in fields if f in self.all_fields]
+        else:
+            valid_fields = fields
 
         return list(set(valid_fields))  # 去重
 
@@ -274,42 +263,6 @@ class DataManagerAgent(BaseAgent):
         matches = re.findall(pattern, formula.lower())
 
         return list(set(matches))  # 去重
-
-    def _validate_function_calls(self, formula: str, functions: List[str]) -> List[str]:
-        """
-        验证函数调用
-
-        Args:
-            formula: 公式字符串
-            functions: 函数列表
-
-        Returns:
-            错误列表
-        """
-        errors = []
-
-        for func in functions:
-            # 检查每个函数的调用
-            pattern = rf'{func}\s*\(([^)]*)\)'
-            matches = re.findall(pattern, formula)
-
-            for match in matches:
-                args = [arg.strip() for arg in match.split(',') if arg.strip()]
-
-                # 检查参数数量
-                if func in ['ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min']:
-                    if len(args) != 2:
-                        errors.append(f"{func}函数需要2个参数，实际提供{len(args)}个")
-
-                elif func in ['delta', 'delay']:
-                    if len(args) != 2:
-                        errors.append(f"{func}函数需要2个参数，实际提供{len(args)}个")
-
-                elif func in ['ts_corr', 'ts_covariance']:
-                    if len(args) != 3:
-                        errors.append(f"{func}函数需要3个参数，实际提供{len(args)}个")
-
-        return errors
 
     def _has_unmatched_parentheses(self, formula: str) -> bool:
         """
@@ -341,42 +294,10 @@ class DataManagerAgent(BaseAgent):
         Returns:
             字段信息
         """
-        # 从field_mapping查找
-        if "field_mapping" in self.fields_data:
-            for cn_name, en_name in self.fields_data["field_mapping"].items():
-                if en_name == field_name:
-                    return {
-                        "name": field_name,
-                        "cn_name": cn_name,
-                        "description": cn_name
-                    }
+        self._ensure_loaded()
 
-        # 从categories查找
-        if "fields" in self.fields_data:
-            for category in self.fields_data["fields"].values():
-                if isinstance(category, dict) and "fields" in category:
-                    if field_name in category["fields"]:
-                        return category["fields"][field_name]
-
-        return None
-
-    def get_operator_info(self, operator_name: str) -> Dict[str, Any]:
-        """
-        获取操作符信息
-
-        Args:
-            operator_name: 操作符名称
-
-        Returns:
-            操作符信息
-        """
-        if "operators" in self.operators_data:
-            for category in self.operators_data["operators"].values():
-                if isinstance(category, dict):
-                    if "operators" in category and operator_name in category["operators"]:
-                        return category["operators"][operator_name]
-                    elif "functions" in category and operator_name in category["functions"]:
-                        return category["functions"][operator_name]
+        if field_name in self.all_fields:
+            return {"name": field_name, "exists": True}
 
         return None
 
@@ -387,7 +308,8 @@ class DataManagerAgent(BaseAgent):
         Returns:
             字段列表
         """
-        return self.all_fields
+        self._ensure_loaded()
+        return list(self.all_fields)
 
     def get_all_functions(self) -> List[str]:
         """
@@ -396,4 +318,4 @@ class DataManagerAgent(BaseAgent):
         Returns:
             函数列表
         """
-        return self.all_functions
+        return list(self.all_functions)

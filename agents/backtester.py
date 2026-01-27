@@ -6,6 +6,7 @@
 from typing import Dict, Any
 from crewai import Task
 from agents.base_agent import BaseAgent
+from tools.wordquant_client import WordQuantClient
 
 
 class BacktesterAgent(BaseAgent):
@@ -28,6 +29,9 @@ class BacktesterAgent(BaseAgent):
             config_path=config_path
         )
         self.log_info("回测师智能体初始化完成")
+
+        # 初始化WordQuant客户端
+        self.wq_client = WordQuantClient(config_path)
 
     def create_backtest_task(
         self,
@@ -100,7 +104,7 @@ class BacktesterAgent(BaseAgent):
         backtest_config: Dict[str, Any] = None
     ) -> Dict[str, Any]:
         """
-        执行回测（向后兼容的方法）
+        执行回测（使用真实WordQuant API）
 
         Args:
             formula: Alpha因子公式
@@ -114,29 +118,91 @@ class BacktesterAgent(BaseAgent):
 
             config = backtest_config or {}
 
-            # 模拟回测结果（后续需要接入真实API）
-            import random
+            # 转换配置格式
+            wq_settings = {
+                "universe": config.get("universe", "TOP3000"),
+                "start_date": config.get("start_date", "2020-01-01"),
+                "end_date": config.get("end_date", "2024-12-31"),
+                "frequency": config.get("frequency", "daily"),
+                "region": "USA",
+                "neutralization": "SECTOR"
+            }
+
+            # 调用WordQuant API创建回测
+            sim_result = self.wq_client.create_simulation_sync(formula, wq_settings)
+
+            if not sim_result["success"]:
+                self.log_error(f"创建回测失败: {sim_result['error']}")
+                return {
+                    "success": False,
+                    "error": sim_result["error"],
+                    "detail": sim_result.get("detail", "")
+                }
+
+            sim_data = sim_result["data"]
+
+            # 获取回测结果
+            simulation_id = sim_data.get("id") or sim_data.get("simulation_id")
+            if not simulation_id:
+                return {
+                    "success": False,
+                    "error": "未获取到回测ID"
+                }
+
+            self.log_info(f"回测已创建，ID: {simulation_id}")
+
+            # 获取回测详细结果
+            result_result = self.wq_client.get_simulation_sync(simulation_id)
+
+            if not result_result["success"]:
+                self.log_error(f"获取回测结果失败: {result_result['error']}")
+                return {
+                    "success": False,
+                    "error": result_result["error"]
+                }
+
+            result_data = result_result["data"]
+
+            # 解析绩效指标
+            performance = self._parse_performance(result_data)
 
             result = {
                 "success": True,
                 "formula": formula,
+                "simulation_id": simulation_id,
                 "backtest_period": {
                     "start_date": config.get("start_date", "2020-01-01"),
                     "end_date": config.get("end_date", "2024-12-31")
                 },
-                "performance": {
-                    "annual_return": round(random.uniform(0.05, 0.20), 4),
-                    "sharpe_ratio": round(random.uniform(0.5, 2.0), 2),
-                    "max_drawdown": round(random.uniform(0.05, 0.25), 4),
-                    "information_ratio": round(random.uniform(0.3, 1.5), 2),
-                    "win_rate": round(random.uniform(0.45, 0.60), 2),
-                    "turnover": round(random.uniform(0.5, 2.0), 2)
-                },
-                "equity_curve": []
+                "performance": performance,
+                "raw_data": result_data
             }
 
-            self.log_info(f"回测完成，年化收益: {result['performance']['annual_return']:.2%}")
+            self.log_info(f"回测完成，年化收益: {performance.get('annual_return', 0):.2%}")
             return result
 
         except Exception as e:
             return self.handle_error(e, "执行回测时发生错误")
+
+    def _parse_performance(self, result_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        解析绩效指标
+
+        Args:
+            result_data: 回测结果数据
+
+        Returns:
+            绩效指标字典
+        """
+        # 根据实际API响应格式解析
+        # 这里需要根据真实的API响应格式调整
+        performance = {
+            "annual_return": result_data.get("annual_return", 0),
+            "sharpe_ratio": result_data.get("sharpe", 0),
+            "max_drawdown": result_data.get("max_drawdown", 0),
+            "information_ratio": result_data.get("information_ratio", 0),
+            "win_rate": result_data.get("win_rate", 0),
+            "turnover": result_data.get("turnover", 0)
+        }
+
+        return performance
