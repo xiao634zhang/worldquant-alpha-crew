@@ -5,7 +5,7 @@ Alpha工程师智能体
 
 import json
 import os
-from typing import Dict, Any
+from typing import Dict, Any, List, Tuple
 from crewai import Task
 from agents.base_agent import BaseAgent
 from tools.ai_client import get_ai_client

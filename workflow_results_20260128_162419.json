@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-01-28T16:20:24.644261",
+  "agents": {
+    "1": {
+      "status": "completed",
+      "details": "已获取研报: 价格动量策略研究",
+      "timestamp": "2026-01-28T16:20:25.254113"
+    },
+    "2": {
+      "status": "completed",
+      "details": "已加载 0 个字段, 0 个操作符",
+      "timestamp": "2026-01-28T16:21:55.325530"
+    },
+    "3": {
+      "status": "completed",
+      "details": "策略: 基于价格动量和成交量的因子，选择价格上升且成交量放大的股票",
+      "timestamp": "2026-01-28T16:21:55.325530"
+    },
+    "4": {
+      "status": "completed",
+      "details": "公式: alpha_price_volume_momentum",
+      "timestamp": "2026-01-28T16:22:14.269992"
+    },
+    "5": {
+      "status": "completed",
+      "details": "夏普比率: 1.45",
+      "timestamp": "2026-01-28T16:22:14.269992"
+    },
+    "6": {
+      "status": "completed",
+      "details": "评级: 优秀",
+      "timestamp": "2026-01-28T16:24:19.698453"
+    }
+  },
+  "final_result": {
+    "formula": "rank(multiply(ts_delta(close, 5), ts_delta(volume, 5))) * rank(inverse(cap))",
+    "formula_name": "alpha_price_volume_momentum",
+    "performance": {
+      "annual_return": 0.125,
+      "sharpe_ratio": 1.45,
+      "max_drawdown": -0.085,
+      "information_ratio": 0.82,
+      "win_rate": 0.58,
+      "turnover": 0.35
+    },
+    "evaluation": {
+      "overall_rating": "优秀",
+      "score": 80,
+      "strengths": [
+        "年化收益率良好 (12.50%)",
+        "夏普比率良好 (1.45)",
+        "最大回撤控制良好 (-8.50%)",
+        "胜率较高 (58.00%)"
+      ],
+      "weaknesses": [],
+      "is_valid": true,
+      "recommendation": "继续使用",
+      "optimization_suggestions": []
+    },
+    "is_valid": true
+  }
+}

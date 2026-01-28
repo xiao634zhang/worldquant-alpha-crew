@@ -2842,3 +2842,74 @@ TypeError: unhashable type: 'dict'
 2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
 2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
 2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 16:19:25 - ResearchCrawler - INFO - 智能体 ResearchCrawler 初始化成功
+2026-01-28 16:19:25 - ResearchCrawler - INFO - [ResearchCrawler] 研报爬取智能体初始化完成
+2026-01-28 16:19:25 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-28 16:19:25 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-28 16:19:25 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 16:19:25 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 16:19:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:19:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:19:25 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:19:25 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 16:19:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:19:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:19:25 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:19:25 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 16:19:25 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 16:19:25 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 16:19:25 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 16:19:25 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 16:19:25 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 16:19:25 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 16:19:25 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 16:19:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:19:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:19:25 - Critic - INFO - [Critic] 评审员智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:20:25 - ResearchCrawler - INFO - 智能体 ResearchCrawler 初始化成功
+2026-01-28 16:20:25 - ResearchCrawler - INFO - [ResearchCrawler] 研报爬取智能体初始化完成
+2026-01-28 16:20:25 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-28 16:20:25 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-28 16:20:25 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 16:20:25 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 16:20:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:20:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:20:25 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:20:25 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 16:20:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:20:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:20:25 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:20:25 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 16:20:25 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 16:20:25 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 16:20:25 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 16:20:25 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 16:20:25 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 16:20:25 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 16:20:25 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 16:20:25 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 16:20:25 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 16:20:25 - Critic - INFO - [Critic] 评审员智能体初始化完成，使用AI模型: deepseek
+2026-01-28 16:20:25 - DataManager - INFO - [DataManager] 从WorldQuant API加载数据规范...
+2026-01-28 16:20:25 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 16:20:26 - WorldQuantClient - INFO - 登录成功
+2026-01-28 16:20:26 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 16:20:27 - WorldQuantClient - INFO - 登录成功
+2026-01-28 16:20:27 - WorldQuantClient - INFO - 开始获取数据字段，总数: 2645
+2026-01-28 16:21:53 - WorldQuantClient - INFO - 成功获取 2645 个数据字段
+2026-01-28 16:21:53 - DataManager - INFO - [DataManager] 成功加载 0 个数据字段
+2026-01-28 16:21:53 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 16:21:54 - WorldQuantClient - INFO - 登录成功
+2026-01-28 16:21:54 - WorldQuantClient - INFO - 获取数据集: https://api.worldquantbrain.com/data-sets?instrumentType=EQUITY&region=USA&delay=1&universe=TOP3000
+2026-01-28 16:21:55 - WorldQuantClient - INFO - 成功获取 14 个数据集
+2026-01-28 16:21:55 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 16:22:14 - AIClient - INFO - API调用成功
+2026-01-28 16:22:14 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_price_volume_momentum
+2026-01-28 16:22:14 - Critic - INFO - [Critic] 开始使用AI评估Alpha因子
+2026-01-28 16:22:54 - AIClient - ERROR - API调用异常: 
+2026-01-28 16:23:38 - AIClient - ERROR - API调用异常: 
+2026-01-28 16:24:19 - AIClient - ERROR - API调用异常: 
+2026-01-28 16:24:19 - Critic - ERROR - [Critic] AI调用失败: 
+2026-01-28 16:24:19 - Critic - WARNING - [Critic] AI评估失败，使用规则评估
+2026-01-28 16:24:19 - Critic - INFO - [Critic] 使用规则评估Alpha因子
+2026-01-28 16:24:19 - Critic - INFO - [Critic] 规则评估完成，评级: 优秀，评分: 80
