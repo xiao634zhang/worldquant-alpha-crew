@@ -43,13 +43,16 @@ class DataManagerAgent(BaseAgent):
         # 标记是否已加载
         self.loaded = False
 
-    def load_data_from_api(self) -> bool:
+    def load_data_from_api(self) -> float:
         """
         从WorldQuant API加载数据规范
 
         Returns:
-            是否加载成功
+            加载耗时（秒）
         """
+        import time
+        start_time = time.time()
+
         try:
             self.log_info("从WorldQuant API加载数据规范...")
 
@@ -57,7 +60,7 @@ class DataManagerAgent(BaseAgent):
             login_result = self.wq_client.login_sync()
             if not login_result["success"]:
                 self.log_error(f"登录失败: {login_result['error']}")
-                return False
+                return 0.0
 
             # 获取数据字段
             fields_result = self.wq_client.get_data_fields_sync(
@@ -80,11 +83,11 @@ class DataManagerAgent(BaseAgent):
                 self._parse_datasets_data(datasets_data)
 
             self.loaded = True
-            return True
+            return time.time() - start_time
 
         except Exception as e:
             self.log_error(f"加载数据规范失败: {str(e)}")
-            return False
+            return 0.0
 
     def _parse_fields_data(self, fields_data: Any) -> None:
         """

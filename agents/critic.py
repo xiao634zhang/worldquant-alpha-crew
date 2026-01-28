@@ -3,6 +3,7 @@
 评估回测结果并提出优化建议
 """
 
+import json
 from typing import Dict, Any
 from crewai import Task
 from agents.base_agent import BaseAgent
@@ -257,6 +258,7 @@ class CriticAgent(BaseAgent):
     def _evaluate_with_rules(self, perf: Dict[str, Any]) -> Dict[str, Any]:
         """
         使用规则评估（AI失败时的回退方案）
+        使用WorldQuant平台提交标准
 
         Args:
             perf: 绩效指标
@@ -265,79 +267,130 @@ class CriticAgent(BaseAgent):
             评估结果
         """
         try:
-            self.log_info("使用规则评估Alpha因子")
+            self.log_info("使用规则评估Alpha因子（WorldQuant提交标准）")
 
-            # 计算评分
+            # 获取WorldQuant提交条件
+            submission_criteria = self.config.get('backtest', {}).get('submission_criteria', {
+                'fitness': 1.0,
+                'sharpe_ratio': 1.25,
+                'turnover_min': 0.01,
+                'turnover_max': 0.70,
+                'max_weight': 0.10,
+                'correlation_threshold': 0.7
+            })
+
+            # 计算评分（基于WorldQuant提交标准）
             score = 0
+            criteria_results = {}
             strengths = []
             weaknesses = []
 
-            # 年化收益率评估
-            annual_return = perf.get("annual_return", 0)
-            if annual_return > 0.15:
-                score += 30
-                strengths.append(f"年化收益率优秀 ({annual_return:.2%})")
-            elif annual_return > 0.10:
+            # 1. 适配度评估 (≥1.0)
+            fitness = perf.get("fitness", 0)
+            criteria_results['fitness'] = {
+                'value': fitness,
+                'threshold': submission_criteria['fitness'],
+                'passed': fitness >= submission_criteria['fitness']
+            }
+            if fitness >= submission_criteria['fitness']:
                 score += 20
-                strengths.append(f"年化收益率良好 ({annual_return:.2%})")
+                strengths.append(f"✅ 适配度达标: {fitness:.2f}")
             else:
-                weaknesses.append(f"年化收益率偏低 ({annual_return:.2%})")
+                weaknesses.append(f"❌ 适配度不达标: {fitness:.2f} < {submission_criteria['fitness']}")
 
-            # 夏普比率评估
+            # 2. 夏普比率评估 (≥1.25)
             sharpe_ratio = perf.get("sharpe_ratio", 0)
-            if sharpe_ratio > 1.5:
-                score += 30
-                strengths.append(f"夏普比率优秀 ({sharpe_ratio:.2f})")
-            elif sharpe_ratio > 1.0:
+            criteria_results['sharpe_ratio'] = {
+                'value': sharpe_ratio,
+                'threshold': submission_criteria['sharpe_ratio'],
+                'passed': sharpe_ratio >= submission_criteria['sharpe_ratio']
+            }
+            if sharpe_ratio >= submission_criteria['sharpe_ratio']:
                 score += 20
-                strengths.append(f"夏普比率良好 ({sharpe_ratio:.2f})")
+                strengths.append(f"✅ 夏普比率达标: {sharpe_ratio:.2f}")
             else:
-                weaknesses.append(f"夏普比率偏低 ({sharpe_ratio:.2f})")
+                weaknesses.append(f"❌ 夏普比率不达标: {sharpe_ratio:.2f}")
 
-            # 最大回撤评估
-            max_drawdown = perf.get("max_drawdown", 0)
-            if max_drawdown < 0.10:
-                score += 20
-                strengths.append(f"最大回撤控制良好 ({max_drawdown:.2%})")
-            elif max_drawdown < 0.20:
+            # 3. 换手率评估 (1%-70%)
+            turnover = perf.get("turnover", 0)
+            turnover_min = submission_criteria['turnover_min']
+            turnover_max = submission_criteria['turnover_max']
+            criteria_results['turnover'] = {
+                'value': turnover,
+                'threshold': f"{turnover_min*100:.0f}%-{turnover_max*100:.0f}%",
+                'passed': turnover_min <= turnover <= turnover_max
+            }
+            if turnover_min <= turnover <= turnover_max:
+                score += 15
+                strengths.append(f"✅ 换手率达标: {turnover:.2%}")
+            else:
+                weaknesses.append(f"❌ 换手率不达标: {turnover:.2%}")
+
+            # 4. 最大股票权重评估 (<10%)
+            max_weight = perf.get("max_weight", 0)
+            criteria_results['max_weight'] = {
+                'value': max_weight,
+                'threshold': submission_criteria['max_weight'],
+                'passed': max_weight < submission_criteria['max_weight']
+            }
+            if max_weight < submission_criteria['max_weight']:
                 score += 10
-                strengths.append(f"最大回撤可控 ({max_drawdown:.2%})")
+                strengths.append(f"✅ 最大权重达标: {max_weight:.2%}")
             else:
-                weaknesses.append(f"最大回撤偏大 ({max_drawdown:.2%})")
+                weaknesses.append(f"❌ 最大权重不达标: {max_weight:.2%}")
 
-            # 胜率评估
-            win_rate = perf.get("win_rate", 0)
-            if win_rate > 0.55:
-                score += 20
-                strengths.append(f"胜率较高 ({win_rate:.2%})")
-            else:
-                weaknesses.append(f"胜率偏低 ({win_rate:.2%})")
+            # 5-7. 子市场测试、相关性、样本外测试（需要从平台获取，这里用默认值）
+            submarket_test = perf.get("submarket_test", False)
+            correlation = perf.get("correlation", 0.5)
+            out_of_sample_test = perf.get("out_of_sample_test", False)
+
+            criteria_results['submarket_test'] = {'value': submarket_test, 'passed': submarket_test}
+            criteria_results['correlation'] = {
+                'value': correlation,
+                'passed': correlation < submission_criteria['correlation_threshold']
+            }
+            criteria_results['out_of_sample_test'] = {'value': out_of_sample_test, 'passed': out_of_sample_test}
+
+            if submarket_test:
+                score += 10
+                strengths.append(f"✅ 通过子市场测试")
+            if correlation < submission_criteria['correlation_threshold']:
+                score += 10
+                strengths.append(f"✅ 相关性达标")
+            if out_of_sample_test:
+                score += 10
+                strengths.append(f"✅ 通过样本外测试")
 
             # 综合评级
-            if score >= 80:
+            passed_count = sum(1 for result in criteria_results.values() if result['passed'])
+            total_criteria = len(criteria_results)
+
+            if score >= 80 and passed_count >= 6:
                 overall_rating = "优秀"
-                recommendation = "继续使用"
-            elif score >= 60:
+                recommendation = "满足提交条件"
+            elif score >= 60 and passed_count >= 5:
                 overall_rating = "良好"
-                recommendation = "继续使用"
-            elif score >= 40:
+                recommendation = "接近提交条件"
+            elif score >= 40 and passed_count >= 3:
                 overall_rating = "一般"
-                recommendation = "优化"
+                recommendation = "需要优化"
             else:
                 overall_rating = "较差"
-                recommendation = "终止"
+                recommendation = "不满足条件"
 
             result = {
                 "overall_rating": overall_rating,
                 "score": score,
                 "strengths": strengths,
                 "weaknesses": weaknesses,
-                "is_valid": score >= 60,
+                "is_valid": score >= 60 and passed_count >= 5,
                 "recommendation": recommendation,
-                "optimization_suggestions": self._generate_suggestions(weaknesses)
+                "criteria_results": criteria_results,
+                "passed_count": passed_count,
+                "total_criteria": total_criteria
             }
 
-            self.log_info(f"规则评估完成，评级: {overall_rating}，评分: {score}")
+            self.log_info(f"规则评估完成，评级: {overall_rating}，评分: {score}，通过: {passed_count}/{total_criteria}")
             return result
 
         except Exception as e:

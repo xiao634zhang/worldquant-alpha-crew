@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldQuant Alpha因子研究工作流报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .agent-section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .agent-section:last-child {
+            border-bottom: none;
+        }
+
+        .agent-content {
+            padding-left: 14px;
+        }
+
+        .agent-logs {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .final-result-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 3px solid #3498db;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .formula-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .evaluation-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .evaluation-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .eval-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .eval-item:last-child {
+            border-bottom: none;
+        }
+
+        .eval-label {
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        .eval-value {
+            font-weight: bold;
+        }
+
+        .timestamp {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 WorldQuant Alpha因子研究工作流报告</h1>
+            <p>智能化端到端Alpha因子研发平台</p>
+        </div>
+
+        <div class="main-content">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">📊 智能体交互详情</h2>
+
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    🕵️ 情报员（研报爬取） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 已获取研报: 价格动量策略研究
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">智能体 1: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">📖 开始分析研报文本...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">研报内容长度: 167 字符</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">提取标题和关键词...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">📄 研报标题: 价格动量策略研究</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">📝 研报来源: manual_input</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #27ae60;">✅ 研报数据准备完成，传递给合规官</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">📤 传递数据: 标题=价格动量策略研究, 内容长度=141</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">智能体 1: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    📚 合规官（数据管理） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 已加载 0 个字段, 0 个操作符
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">智能体 2: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">📡 连接WorldQuant API...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">🔐 验证登录凭据...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:07:00]</span>
+                    <span style="color: #3498db;">⏳ 正在从API加载WorldQuant数据规范...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">⏱️ 数据加载耗时: 84.2秒</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #27ae60;">📊 成功加载 0 个数据字段</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #27ae60;">🔧 成功加载 0 个操作符</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📤 传递数据规范给策略分析师</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📦 数据包: 0字段 + 0操作符</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">智能体 2: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    🔄 翻译官（策略分析） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 策略: 基于价格动量和成交量的因子，选择价格上升且成交量放大的股票
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">智能体 3: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">🔍 分析研报内容，提取策略逻辑...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📖 解析文本，识别关键信息...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">💡 核心逻辑: 基于价格动量和成交量的因子，选择价格上升且成交量放大的股票</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📊 涉及字段: close, volume, returns</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">⏰ 时间周期: daily</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📈 预期关系: positive</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #27ae60;">✅ 策略分析完成，传递给Alpha工程师</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📦 数据包: 策略逻辑 + 字段列表</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">智能体 3: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    💻 程序员（Alpha工程师） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 公式: alpha_price_volume_momentum
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">智能体 4: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">🤖 调用AI生成Alpha公式...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">📤 发送策略分析结果给DeepSeek...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:24]</span>
+                    <span style="color: #3498db;">⏳ 等待AI生成公式...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #27ae60;">✨ Alpha公式生成成功: alpha_price_volume_momentum</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">📝 公式内容: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">📊 使用字段: close, volume, cap</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">📖 公式说明: 结合5日价格动量、5日成交量变化以及市值倒数的综合因子，捕捉价格上升、成交量放大且偏向小市值的股票。</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">📤 传递公式给回测师</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">📦 数据包: 公式名称 + 公式内容 + 字段列表</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">智能体 4: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    🧪 测试员（回测师） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 夏普比率: 0.00
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">智能体 5: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">🌐 连接WorldQuant平台...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">🔑 检查登录状态...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:32]</span>
+                    <span style="color: #3498db;">⏳ 未登录，正在登录WorldQuant平台...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #27ae60;">✅ 登录成功</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">🔍 验证Alpha公式...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">📝 公式内容: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">📊 字段验证结果: 共使用 3 个字段</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #27ae60;">✅ 匹配字段: close, cap, volume</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #27ae60;">✅ 所有字段验证通过</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">📤 提交回测任务到WorldQuant平台...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">📝 公式: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">⚙️  回测配置:</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   universe: TOP3000</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   start_date: 2020-01-01</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   end_date: 2024-12-31</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   frequency: daily</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   region: USA</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   neutralization: SECTOR</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">   decay: 20</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">⏳ 等待WorldQuant平台处理回测...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:08:33]</span>
+                    <span style="color: #3498db;">💡 提示: 真实回测可能需要较长时间，请耐心等待</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #27ae60;">✅ 回测任务已提交，ID: 28I75yp94ZKa1v135e01jci</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">🌍 在WorldQuant平台查看: https://platform.worldquantbrain.com/simulations/28I75yp94ZKa1v135e01jci</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📊 回测结果详细数据:</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  📈 年化收益率: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  ⚡ 夏普比率: 0.00</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  📉 最大回撤: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  📊 信息比率: 0.00</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  🎯 胜率: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">  🔄 换手率: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📤 传递回测结果给评审员</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📦 数据包: 回测ID + 性能指标 + 原始数据</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">智能体 5: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-section">
+                <h3 style="color: #2c3e50; border-left: 4px solid #27ae60; padding-left: 10px;">
+                    📊 评审官（评审员） - ✅ 已完成
+                </h3>
+                <div class="agent-content">
+                    <p style="margin-bottom: 15px; color: #7f8c8d;">
+                        <strong>详情:</strong> 评级: 较差
+                    </p>
+                    <div class="agent-logs">
+                        <h4 style="margin-bottom: 10px; color: #34495e;">交互日志:</h4>
+                        
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">智能体 6: running</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">🔍 分析回测结果，评估Alpha因子质量...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📤 接收回测师的回测结果</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📤 接收原始策略逻辑</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">📤 接收Alpha公式</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">🤖 调用AI进行深度评估...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:09:59]</span>
+                    <span style="color: #3498db;">⏳ 等待AI分析...</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #27ae60;">✅ 评估完成: 较差</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">🏆 综合评分: 20/100</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">💡 建议: 不满足条件</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">✨ 优点:</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">   1. ✅ 最大权重达标: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">   2. ✅ 相关性达标</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #f39c12; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #f39c12;">⚠️ 缺点:</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #f39c12; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #f39c12;">   1. ❌ 适配度不达标: 0.00 < 1.0</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #f39c12; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #f39c12;">   2. ❌ 夏普比率不达标: 0.00</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #f39c12; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #f39c12;">   3. ❌ 换手率不达标: 0.00%</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #27ae60; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #27ae60;">✅ 评估流程完成，生成最终报告</span>
+                </div>
+                
+                <div class="log-entry" style="border-left: 3px solid #3498db; padding-left: 10px; margin: 5px 0;">
+                    <span style="color: #7f8c8d; font-size: 0.85em;">[18:10:29]</span>
+                    <span style="color: #3498db;">智能体 6: completed</span>
+                </div>
+                
+                    </div>
+                </div>
+            </div>
+            
+
+            
+            <div class="final-result-section">
+                <h2 style="color: #2c3e50; margin-bottom: 20px;">🎯 最终结果</h2>
+                <div class="result-card">
+                    <div class="formula-section">
+                        <h3 style="margin-bottom: 10px;">Alpha公式</h3>
+                        <div class="formula-box">
+                            <strong>公式名称:</strong> alpha_price_volume_momentum<br>
+                            <strong>公式:</strong> <code style="background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 3px;">rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)</code>
+                        </div>
+                    </div>
+
+                    <div class="performance-section">
+                        <h3 style="margin-bottom: 15px;">回测表现</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-label">年化收益率</div>
+                                <div class="metric-value">0.00%</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">夏普比率</div>
+                                <div class="metric-value">0.00</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">最大回撤</div>
+                                <div class="metric-value">0.00%</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">信息比率</div>
+                                <div class="metric-value">0.00</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">胜率</div>
+                                <div class="metric-value">0.00%</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">换手率</div>
+                                <div class="metric-value">0.00%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-section">
+                        <h3 style="margin-bottom: 15px;">评估结果</h3>
+                        <div class="evaluation-box">
+                            <div class="eval-item">
+                                <span class="eval-label">综合评级:</span>
+                                <span class="eval-value">较差</span>
+                            </div>
+                            <div class="eval-item">
+                                <span class="eval-label">综合评分:</span>
+                                <span class="eval-value">20/100</span>
+                            </div>
+                            <div class="eval-item">
+                                <span class="eval-label">是否满足条件:</span>
+                                <span class="eval-value">❌ 否</span>
+                            </div>
+                            <div class="eval-item">
+                                <span class="eval-label">建议:</span>
+                                <span class="eval-value">不满足条件</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="timestamp">
+                报告生成时间: 2026-01-28T18:06:59.407160
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+        

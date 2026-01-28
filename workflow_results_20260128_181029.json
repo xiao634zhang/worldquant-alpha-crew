@@ -1,0 +1,701 @@
+{
+  "timestamp": "2026-01-28T18:06:59.407160",
+  "agents": {
+    "1": {
+      "status": "completed",
+      "details": "已获取研报: 价格动量策略研究",
+      "timestamp": "2026-01-28T18:07:00.273110"
+    },
+    "2": {
+      "status": "completed",
+      "details": "已加载 0 个字段, 0 个操作符",
+      "timestamp": "2026-01-28T18:08:24.441041"
+    },
+    "3": {
+      "status": "completed",
+      "details": "策略: 基于价格动量和成交量的因子，选择价格上升且成交量放大的股票",
+      "timestamp": "2026-01-28T18:08:24.441041"
+    },
+    "4": {
+      "status": "completed",
+      "details": "公式: alpha_price_volume_momentum",
+      "timestamp": "2026-01-28T18:08:32.417851"
+    },
+    "5": {
+      "status": "completed",
+      "details": "夏普比率: 0.00",
+      "timestamp": "2026-01-28T18:09:59.335199"
+    },
+    "6": {
+      "status": "completed",
+      "details": "评级: 较差",
+      "timestamp": "2026-01-28T18:10:29.124448"
+    }
+  },
+  "final_result": {
+    "formula": "rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)",
+    "formula_name": "alpha_price_volume_momentum",
+    "performance": {
+      "annual_return": 0,
+      "sharpe_ratio": 0,
+      "max_drawdown": 0,
+      "information_ratio": 0,
+      "win_rate": 0,
+      "turnover": 0
+    },
+    "evaluation": {
+      "overall_rating": "较差",
+      "score": 20,
+      "strengths": [
+        "✅ 最大权重达标: 0.00%",
+        "✅ 相关性达标"
+      ],
+      "weaknesses": [
+        "❌ 适配度不达标: 0.00 < 1.0",
+        "❌ 夏普比率不达标: 0.00",
+        "❌ 换手率不达标: 0.00%"
+      ],
+      "is_valid": false,
+      "recommendation": "不满足条件",
+      "criteria_results": {
+        "fitness": {
+          "value": 0,
+          "threshold": 1.0,
+          "passed": false
+        },
+        "sharpe_ratio": {
+          "value": 0,
+          "threshold": 1.25,
+          "passed": false
+        },
+        "turnover": {
+          "value": 0,
+          "threshold": "1%-70%",
+          "passed": false
+        },
+        "max_weight": {
+          "value": 0,
+          "threshold": 0.1,
+          "passed": true
+        },
+        "submarket_test": {
+          "value": false,
+          "passed": false
+        },
+        "correlation": {
+          "value": 0.5,
+          "passed": true
+        },
+        "out_of_sample_test": {
+          "value": false,
+          "passed": false
+        }
+      },
+      "passed_count": 2,
+      "total_criteria": 7
+    },
+    "is_valid": false
+  },
+  "logs": [
+    {
+      "timestamp": "18:06:59",
+      "message": "初始化完整工作流执行器...",
+      "level": "info",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:06:59",
+      "message": "初始化智能体...",
+      "level": "info",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "所有智能体初始化完成",
+      "level": "success",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "开始执行完整工作流...",
+      "level": "info",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "================================================================================",
+      "level": "info",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "智能体 1: running",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "📖 开始分析研报文本...",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "研报内容长度: 167 字符",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "提取标题和关键词...",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "📄 研报标题: 价格动量策略研究",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "📝 研报来源: manual_input",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "✅ 研报数据准备完成，传递给合规官",
+      "level": "success",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "📤 传递数据: 标题=价格动量策略研究, 内容长度=141",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "智能体 1: completed",
+      "level": "info",
+      "agent_id": 1
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "智能体 2: running",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "📡 连接WorldQuant API...",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "🔐 验证登录凭据...",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:07:00",
+      "message": "⏳ 正在从API加载WorldQuant数据规范...",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "⏱️ 数据加载耗时: 84.2秒",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📊 成功加载 0 个数据字段",
+      "level": "success",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "🔧 成功加载 0 个操作符",
+      "level": "success",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📤 传递数据规范给策略分析师",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📦 数据包: 0字段 + 0操作符",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "智能体 2: completed",
+      "level": "info",
+      "agent_id": 2
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "智能体 3: running",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "🔍 分析研报内容，提取策略逻辑...",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📖 解析文本，识别关键信息...",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "💡 核心逻辑: 基于价格动量和成交量的因子，选择价格上升且成交量放大的股票",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📊 涉及字段: close, volume, returns",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "⏰ 时间周期: daily",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📈 预期关系: positive",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "✅ 策略分析完成，传递给Alpha工程师",
+      "level": "success",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📦 数据包: 策略逻辑 + 字段列表",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "智能体 3: completed",
+      "level": "info",
+      "agent_id": 3
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "智能体 4: running",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "🤖 调用AI生成Alpha公式...",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "📤 发送策略分析结果给DeepSeek...",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:24",
+      "message": "⏳ 等待AI生成公式...",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "✨ Alpha公式生成成功: alpha_price_volume_momentum",
+      "level": "success",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "📝 公式内容: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "📊 使用字段: close, volume, cap",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "📖 公式说明: 结合5日价格动量、5日成交量变化以及市值倒数的综合因子，捕捉价格上升、成交量放大且偏向小市值的股票。",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "📤 传递公式给回测师",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "📦 数据包: 公式名称 + 公式内容 + 字段列表",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "智能体 4: completed",
+      "level": "info",
+      "agent_id": 4
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "智能体 5: running",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "🌐 连接WorldQuant平台...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "🔑 检查登录状态...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:32",
+      "message": "⏳ 未登录，正在登录WorldQuant平台...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "✅ 登录成功",
+      "level": "success",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "🔍 验证Alpha公式...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "📝 公式内容: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "📊 字段验证结果: 共使用 3 个字段",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "✅ 匹配字段: close, cap, volume",
+      "level": "success",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "✅ 所有字段验证通过",
+      "level": "success",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "📤 提交回测任务到WorldQuant平台...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "📝 公式: rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "⚙️  回测配置:",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   universe: TOP3000",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   start_date: 2020-01-01",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   end_date: 2024-12-31",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   frequency: daily",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   region: USA",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   neutralization: SECTOR",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "   decay: 20",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "⏳ 等待WorldQuant平台处理回测...",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:08:33",
+      "message": "💡 提示: 真实回测可能需要较长时间，请耐心等待",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "✅ 回测任务已提交，ID: 28I75yp94ZKa1v135e01jci",
+      "level": "success",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "🌍 在WorldQuant平台查看: https://platform.worldquantbrain.com/simulations/28I75yp94ZKa1v135e01jci",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📊 回测结果详细数据:",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  📈 年化收益率: 0.00%",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  ⚡ 夏普比率: 0.00",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  📉 最大回撤: 0.00%",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  📊 信息比率: 0.00",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  🎯 胜率: 0.00%",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "  🔄 换手率: 0.00%",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📤 传递回测结果给评审员",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📦 数据包: 回测ID + 性能指标 + 原始数据",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "智能体 5: completed",
+      "level": "info",
+      "agent_id": 5
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "智能体 6: running",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "🔍 分析回测结果，评估Alpha因子质量...",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📤 接收回测师的回测结果",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📤 接收原始策略逻辑",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "📤 接收Alpha公式",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "🤖 调用AI进行深度评估...",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:09:59",
+      "message": "⏳ 等待AI分析...",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "✅ 评估完成: 较差",
+      "level": "success",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "🏆 综合评分: 20/100",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "💡 建议: 不满足条件",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "✨ 优点:",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "   1. ✅ 最大权重达标: 0.00%",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "   2. ✅ 相关性达标",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "⚠️ 缺点:",
+      "level": "warning",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "   1. ❌ 适配度不达标: 0.00 < 1.0",
+      "level": "warning",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "   2. ❌ 夏普比率不达标: 0.00",
+      "level": "warning",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "   3. ❌ 换手率不达标: 0.00%",
+      "level": "warning",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "✅ 评估流程完成，生成最终报告",
+      "level": "success",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "智能体 6: completed",
+      "level": "info",
+      "agent_id": 6
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "================================================================================",
+      "level": "success",
+      "agent_id": null
+    },
+    {
+      "timestamp": "18:10:29",
+      "message": "🎉 完整工作流执行成功！",
+      "level": "success",
+      "agent_id": null
+    }
+  ]
+}

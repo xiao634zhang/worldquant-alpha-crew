@@ -482,6 +482,7 @@ class WorldQuantClient:
     ) -> Dict[str, Any]:
         """
         同步创建回测（使用requests.Session()）
+        参考machine_lib.py的正确实现
         """
         import requests
         import json
@@ -495,8 +496,8 @@ class WorldQuantClient:
                     "error": "登录失败"
                 }
 
-            # 默认设置（参考machine_lib.py的正确格式）
-            default_settings = {
+            # 使用machine_lib.py的正确格式
+            simulation_data = {
                 'type': 'REGULAR',
                 'settings': {
                     'instrumentType': 'EQUITY',
@@ -507,7 +508,7 @@ class WorldQuantClient:
                     'neutralization': 'SECTOR',
                     'truncation': 0.08,
                     'pasteurization': 'ON',
-                    'testPeriod': 'P2Y',
+                    'testPeriod': 'P0Y',  # 使用P0Y而不是P2Y
                     'unitHandling': 'VERIFY',
                     'nanHandling': 'ON',
                     'language': 'FASTEXPR',
@@ -519,38 +520,100 @@ class WorldQuantClient:
             # 合并设置
             if settings:
                 if "settings" in settings:
-                    default_settings["settings"].update(settings["settings"])
+                    simulation_data["settings"].update(settings["settings"])
                 if "universe" in settings:
-                    default_settings["settings"]["universe"] = settings["universe"]
+                    simulation_data["settings"]["universe"] = settings["universe"]
                 if "region" in settings:
-                    default_settings["settings"]["region"] = settings["region"]
-                if "start_date" in settings:
-                    # 将start_date转换为testPeriod
-                    # 暂时使用默认值
-                    pass
-                if "end_date" in settings:
-                    pass
+                    simulation_data["settings"]["region"] = settings["region"]
+                if "decay" in settings:
+                    simulation_data["settings"]["decay"] = settings["decay"]
                 if "neutralization" in settings:
-                    default_settings["settings"]["neutralization"] = settings["neutralization"]
-
-            payload = default_settings
+                    simulation_data["settings"]["neutralization"] = settings["neutralization"]
 
             self.logger.info(f"创建回测，公式: {alpha[:50]}...")
-            self.logger.debug(f"回测设置: {payload}")
+            self.logger.debug(f"回测设置: {simulation_data}")
 
+            # 使用session.post，参考machine_lib.py
             response = self.session.post(
-                f"{self.base_url}/simulations",
-                json=payload
+                'https://api.worldquantbrain.com/simulations',
+                json=simulation_data
             )
             response.raise_for_status()
 
-            result = response.json()
-            self.logger.info(f"回测创建成功，ID: {result.get('id', 'N/A')}")
+            # 从响应头获取Location（进度URL）
+            if 'Location' not in response.headers:
+                self.logger.error(f"响应中没有Location头: {response.headers}")
+                return {
+                    "success": False,
+                    "error": "API响应中没有Location头"
+                }
 
+            progress_url = response.headers['Location']
+            self.logger.info(f"回测创建成功，进度URL: {progress_url}")
+
+            # 等待回测完成
+            self.logger.info("等待回测完成...")
+            max_retries = 60  # 最多等待60次
+            retry_count = 0
+
+            while retry_count < max_retries:
+                try:
+                    simulation_progress = self.session.get(progress_url)
+                    simulation_progress.raise_for_status()
+
+                    retry_after = simulation_progress.headers.get("Retry-After", 0)
+                    if retry_after != "0" and int(retry_after) > 0:
+                        self.logger.info(f"回测进行中，等待 {retry_after} 秒...")
+                        import time
+                        time.sleep(int(retry_after))
+                        retry_count += 1
+                        continue
+
+                    # 检查状态
+                    progress_result = simulation_progress.json()
+                    status = progress_result.get("status", "")
+                    
+                    if status == "COMPLETE":
+                        self.logger.info(f"回测完成: {progress_url}")
+                        return {
+                            "success": True,
+                            "data": progress_result,
+                            "simulation_id": progress_result.get("alpha", ""),
+                            "progress_url": progress_url
+                        }
+                    elif status == "ERROR":
+                        self.logger.error(f"回测出错: {progress_result}")
+                        return {
+                            "success": False,
+                            "error": "回测执行出错",
+                            "detail": progress_result
+                        }
+                    elif status == "WARNING":
+                        self.logger.warning(f"回测完成但有警告: {progress_url}")
+                        return {
+                            "success": True,
+                            "data": progress_result,
+                            "simulation_id": progress_result.get("alpha", ""),
+                            "progress_url": progress_url,
+                            "warning": True
+                        }
+                    else:
+                        self.logger.info(f"回测状态: {status}")
+                        import time
+                        time.sleep(10)  # 等待10秒后再检查
+                        retry_count += 1
+
+                except Exception as e:
+                    self.logger.error(f"检查回测进度时出错: {str(e)}")
+                    import time
+                    time.sleep(10)
+                    retry_count += 1
+
+            # 超时
+            self.logger.error(f"回测超时: {progress_url}")
             return {
-                "success": True,
-                "data": result,
-                "raw": result
+                "success": False,
+                "error": "回测超时"
             }
 
         except requests.exceptions.HTTPError as e:
