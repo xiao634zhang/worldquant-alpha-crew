@@ -133,12 +133,11 @@ class AlphaEngineerAgent(BaseAgent):
         try:
             self.log_info("开始使用AI生成Alpha因子公式")
 
-            # 构建WorldQuant真实字段列表
+            # 构建WorldQuant真实字段列表（发送所有字段）
+            # 测试证明DeepSeek可以处理所有2645个字段（约31,846 tokens）
             available_fields_text = "\n".join([
-                f"- {field}" for field in self.worldquant_fields[:100]  # 只显示前100个
+                f"- {field}" for field in self.worldquant_fields
             ])
-            if len(self.worldquant_fields) > 100:
-                available_fields_text += f"\n... (共{len(self.worldquant_fields)}个字段，详见worldquant_specs.json)"
 
             # 构建操作符列表
             operators_text = ", ".join(self.worldquant_operators)
@@ -148,21 +147,22 @@ class AlphaEngineerAgent(BaseAgent):
 
 请根据策略分析结果，生成符合WorldQuant语法的Alpha因子公式。
 
-【重要】你必须严格遵守以下规范：
+【重要】WorldQuant平台字段和操作符规范：
 
-1. 只能使用WorldQuant平台真实存在的字段（以下字段列表）：
+1. WorldQuant平台共有 {len(self.worldquant_fields)} 个数据字段（以下为完整列表）：
 {available_fields_text}
 
-2. 只能使用WorldQuant平台支持的操作符和函数：
+2. WorldQuant平台支持的操作符和函数：
 {operators_text}
 
-3. 字段使用规则：
+3. 常用字段使用说明：
    - 市值字段：使用 "cap" (不是market_cap)
    - 市盈率字段：使用 "news_pe_ratio" (不是pe_ratio)
    - 每股收益：使用 "eps"
    - 价格字段：使用 close, open, high, low
    - 成交量：使用 volume
    - 收益率：使用 returns
+   - 股息率：使用 "news_dividend_yield"
 
 4. 操作符使用规则：
    - rank(x): 计算排名
@@ -178,20 +178,21 @@ class AlphaEngineerAgent(BaseAgent):
 返回格式要求（必须严格遵循）：
 {{
     "formula_name": "alpha_xxx",
-    "formula": "完整的WorldQuant公式（只使用上面列出的真实字段）",
+    "formula": "完整的WorldQuant公式（可以使用上面列表中的任何字段）",
     "description": "公式描述（1-2句话）",
-    "fields_used": ["cap", "close", "returns", ...],  // 必须是上面列出的真实字段
+    "fields_used": ["cap", "close", "returns", ...],  // 必须是上面列表中存在的真实字段
     "logic_explanation": "逻辑说明（1-2句话）"
 }}
 
 注意事项：
-1. ⚠️ 公式必须使用WorldQuant平台真实存在的字段，不能使用任何不在列表中的字段
-2. ⚠️ 如果策略分析中提到的字段不在WorldQuant平台，请使用最相似的替代字段
+1. ⚠️ 公式必须使用WorldQuant平台真实存在的字段（从上面的2645个字段中选择）
+2. ⚠️ 如果策略分析中提到的字段名称与WorldQuant不一致，请使用最相似的替代字段
 3. ⚠️ 确保返回的fields_used中所有字段都在WorldQuant平台存在
-4. 充分利用rank、ts_mean等函数
-5. 处理异常值和极端情况
-6. 确保公式结构清晰、高效
-7. 确保返回的是有效的JSON格式
+4. ⚠️ 你可以使用上面列表中的任何字段，不限于示例字段
+5. 充分利用rank、ts_mean等函数
+6. 处理异常值和极端情况
+7. 确保公式结构清晰、高效
+8. 确保返回的是有效的JSON格式
 """
 
             user_prompt = f"""请根据以下策略分析生成Alpha因子公式：
@@ -202,7 +203,9 @@ class AlphaEngineerAgent(BaseAgent):
 预期关系：{strategy_analysis.get('expected_relation', 'positive')}
 关键条件：{strategy_analysis.get('key_conditions', [])}
 
-请生成WorldQuant语法的Alpha因子公式，必须使用上面列出的真实WorldQuant字段。"""
+请生成WorldQuant语法的Alpha因子公式。
+你可以使用上面列出的任何WorldQuant字段（共{len(self.worldquant_fields)}个字段）。
+如果策略分析中提到的字段名称不一致，请使用WorldQuant中最相似的字段。"""
 
             # 调用AI
             messages = [
