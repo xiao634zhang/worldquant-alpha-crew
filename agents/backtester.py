@@ -6,7 +6,8 @@
 import json
 import os
 import re
-from typing import Dict, Any
+import time
+from typing import Dict, Any, List
 from crewai import Task
 from agents.base_agent import BaseAgent
 from tools.worldquant_client import WorldQuantClient
@@ -31,6 +32,7 @@ class BacktesterAgent(BaseAgent):
             backstory="你是一位资深的量化回测专家，精通各种回测方法和绩效评估指标。你能够准确评估Alpha因子的有效性，并提供详细的回测报告。",
             config_path=config_path
         )
+        self.role = "量化回测专家"  # 添加role属性
         self.log_info("回测师智能体初始化完成")
 
         # 初始化WorldQuant客户端
@@ -40,6 +42,9 @@ class BacktesterAgent(BaseAgent):
         self.worldquant_fields = []
         self.worldquant_operators = []
         self.load_worldquant_specs()
+
+        # 加载回测settings配置
+        self.settings_config = self.config.get('backtest', {}).get('settings', {})
 
     def load_worldquant_specs(self):
         """加载WorldQuant平台的数据字段和操作符"""
@@ -311,3 +316,400 @@ class BacktesterAgent(BaseAgent):
         }
 
         return performance
+
+    # ==================== 批量回测功能 ====================
+
+    def login_with_retry(self, max_retries: int = 3, retry_delay: int = 5) -> bool:
+        """
+        带重试机制的登录
+
+        Args:
+            max_retries: 最大重试次数
+            retry_delay: 重试延迟（秒）
+
+        Returns:
+            是否登录成功
+        """
+        for attempt in range(max_retries):
+            try:
+                self.log_info(f"[登录] 尝试登录 ({attempt + 1}/{max_retries})...")
+                result = self.wq_client.login_sync()
+
+                if result['success']:
+                    self.log_info(f"[登录] ✅ 登录成功")
+                    return True
+                else:
+                    self.log_error(f"[登录] ❌ 登录失败: {result['error']}")
+                    if attempt < max_retries - 1:
+                        self.log_info(f"[登录] 等待 {retry_delay} 秒后重试...")
+                        time.sleep(retry_delay)
+
+            except Exception as e:
+                self.log_error(f"[登录] ❌ 登录异常: {str(e)}")
+                if attempt < max_retries - 1:
+                    self.log_info(f"[登录] 等待 {retry_delay} 秒后重试...")
+                    time.sleep(retry_delay)
+
+        return False
+
+    def load_formulas(self, formula_file: str) -> List[Dict[str, Any]]:
+        """
+        加载公式列表
+
+        Args:
+            formula_file: 公式文件路径
+
+        Returns:
+            公式列表
+        """
+        with open(formula_file, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+
+        results = data.get('results', [])
+        formulas = []
+
+        for r in results:
+            formula_data = r.get('formula', {})
+            if formula_data.get('formula'):
+                formulas.append({
+                    'title': r.get('report_title', ''),
+                    'formula_name': formula_data.get('formula_name', ''),
+                    'formula': formula_data.get('formula', ''),
+                    'fields_used': formula_data.get('fields_used', [])
+                })
+
+        self.log_info(f"[加载] 成功加载 {len(formulas)} 条公式")
+        return formulas
+
+    def group_formulas(self, formulas: List[Dict[str, Any]], group_size: int = 3) -> List[List[Dict[str, Any]]]:
+        """
+        将公式分组
+
+        Args:
+            formulas: 公式列表
+            group_size: 每组大小（默认3）
+
+        Returns:
+            分组后的公式列表
+        """
+        groups = []
+        for i in range(0, len(formulas), group_size):
+            group = formulas[i:i + group_size]
+            groups.append(group)
+
+        self.log_info(f"[分组] 将 {len(formulas)} 条公式分成 {len(groups)} 组，每组 {group_size} 条")
+        return groups
+
+    def generate_simulation_data(
+        self,
+        formulas: List[Dict[str, Any]],
+        decay: int = 20,
+        region: str = "USA",
+        universe: str = "TOP3000",
+        neutralization: str = "SECTOR"
+    ) -> Dict[str, Any]:
+        """
+        生成多回测数据（从配置文件读取settings参数）
+
+        Args:
+            formulas: 公式列表
+            decay: 衰减参数（会覆盖配置文件中的值）
+            region: 区域（会覆盖配置文件中的值）
+            universe: 股票池（会覆盖配置文件中的值）
+            neutralization: 中性化（会覆盖配置文件中的值）
+
+        Returns:
+            多回测请求数据
+        """
+        sim_data_list = []
+
+        # 构建settings（配置文件 + 函数参数覆盖）
+        settings = self.settings_config.copy()
+        settings['decay'] = decay  # 覆盖decay
+        settings['region'] = region  # 覆盖region
+        settings['universe'] = universe  # 覆盖universe
+        settings['neutralization'] = neutralization  # 覆盖neutralization
+
+        for formula_info in formulas:
+            formula = formula_info['formula']
+            sim_data = {
+                'type': 'REGULAR',
+                'settings': settings,
+                'regular': formula
+            }
+            sim_data_list.append(sim_data)
+
+        # 包装成multi-simulation格式
+        return {
+            'type': 'SIMULATION_GROUP',
+            'simulations': sim_data_list
+        }
+
+    def save_progress(self, group_index: int, completed_groups: List[int], results: List[Dict[str, Any]], progress_file: str = "batch_backtest_progress.json"):
+        """
+        保存进度
+
+        Args:
+            group_index: 当前组索引
+            completed_groups: 已完成的组索引列表
+            results: 回测结果列表
+            progress_file: 进度文件路径
+        """
+        progress = {
+            'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'current_group': group_index,
+            'completed_groups': completed_groups,
+            'results': results
+        }
+
+        with open(progress_file, 'w', encoding='utf-8') as f:
+            json.dump(progress, f, ensure_ascii=False, indent=2)
+
+        self.log_info(f"[进度] 进度已保存，当前组: {group_index + 1}/{len(completed_groups)}")
+
+    def load_progress(self, progress_file: str = "batch_backtest_progress.json") -> Dict[str, Any]:
+        """
+        加载进度
+
+        Args:
+            progress_file: 进度文件路径
+
+        Returns:
+            进度信息
+        """
+        if not os.path.exists(progress_file):
+            return {
+                'current_group': 0,
+                'completed_groups': [],
+                'results': []
+            }
+
+        with open(progress_file, 'r', encoding='utf-8') as f:
+            progress = json.load(f)
+
+        self.log_info(f"[进度] 加载进度，上次完成到第 {progress['current_group']} 组")
+        return progress
+
+    def wait_for_completion(self, progress_url: str, timeout: int = 3600) -> Dict[str, Any]:
+        """
+        等待回测完成
+
+        Args:
+            progress_url: 进度URL
+            timeout: 超时时间（秒）
+
+        Returns:
+            回测结果
+        """
+        start_time = time.time()
+
+        while time.time() - start_time < timeout:
+            try:
+                session = self.wq_client.session
+                response = session.get(progress_url)
+
+                # 检查是否需要重试
+                retry_after = response.headers.get("Retry-After", 0)
+                if retry_after != "0" and int(retry_after) > 0:
+                    self.log_info(f"[等待] 回测进行中，等待 {retry_after} 秒...")
+                    time.sleep(int(retry_after))
+                    continue
+
+                result = response.json()
+                status = result.get("status", "")
+
+                if status == "COMPLETE":
+                    self.log_info(f"[完成] 回测完成")
+                    return result
+                elif status == "ERROR":
+                    self.log_error(f"[错误] 回测出错: {result}")
+                    return result
+                else:
+                    self.log_info(f"[进行中] 回测状态: {status}")
+                    time.sleep(10)
+
+            except Exception as e:
+                self.log_error(f"[异常] 等待回测时发生异常: {str(e)}")
+                time.sleep(10)
+
+        self.log_error(f"[超时] 回测超时")
+        return {"status": "TIMEOUT"}
+
+    def run_batch_backtest(
+        self,
+        formula_file: str,
+        group_size: int = 3,
+        start_group: int = 0,
+        decay: int = 20,
+        region: str = "USA",
+        universe: str = "TOP3000",
+        neutralization: str = "SECTOR",
+        progress_file: str = "batch_backtest_progress.json"
+    ) -> List[Dict[str, Any]]:
+        """
+        运行批量回测
+
+        Args:
+            formula_file: 公式文件路径
+            group_size: 每组大小（默认3）
+            start_group: 起始组索引（用于断点续传）
+            decay: 衰减参数
+            region: 区域
+            universe: 股票池
+            neutralization: 中性化
+            progress_file: 进度文件路径
+
+        Returns:
+            回测结果列表
+        """
+        self.log_info("=" * 80)
+        self.log_info("批量回测开始")
+        self.log_info("=" * 80)
+
+        # 加载公式
+        formulas = self.load_formulas(formula_file)
+
+        # 分组
+        groups = self.group_formulas(formulas, group_size)
+
+        # 加载进度
+        progress = self.load_progress(progress_file)
+        completed_groups = set(progress.get('completed_groups', []))
+        results = progress.get('results', [])
+
+        # 登录
+        if not self.login_with_retry():
+            self.log_error("[错误] 登录失败，无法继续")
+            return results
+
+        # 从start_group开始执行
+        for group_index in range(start_group, len(groups)):
+            group = groups[group_index]
+
+            # 跳过已完成的组
+            if group_index in completed_groups:
+                self.log_info(f"[跳过] 第 {group_index + 1} 组已完成，跳过")
+                continue
+
+            self.log_info(f"\n{'=' * 80}")
+            self.log_info(f"[组 {group_index + 1}/{len(groups)}] 开始回测")
+            self.log_info(f"{'=' * 80}")
+
+            # 检查登录状态，如果超时则重新登录
+            try:
+                # 发送一个测试请求
+                test_response = self.wq_client.session.get('https://api.worldquantbrain.com/users/self')
+                if test_response.status_code == 401:
+                    self.log_info("[登录] 会话过期，重新登录...")
+                    if not self.login_with_retry():
+                        self.log_error("[错误] 重新登录失败，保存进度并退出")
+                        self.save_progress(group_index, list(completed_groups), results, progress_file)
+                        break
+            except:
+                self.log_info("[登录] 检查登录状态失败，重新登录...")
+                if not self.login_with_retry():
+                    self.log_error("[错误] 重新登录失败，保存进度并退出")
+                    self.save_progress(group_index, list(completed_groups), results, progress_file)
+                    break
+
+            # 生成回测数据
+            sim_data = self.generate_simulation_data(
+                group,
+                decay=decay,
+                region=region,
+                universe=universe,
+                neutralization=neutralization
+            )
+
+            # 提交回测（逐个提交，参考machine_lib.py的实现）
+            try:
+                self.log_info(f"[提交] 提交 {len(group)} 条公式...")
+                session = self.wq_client.session
+                
+                progress_urls = []
+                
+                for formula_info in group:
+                    sim_data = self.generate_simulation_data(
+                        [formula_info],  # 每次提交一条
+                        decay=decay,
+                        region=region,
+                        universe=universe,
+                        neutralization=neutralization
+                    )
+                    
+                    # 只取单个simulation数据
+                    single_sim = sim_data['simulations'][0]
+                    
+                    response = session.post(
+                        'https://api.worldquantbrain.com/simulations',
+                        json=single_sim
+                    )
+
+                    if response.status_code == 429:
+                        self.log_info(f"[限制] 遇到并发限制，等待30秒...")
+                        time.sleep(30)
+                        # 重试
+                        response = session.post(
+                            'https://api.worldquantbrain.com/simulations',
+                            json=single_sim
+                        )
+
+                    response.raise_for_status()
+
+                    # 获取进度URL
+                    progress_url = response.headers.get('Location')
+                    if not progress_url:
+                        self.log_error(f"[错误] 未获取到进度URL")
+                        continue
+                    
+                    progress_urls.append(progress_url)
+                    self.log_info(f"[提交] ✅ 公式已提交: {formula_info['formula_name']}")
+
+                self.log_info(f"[提交] ✅ 组 {group_index + 1} 的 {len(group)} 条公式已全部提交")
+
+                # 等待所有回测完成
+                results_list = []
+                for idx, progress_url in enumerate(progress_urls):
+                    self.log_info(f"[等待] 等待第 {idx + 1} 条公式回测完成...")
+                    result = self.wait_for_completion(progress_url)
+                    results_list.append(result)
+
+                # 保存结果
+                group_result = {
+                    'group_index': group_index,
+                    'formulas': [f['formula_name'] for f in group],
+                    'statuses': [r.get('status', 'UNKNOWN') for r in results_list],
+                    'results': results_list
+                }
+                results.append(group_result)
+
+                # 标记为已完成
+                completed_groups.add(group_index)
+
+                # 保存进度
+                self.save_progress(group_index, list(completed_groups), results, progress_file)
+
+                # 组间延迟
+                if group_index < len(groups) - 1:
+                    self.log_info(f"[等待] 等待10秒后处理下一组...")
+                    time.sleep(10)
+
+            except Exception as e:
+                self.log_error(f"[错误] 组 {group_index} 回测失败: {str(e)}")
+                # 保存进度
+                self.save_progress(group_index, list(completed_groups), results, progress_file)
+                # 尝试重新登录并继续
+                self.log_info(f"[重试] 尝试重新登录...")
+                if self.login_with_retry():
+                    continue
+                else:
+                    break
+
+        self.log_info(f"\n{'=' * 80}")
+        self.log_info(f"[完成] 批量回测完成")
+        self.log_info(f"{'=' * 80}")
+        self.log_info(f"总组数: {len(groups)}")
+        self.log_info(f"完成组数: {len(completed_groups)}")
+        self.log_info(f"失败组数: {len(groups) - len(completed_groups)}")
+
+        return results

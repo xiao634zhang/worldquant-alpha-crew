@@ -1,0 +1,111 @@
+{
+  "test1_chinese_quotes": {
+    "strategy": {
+      "core_logic": "厨房电器行业股票表现优异",
+      "involved_fields": [
+        "close",
+        "volume"
+      ],
+      "time_period": "daily",
+      "expected_relation": "positive",
+      "key_conditions": [
+        "厨电"
+      ]
+    },
+    "result": {
+      "formula_name": "alpha_kitchen_appliances",
+      "formula": "if_else(industry == \"Household Durables\", rank(ts_mean(returns, 20) * ts_mean(volume, 20)), 0)",
+      "description": "This alpha factor targets stocks in the Household Durables industry (which includes kitchen appliances) by ranking the product of their 20-day average returns and 20-day average volume.",
+      "fields_used": [
+        "industry",
+        "returns",
+        "volume"
+      ],
+      "logic_explanation": "The formula first identifies stocks belonging to the 'Household Durables' industry (the closest WorldQuant sector to kitchen appliances). For these stocks, it calculates a score based on the product of their 20-day average returns and 20-day average volume, then ranks them. Stocks outside this industry receive a score of 0.",
+      "validation_warning": {
+        "valid": false,
+        "matched_fields": [
+          "industry",
+          "returns",
+          "volume"
+        ],
+        "missing_fields": [
+          "durables",
+          "household"
+        ],
+        "total_used": 5,
+        "matched_count": 3,
+        "missing_count": 2
+      }
+    },
+    "has_chinese_quotes": false,
+    "has_english_quotes": false
+  },
+  "test2_unknown_fields": {
+    "strategy": {
+      "core_logic": "利用营收增长和收益率构建因子",
+      "involved_fields": [
+        "revenue_growth",
+        "returns"
+      ],
+      "time_period": "daily",
+      "expected_relation": "positive",
+      "key_conditions": []
+    },
+    "result": {
+      "formula_name": "alpha_revenue_growth_returns",
+      "formula": "rank(ts_delta(sales, 252)) + rank(ts_mean(returns, 252))",
+      "description": "结合长期营收增长（使用销售额变化）和长期平均收益率构建的复合因子。",
+      "fields_used": [
+        "sales",
+        "returns"
+      ],
+      "logic_explanation": "使用过去252天（约一年）的销售额变化（ts_delta(sales, 252)）作为营收增长的代理指标，同时计算过去252天的平均收益率（ts_mean(returns, 252)），分别对这两个序列进行横截面排名（rank），最后将两个排名相加，以捕捉营收增长和收益率动量均表现优异的股票。"
+    },
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "sales",
+        "returns"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    }
+  },
+  "test3_normal": {
+    "strategy": {
+      "core_logic": "价格动量策略，结合成交量",
+      "involved_fields": [
+        "close",
+        "volume",
+        "returns"
+      ],
+      "time_period": "daily",
+      "expected_relation": "positive",
+      "key_conditions": []
+    },
+    "result": {
+      "formula_name": "alpha_price_volume_momentum",
+      "formula": "rank(ts_mean(returns, 20)) * sign(ts_delta(volume, 5))",
+      "description": "结合20日收益率动量和5日成交量变化方向的动量因子。",
+      "fields_used": [
+        "returns",
+        "volume"
+      ],
+      "logic_explanation": "使用20日收益率均值的横截面排名作为价格动量，乘以5日成交量变化的方向（正负号），以捕捉价格与成交量同向变化的动量效应。"
+    },
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "volume",
+        "returns"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    }
+  }
+}

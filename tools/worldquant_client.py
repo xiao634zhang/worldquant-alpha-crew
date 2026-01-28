@@ -481,14 +481,133 @@ class WorldQuantClient:
         settings: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """
-        同步创建回测
+        同步创建回测（使用requests.Session()）
         """
-        import asyncio
-        return asyncio.run(self.create_simulation(alpha, settings))
+        import requests
+        import json
+
+        try:
+            # 确保已登录
+            login_result = self.login_sync()
+            if not login_result["success"]:
+                return {
+                    "success": False,
+                    "error": "登录失败"
+                }
+
+            # 默认设置（参考machine_lib.py的正确格式）
+            default_settings = {
+                'type': 'REGULAR',
+                'settings': {
+                    'instrumentType': 'EQUITY',
+                    'region': 'USA',
+                    'universe': 'TOP3000',
+                    'delay': 1,
+                    'decay': 20,
+                    'neutralization': 'SECTOR',
+                    'truncation': 0.08,
+                    'pasteurization': 'ON',
+                    'testPeriod': 'P2Y',
+                    'unitHandling': 'VERIFY',
+                    'nanHandling': 'ON',
+                    'language': 'FASTEXPR',
+                    'visualization': False,
+                },
+                'regular': alpha
+            }
+
+            # 合并设置
+            if settings:
+                if "settings" in settings:
+                    default_settings["settings"].update(settings["settings"])
+                if "universe" in settings:
+                    default_settings["settings"]["universe"] = settings["universe"]
+                if "region" in settings:
+                    default_settings["settings"]["region"] = settings["region"]
+                if "start_date" in settings:
+                    # 将start_date转换为testPeriod
+                    # 暂时使用默认值
+                    pass
+                if "end_date" in settings:
+                    pass
+                if "neutralization" in settings:
+                    default_settings["settings"]["neutralization"] = settings["neutralization"]
+
+            payload = default_settings
+
+            self.logger.info(f"创建回测，公式: {alpha[:50]}...")
+            self.logger.debug(f"回测设置: {payload}")
+
+            response = self.session.post(
+                f"{self.base_url}/simulations",
+                json=payload
+            )
+            response.raise_for_status()
+
+            result = response.json()
+            self.logger.info(f"回测创建成功，ID: {result.get('id', 'N/A')}")
+
+            return {
+                "success": True,
+                "data": result,
+                "raw": result
+            }
+
+        except requests.exceptions.HTTPError as e:
+            self.logger.error(f"创建回测失败: {e.response.status_code} - {e.response.text}")
+            return {
+                "success": False,
+                "error": f"HTTP错误: {e.response.status_code}",
+                "detail": e.response.text
+            }
+        except Exception as e:
+            self.logger.error(f"创建回测异常: {str(e)}")
+            return {
+                "success": False,
+                "error": str(e)
+            }
 
     def get_simulation_sync(self, simulation_id: str) -> Dict[str, Any]:
         """
-        同步获取回测结果
+        同步获取回测结果（使用requests.Session()）
         """
-        import asyncio
-        return asyncio.run(self.get_simulation(simulation_id))
+        import requests
+
+        try:
+            # 确保已登录
+            login_result = self.login_sync()
+            if not login_result["success"]:
+                return {
+                    "success": False,
+                    "error": "登录失败"
+                }
+
+            self.logger.info(f"获取回测结果，ID: {simulation_id}")
+
+            response = self.session.get(
+                f"{self.base_url}/simulations/{simulation_id}"
+            )
+            response.raise_for_status()
+
+            result = response.json()
+            self.logger.info(f"回测结果获取成功")
+
+            return {
+                "success": True,
+                "data": result,
+                "raw": result
+            }
+
+        except requests.exceptions.HTTPError as e:
+            self.logger.error(f"获取回测结果失败: {e.response.status_code} - {e.response.text}")
+            return {
+                "success": False,
+                "error": f"HTTP错误: {e.response.status_code}",
+                "detail": e.response.text
+            }
+        except Exception as e:
+            self.logger.error(f"获取回测结果异常: {str(e)}")
+            return {
+                "success": False,
+                "error": str(e)
+            }

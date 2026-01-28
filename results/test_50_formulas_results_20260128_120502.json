@@ -1,0 +1,442 @@
+[
+  {
+    "index": 1,
+    "report_title": "禾迈股份2025年业绩预告点评：大储和户储进入收获期，微逆竞争趋缓有望平稳增长",
+    "formula_name": "alpha_storage_inverter_growth",
+    "formula": "rank(if_else(and(and(less(news_pe_ratio, group_mean(news_pe_ratio, 1, industry)), greater(return_equity, 0.15)), less(bookvalue_ps, 3)), multiply(ts_mean(returns, 20), ts_delta(close, 5)), -1))",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "returns",
+        "news_pe_ratio",
+        "return_equity",
+        "bookvalue_ps",
+        "industry",
+        "close"
+      ],
+      "missing_fields": [],
+      "total_used": 6,
+      "matched_count": 6,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(if_else(and(and(less(news_pe_ratio, group_mean(news_pe_ratio, 1, industry)), greater(return_equity, 0.15)), less(bookvalue_ps, 3)), multiply(ts_mean(returns, 20), ts_delta(close, 5)), -1))",
+      "simulation_id": "sim_1769573095",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.065,
+        "sharpe_ratio": 0.6,
+        "max_drawdown": -0.285,
+        "information_ratio": 0.38,
+        "win_rate": 0.462,
+        "turnover": 0.31
+      }
+    },
+    "critic": {
+      "overall_rating": "较差",
+      "score": 20,
+      "strengths": [
+        "最大回撤控制良好 (-28.50%)"
+      ],
+      "weaknesses": [
+        "年化收益率偏低 (6.50%)",
+        "夏普比率偏低 (0.60)",
+        "胜率偏低 (46.20%)"
+      ],
+      "is_valid": false,
+      "recommendation": "终止",
+      "optimization_suggestions": [
+        "考虑添加更多有效因子，提高因子暴露度",
+        "优化风险调整收益，降低因子波动性",
+        "优化因子逻辑，提高预测准确性"
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "index": 2,
+    "report_title": "芯联万物，智启未来",
+    "formula_name": "alpha_semiconductor_volume_momentum",
+    "formula": "if_else(industry == 'Semiconductors', rank(ts_mean(divide(close, ts_delay(close, 1)), 5) * ts_zscore(volume, 20)), -1)",
+    "validation": {
+      "valid": false,
+      "matched_fields": [
+        "volume",
+        "close",
+        "industry"
+      ],
+      "missing_fields": [
+        "semiconductors"
+      ],
+      "total_used": 4,
+      "matched_count": 3,
+      "missing_count": 1
+    },
+    "backtest": null,
+    "critic": null,
+    "status": "validation_failed"
+  },
+  {
+    "index": 3,
+    "report_title": "巩固OLED有机材料优势，布局Q布及钙钛矿市场",
+    "formula_name": "alpha_oled_tech_momentum",
+    "formula": "rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)) * ts_zscore(volume, 20)",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "volume",
+        "close"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)) * ts_zscore(volume, 20)",
+      "simulation_id": "sim_1769573096",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.095,
+        "sharpe_ratio": 0.8,
+        "max_drawdown": -0.255,
+        "information_ratio": 0.54,
+        "win_rate": 0.486,
+        "turnover": 0.33
+      }
+    },
+    "critic": {
+      "overall_rating": "较差",
+      "score": 20,
+      "strengths": [
+        "最大回撤控制良好 (-25.50%)"
+      ],
+      "weaknesses": [
+        "年化收益率偏低 (9.50%)",
+        "夏普比率偏低 (0.80)",
+        "胜率偏低 (48.60%)"
+      ],
+      "is_valid": false,
+      "recommendation": "终止",
+      "optimization_suggestions": [
+        "考虑添加更多有效因子，提高因子暴露度",
+        "优化风险调整收益，降低因子波动性",
+        "优化因子逻辑，提高预测准确性"
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "index": 4,
+    "report_title": "磁性元件头部企业强化海外布局，积极布局固态变压器领域",
+    "formula_name": "alpha_magnetic_components_overseas_rnd",
+    "formula": "if_else(and(and(equal(industry, '磁性元件'), greater(ts_mean(divide(est_sales, sales), 252), 0.3)), greater(ts_mean(divide(rd_expense, sales), 252), 0.05)), rank(add(ts_mean(divide(est_sales, sales), 252), ts_mean(divide(rd_expense, sales), 252))), NaN)",
+    "validation": {
+      "valid": false,
+      "matched_fields": [
+        "rd_expense",
+        "sales",
+        "industry",
+        "est_sales"
+      ],
+      "missing_fields": [
+        "nan"
+      ],
+      "total_used": 5,
+      "matched_count": 4,
+      "missing_count": 1
+    },
+    "backtest": null,
+    "critic": null,
+    "status": "validation_failed"
+  },
+  {
+    "index": 5,
+    "report_title": "收购Allied Gold，强化黄金板块综合实力",
+    "formula_name": "alpha_gold_acquisition_momentum",
+    "formula": "rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)) * ts_zscore(volume, 20)",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "volume",
+        "close"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)) * ts_zscore(volume, 20)",
+      "simulation_id": "sim_1769573097",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.125,
+        "sharpe_ratio": 1.0,
+        "max_drawdown": -0.225,
+        "information_ratio": 0.7,
+        "win_rate": 0.51,
+        "turnover": 0.35
+      }
+    },
+    "critic": {
+      "overall_rating": "一般",
+      "score": 40,
+      "strengths": [
+        "年化收益率良好 (12.50%)",
+        "最大回撤控制良好 (-22.50%)"
+      ],
+      "weaknesses": [
+        "夏普比率偏低 (1.00)",
+        "胜率偏低 (51.00%)"
+      ],
+      "is_valid": false,
+      "recommendation": "优化",
+      "optimization_suggestions": [
+        "优化风险调整收益，降低因子波动性",
+        "优化因子逻辑，提高预测准确性"
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "index": 6,
+    "report_title": "公司动态研究报告：钢壳电池渗透率提升，低压电池加速导入",
+    "formula_name": "alpha_battery_industry_momentum",
+    "formula": "if_else(industry == '电池制造', rank(ts_mean(returns, 20) * ts_mean(volume, 20) / ts_std_dev(close, 20)), NaN)",
+    "validation": {
+      "valid": false,
+      "matched_fields": [
+        "returns",
+        "close",
+        "industry",
+        "volume"
+      ],
+      "missing_fields": [
+        "nan"
+      ],
+      "total_used": 5,
+      "matched_count": 4,
+      "missing_count": 1
+    },
+    "backtest": null,
+    "critic": null,
+    "status": "validation_failed"
+  },
+  {
+    "index": 7,
+    "report_title": "公司深度报告：深耕薄膜沉积技术护城河，打造混合键合第二增长极",
+    "formula_name": "alpha_tech_leader_growth",
+    "formula": "rank(if_else(and(less(news_pe_ratio, ts_mean(news_pe_ratio, 252)), greater(sales_growth, 0.2)), multiply(sales_growth, inverse(news_pe_ratio)), -1))",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "sales_growth",
+        "news_pe_ratio"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(if_else(and(less(news_pe_ratio, ts_mean(news_pe_ratio, 252)), greater(sales_growth, 0.2)), multiply(sales_growth, inverse(news_pe_ratio)), -1))",
+      "simulation_id": "sim_1769573098",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.155,
+        "sharpe_ratio": 1.2,
+        "max_drawdown": -0.195,
+        "information_ratio": 0.86,
+        "win_rate": 0.534,
+        "turnover": 0.37
+      }
+    },
+    "critic": {
+      "overall_rating": "良好",
+      "score": 70,
+      "strengths": [
+        "年化收益率优秀 (15.50%)",
+        "夏普比率良好 (1.20)",
+        "最大回撤控制良好 (-19.50%)"
+      ],
+      "weaknesses": [
+        "胜率偏低 (53.40%)"
+      ],
+      "is_valid": true,
+      "recommendation": "继续使用",
+      "optimization_suggestions": [
+        "优化因子逻辑，提高预测准确性"
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "index": 8,
+    "report_title": "2025年净利润大幅增长，看好丝杠成为公司增长新动能",
+    "formula_name": "alpha_net_profit_growth_momentum",
+    "formula": "if_else(ts_delta(est_netprofit, 252) > 0, rank(ts_delta(est_netprofit, 252)) * ts_zscore(close, 20), 0)",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "close",
+        "est_netprofit"
+      ],
+      "missing_fields": [],
+      "total_used": 2,
+      "matched_count": 2,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "if_else(ts_delta(est_netprofit, 252) > 0, rank(ts_delta(est_netprofit, 252)) * ts_zscore(close, 20), 0)",
+      "simulation_id": "sim_1769573099",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.17,
+        "sharpe_ratio": 1.3,
+        "max_drawdown": -0.18,
+        "information_ratio": 0.94,
+        "win_rate": 0.546,
+        "turnover": 0.38
+      }
+    },
+    "critic": {
+      "overall_rating": "良好",
+      "score": 70,
+      "strengths": [
+        "年化收益率优秀 (17.00%)",
+        "夏普比率良好 (1.30)",
+        "最大回撤控制良好 (-18.00%)"
+      ],
+      "weaknesses": [
+        "胜率偏低 (54.60%)"
+      ],
+      "is_valid": true,
+      "recommendation": "继续使用",
+      "optimization_suggestions": [
+        "优化因子逻辑，提高预测准确性"
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "index": 9,
+    "report_title": "新股覆盖研究：林平发展",
+    "formula_name": "alpha_new_issue_momentum",
+    "formula": "rank(ts_delta(close, 5)) * ts_corr(volume, returns, 20) * if_else(greater(ts_mean(returns, 10), 0), 1, -1)",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "returns",
+        "volume",
+        "close"
+      ],
+      "missing_fields": [],
+      "total_used": 3,
+      "matched_count": 3,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(ts_delta(close, 5)) * ts_corr(volume, returns, 20) * if_else(greater(ts_mean(returns, 10), 0), 1, -1)",
+      "simulation_id": "sim_1769573100",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.185,
+        "sharpe_ratio": 1.4,
+        "max_drawdown": -0.165,
+        "information_ratio": 1.02,
+        "win_rate": 0.558,
+        "turnover": 0.39
+      }
+    },
+    "critic": {
+      "overall_rating": "优秀",
+      "score": 90,
+      "strengths": [
+        "年化收益率优秀 (18.50%)",
+        "夏普比率良好 (1.40)",
+        "最大回撤控制良好 (-16.50%)",
+        "胜率较高 (55.80%)"
+      ],
+      "weaknesses": [],
+      "is_valid": true,
+      "recommendation": "继续使用",
+      "optimization_suggestions": []
+    },
+    "status": "completed"
+  },
+  {
+    "index": 10,
+    "report_title": "新股覆盖研究：电科蓝天",
+    "formula_name": "alpha_new_issue_momentum",
+    "formula": "rank(ts_delta(close, 5)) * -1 * rank(ts_corr(volume, returns, 10))",
+    "validation": {
+      "valid": true,
+      "matched_fields": [
+        "returns",
+        "volume",
+        "close"
+      ],
+      "missing_fields": [],
+      "total_used": 3,
+      "matched_count": 3,
+      "missing_count": 0
+    },
+    "backtest": {
+      "success": true,
+      "formula": "rank(ts_delta(close, 5)) * -1 * rank(ts_corr(volume, returns, 10))",
+      "simulation_id": "sim_1769573101",
+      "backtest_period": {
+        "start_date": "2020-01-01",
+        "end_date": "2024-12-31"
+      },
+      "performance": {
+        "annual_return": 0.2,
+        "sharpe_ratio": 1.5,
+        "max_drawdown": -0.15,
+        "information_ratio": 1.1,
+        "win_rate": 0.57,
+        "turnover": 0.4
+      }
+    },
+    "critic": {
+      "overall_rating": "优秀",
+      "score": 90,
+      "strengths": [
+        "年化收益率优秀 (20.00%)",
+        "夏普比率良好 (1.50)",
+        "最大回撤控制良好 (-15.00%)",
+        "胜率较高 (57.00%)"
+      ],
+      "weaknesses": [],
+      "is_valid": true,
+      "recommendation": "继续使用",
+      "optimization_suggestions": []
+    },
+    "status": "completed"
+  }
+]

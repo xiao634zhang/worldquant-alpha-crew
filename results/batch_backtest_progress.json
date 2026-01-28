@@ -1,0 +1,875 @@
+{
+  "timestamp": "2026-01-28 13:53:56",
+  "current_group": 13,
+  "completed_groups": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "results": [
+    {
+      "group_index": 2,
+      "formulas": [
+        "alpha_tech_leader_growth",
+        "alpha_net_profit_growth_momentum",
+        "alpha_new_issue_momentum"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "3Chq1VeTJ5318YIjnjnnVra",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(if_else(and(less(news_pe_ratio, ts_mean(news_pe_ratio, 252)), greater(sales_growth, 0.2)), multiply(sales_growth, inverse(news_pe_ratio)), -1))",
+          "status": "COMPLETE",
+          "alpha": "88gXRzwo"
+        },
+        {
+          "id": "2S2MrP3TC4Wn8yM1fRfkKCVt",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "if_else(ts_delta(est_netprofit, 252) > 0, rank(ts_delta(est_netprofit, 252)) * ts_zscore(close, 20), 0)",
+          "status": "COMPLETE",
+          "alpha": "ZYkNQnRx"
+        },
+        {
+          "id": "2BAfCcc0E5c98Di64AgB3OZ",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5)) * ts_corr(volume, returns, 20) * if_else(greater(ts_mean(returns, 10), 0), 1, -1)",
+          "status": "COMPLETE",
+          "alpha": "e7eE50kE"
+        }
+      ]
+    },
+    {
+      "group_index": 3,
+      "formulas": [
+        "alpha_new_issue_momentum",
+        "alpha_titanium_dioxide_recovery",
+        "alpha_high_growth_emerging_breakthrough"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "ERROR",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "2aUKef9Wu50Xbt587m82kHU",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5)) * -1 * rank(ts_corr(volume, returns, 10))",
+          "status": "COMPLETE",
+          "alpha": "xAX5rjvN"
+        },
+        {
+          "id": "4EmUm132L5aXazCwvPI4HFW",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == 'Chemicals\"",
+          "location": {
+            "line": 1,
+            "start": 24,
+            "end": 25,
+            "property": "regular"
+          }
+        },
+        {
+          "id": "2tV454cX5ij9nfqg5WePhn",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_mean(divide(sales, ts_delay(sales, 12)), 3)) * rank(ts_mean(divide(est_netprofit, ts_delay(est_netprofit, 12)), 3)) * group_zscore(ts_mean(divide(sales, ts_delay(sales, 12)), 12), industry) * group_zscore(ts_mean(divide(est_netprofit, ts_delay(est_netprofit, 12)), 12), industry)",
+          "status": "COMPLETE",
+          "alpha": "XgXM9Jk8"
+        }
+      ]
+    },
+    {
+      "group_index": 4,
+      "formulas": [
+        "alpha_fundamental_improvement",
+        "alpha_earnings_momentum",
+        "alpha_event_volume_price_momentum"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "Jvb3Dgmt4qqbXigy8QdVcR",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(ts_mean(est_netprofit, 90), 30) * ts_delta(ts_mean(sales, 90), 30) * inverse(ts_mean(news_pe_ratio, 90)))",
+          "status": "COMPLETE",
+          "alpha": "MP9VYge8"
+        },
+        {
+          "id": "2E4TwO2UI4J89QJkAa4yUGe",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(eps, 5))",
+          "status": "COMPLETE",
+          "alpha": "QPm6vgqG"
+        },
+        {
+          "id": "1FsTlK9Au4QIc6qdpAe7zm0",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 1)) * sign(ts_delta(close, 1)) * ts_rank(volume, 20)",
+          "status": "COMPLETE",
+          "alpha": "YPXY1aOl"
+        }
+      ]
+    },
+    {
+      "group_index": 5,
+      "formulas": [
+        "alpha_performance_growth_theme",
+        "alpha_event_negative_impact",
+        "alpha_kitchen_appliances_policy_impact"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "results": [
+        {
+          "id": "320mxRbWz4ks8CDA63JqSQM",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "multiply(\n    if_else(and(\n        greater(anl4_epsr_value, 0),  \n        greater(ts_mean(sales_growth, 252), 0)\n    ), 1, 0),\n    rank(ts_mean(sales_growth, 63)),\n    rank(ts_mean(returns, 5))\n)",
+          "status": "COMPLETE",
+          "alpha": "0mn5Y2n6"
+        },
+        {
+          "id": "3sB1Z4fxq4Wk9stGZpY1oNI",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5))",
+          "status": "COMPLETE",
+          "alpha": "P0jKomdE"
+        },
+        {
+          "id": "lKSwh4CW4vqb9ly3tn7dLK",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == '厨电', rank\"",
+          "location": {
+            "line": 1,
+            "start": 20,
+            "end": 21,
+            "property": "regular"
+          }
+        }
+      ]
+    },
+    {
+      "group_index": 6,
+      "formulas": [
+        "alpha_earnings_surprise_momentum",
+        "alpha_capacity_expansion_signal",
+        "alpha_revenue_growth_momentum"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "1WNo9HcCl5eBaUe21e64WnX",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "multiply(\n    ts_delta(close, 1),\n    if_else(\n        and(\n            ts_delta(close, 1) > 0,\n            volume > ts_mean(volume, 5)\n        ),\n        ts_zscore(volume, 10),\n        0\n    )\n)",
+          "status": "COMPLETE",
+          "alpha": "VkKexAQ8"
+        },
+        {
+          "id": "4aRSk73ho4Bu9fLRVD9y4c1",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5))",
+          "status": "COMPLETE",
+          "alpha": "P0jKomdE"
+        },
+        {
+          "id": "1S5TWWam44zvb69HOacQfd8",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "multiply(ts_zscore(ts_mean(divide(ts_delta(sales, 252), ts_delay(sales, 252)), 63), 252), ts_zscore(ts_mean(volume, 20), 252))",
+          "status": "COMPLETE",
+          "alpha": "3qgJo880"
+        }
+      ]
+    },
+    {
+      "group_index": 7,
+      "formulas": [
+        "alpha_supply_chain_stability",
+        "alpha_revenue_profit_growth",
+        "alpha_nse_finechem_semiconductor"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "results": [
+        {
+          "id": "3zOWnRbcH4GsbBvzNjkn9aN",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_mean(divide(est_sales, ts_mean(est_sales, 252)), 63))",
+          "status": "COMPLETE",
+          "alpha": "ZYkNa5ZY"
+        },
+        {
+          "id": "GOUBn3VX5aQaA51dqkRgoTH",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "if_else(and(ts_delta(sales, 252) > 0.1, ts_delta(divide(income, sales), 252) > 0), rank(ts_delta(close, 5)), -1 * rank(ts_delta(close, 5)))",
+          "status": "COMPLETE",
+          "alpha": "KPxZg00N"
+        },
+        {
+          "id": "XROZEcB34K28XCl2J6dgKj",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Got invalid input at index 1, must be an expression",
+          "location": {
+            "line": 1,
+            "start": 39,
+            "end": 72,
+            "property": "regular"
+          }
+        }
+      ]
+    },
+    {
+      "group_index": 8,
+      "formulas": [
+        "alpha_grid_automation_leader",
+        "alpha_event_volume_price_momentum",
+        "alpha_domestic_substitution"
+      ],
+      "statuses": [
+        "ERROR",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "results": [
+        {
+          "id": "2J9DORbyA5gac5HLRq3tVsK",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == '电网自动化设备',\"",
+          "location": {
+            "line": 1,
+            "start": 24,
+            "end": 25,
+            "property": "regular"
+          }
+        },
+        {
+          "id": "1h69FT8ZJ4HLcFH9rHpvo7E",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 1)) * sign(ts_delta(close, 1)) * ts_zscore(volume, 20)",
+          "status": "COMPLETE",
+          "alpha": "1Y60WvZX"
+        },
+        {
+          "id": "4kzAyLXt4wj9LJ1VB1Kz1I",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Attempted to use unknown variable \"revenue_growth\"",
+          "location": {
+            "line": 1,
+            "start": 45,
+            "end": 59,
+            "property": "regular"
+          }
+        }
+      ]
+    },
+    {
+      "group_index": 9,
+      "formulas": [
+        "alpha_earnings_momentum",
+        "alpha_microled_vehicle_lighting_momentum",
+        "alpha_repurchase_signal"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "TIMEOUT",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "3Z08n2gam5eLcDVqkDfmcwH",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(eps, 5))",
+          "status": "COMPLETE",
+          "alpha": "QPm6vgqG"
+        },
+        {
+          "status": "TIMEOUT"
+        },
+        {
+          "id": "qIuAueQq4LY9pu1gvFGCi2V",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "if_else(ts_delta(fnd6_cstkcv, 1) > 0, ts_delta(close, 1) / ts_delay(close, 1), 0)",
+          "status": "COMPLETE",
+          "alpha": "E5oxQbWm"
+        }
+      ]
+    },
+    {
+      "group_index": 10,
+      "formulas": [
+        "alpha_value_quality_combo",
+        "alpha_industry_leader",
+        "alpha_dividend_roe_momentum"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "ERROR",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "EkecY9jG5cG9UsQ91ihHva",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5)) * if_else(and(and(less(news_pe_ratio, group_mean(news_pe_ratio, 1, industry)), less(bookvalue_ps, group_mean(bookvalue_ps, 1, industry))), greater(return_equity, group_mean(return_equity, 1, industry))), 1, -1) * ts_zscore(volume, 20)",
+          "status": "COMPLETE",
+          "alpha": "0mn56E1r"
+        },
+        {
+          "id": "2T8C8d5Xz5fNatoVsMX7w9G",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == '五金', rank\"",
+          "location": {
+            "line": 1,
+            "start": 24,
+            "end": 25,
+            "property": "regular"
+          }
+        },
+        {
+          "id": "1DX4Vx3oA4G19PJ1ex2hio6w",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "multiply(if_else(greater(news_dividend_yield, group_mean(news_dividend_yield, 1, industry)), 1, 0), if_else(greater(return_equity, group_mean(return_equity, 1, industry)), 1, 0), ts_delta(return_equity, 20), rank(divide(news_dividend_yield, ts_mean(close, 20))))",
+          "status": "COMPLETE",
+          "alpha": "e7eEvdXJ"
+        }
+      ]
+    },
+    {
+      "group_index": 11,
+      "formulas": [
+        "alpha_earnings_turnaround_momentum",
+        "alpha_gaming_ip_stability",
+        "alpha_auto_to_robot_transformation"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "ERROR",
+        "ERROR"
+      ],
+      "results": [
+        {
+          "id": "1USBcG4dh5d5bu4rHQz6wfm",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "multiply(if_else(and(ts_delta(close, 1) > 0, volume > ts_mean(volume, 5)), 1, 0), rank(ts_delta(close, 1)))",
+          "status": "COMPLETE",
+          "alpha": "A1qEmQJg"
+        },
+        {
+          "id": "38yNI9eiA4CyaBC1drWTuBsb",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"l(ticker, '巨人网络'), e\"",
+          "location": {
+            "line": 1,
+            "start": 26,
+            "end": 27,
+            "property": "regular"
+          }
+        },
+        {
+          "id": "1GlOJP2N94XS9pYzFbZf5MK",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == '汽车零部件', c\"",
+          "location": {
+            "line": 1,
+            "start": 24,
+            "end": 25,
+            "property": "regular"
+          }
+        }
+      ]
+    },
+    {
+      "group_index": 12,
+      "formulas": [
+        "alpha_lingnan_holdings_momentum",
+        "alpha_engineering_consulting_ai_digitalization",
+        "alpha_event_driven_volume_price"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "ERROR",
+        "COMPLETE"
+      ],
+      "results": [
+        {
+          "id": "tAsjedIN4CgbNUuFoAmK0X",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(ts_delta(close, 5))",
+          "status": "COMPLETE",
+          "alpha": "P0jKomdE"
+        },
+        {
+          "id": "3TOgEa1SU4idaAK1fQL8l32R",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"dustry == '工程咨询', ts\"",
+          "location": {
+            "line": 1,
+            "start": 24,
+            "end": 25,
+            "property": "regular"
+          }
+        },
+        {
+          "id": "zAZIZgFQ4QwaQTSRDIHwrY",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "if_else(and(close > ts_delay(close, 1), volume > ts_mean(volume, 20)), rank(ts_delta(close, 1)), -1 * rank(ts_delta(close, 1)))",
+          "status": "COMPLETE",
+          "alpha": "bl7AnzzR"
+        }
+      ]
+    },
+    {
+      "group_index": 13,
+      "formulas": [
+        "alpha_strong_fundamental_growth",
+        "alpha_export_manufacturing_growth",
+        "alpha_advanced_manufacturing_strategy"
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "results": [
+        {
+          "id": "mCSckdOR4Eubpa18KhKkEQr",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "rank(add(ts_mean(divide(sales, ts_delay(sales, 252)), 63), ts_mean(divide(est_netprofit, ts_delay(est_netprofit, 252)), 63), ts_mean(divide(eps, bookvalue_ps), 63)))",
+          "status": "COMPLETE",
+          "alpha": "1Y600E5W"
+        },
+        {
+          "id": "3aaiQ9Jw4p09vNO1S95o49",
+          "type": "REGULAR",
+          "settings": {
+            "instrumentType": "EQUITY",
+            "region": "USA",
+            "universe": "TOP3000",
+            "delay": 1,
+            "decay": 20,
+            "neutralization": "SECTOR",
+            "truncation": 0.08,
+            "pasteurization": "ON",
+            "unitHandling": "VERIFY",
+            "nanHandling": "ON",
+            "maxTrade": "OFF",
+            "language": "FASTEXPR",
+            "visualization": false
+          },
+          "regular": "if_else(and(ts_rank(ts_delta(sales, 252), 63) > 0.5, ts_rank(ts_delta(returns, 252), 63) > 0.5), rank(ts_mean(sales_growth, 63) * ts_mean(returns, 63) * ts_corr(sales_growth, returns, 63)), 0)",
+          "status": "COMPLETE",
+          "alpha": "JjRrrVdm"
+        },
+        {
+          "id": "3X5Es7ejk4udahADUVEQSGk",
+          "type": "REGULAR",
+          "status": "ERROR",
+          "message": "Unexpected character ''' near \"industry, '先进制造'), n\"",
+          "location": {
+            "line": 1,
+            "start": 28,
+            "end": 29,
+            "property": "regular"
+          }
+        }
+      ]
+    }
+  ]
+}

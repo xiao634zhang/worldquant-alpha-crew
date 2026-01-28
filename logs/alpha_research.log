@@ -841,3 +841,2004 @@ TypeError: unhashable type: 'dict'
 2026-01-28 09:55:51 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
 2026-01-28 09:55:51 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
 2026-01-28 09:55:51 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 1 个，缺失 1 个
+2026-01-28 10:34:28 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 10:34:28 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 10:34:28 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 10:34:28 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 10:34:28 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 10:34:28 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 10:34:28 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 10:34:28 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 10:34:28 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 10:34:28 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 10:34:28 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:34:37 - AIClient - INFO - API调用成功
+2026-01-28 10:34:37 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-28 10:34:37 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:34:46 - AIClient - INFO - API调用成功
+2026-01-28 10:34:46 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_storage_inverter_growth
+2026-01-28 10:34:46 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:34:54 - AIClient - INFO - API调用成功
+2026-01-28 10:34:54 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:34:54 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:35:03 - AIClient - INFO - API调用成功
+2026-01-28 10:35:03 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['semiconductors']
+2026-01-28 10:35:03 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_semiconductor_volume_momentum
+2026-01-28 10:35:03 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:35:11 - AIClient - INFO - API调用成功
+2026-01-28 10:35:11 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:35:11 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:35:21 - AIClient - INFO - API调用成功
+2026-01-28 10:35:21 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_oled_tech_momentum
+2026-01-28 10:35:21 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:35:29 - AIClient - INFO - API调用成功
+2026-01-28 10:35:29 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:35:29 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:35:43 - AIClient - INFO - API调用成功
+2026-01-28 10:35:43 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['nan']
+2026-01-28 10:35:43 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_magnetic_components_overseas_rnd
+2026-01-28 10:35:43 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:35:50 - AIClient - INFO - API调用成功
+2026-01-28 10:35:50 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:35:50 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:36:01 - AIClient - INFO - API调用成功
+2026-01-28 10:36:01 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gold_acquisition_momentum
+2026-01-28 10:36:01 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:36:09 - AIClient - INFO - API调用成功
+2026-01-28 10:36:09 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:36:09 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:36:20 - AIClient - INFO - API调用成功
+2026-01-28 10:36:20 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['nan']
+2026-01-28 10:36:20 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_battery_industry_momentum
+2026-01-28 10:36:20 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:36:29 - AIClient - INFO - API调用成功
+2026-01-28 10:36:29 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-28 10:36:29 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:36:38 - AIClient - INFO - API调用成功
+2026-01-28 10:36:38 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_tech_leader_growth
+2026-01-28 10:36:38 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:36:44 - AIClient - INFO - API调用成功
+2026-01-28 10:36:44 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:36:44 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:36:55 - AIClient - INFO - API调用成功
+2026-01-28 10:36:55 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_net_profit_growth_momentum
+2026-01-28 10:36:55 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:37:01 - AIClient - INFO - API调用成功
+2026-01-28 10:37:01 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:37:01 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:37:10 - AIClient - INFO - API调用成功
+2026-01-28 10:37:10 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_new_issue_momentum
+2026-01-28 10:37:10 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:37:16 - AIClient - INFO - API调用成功
+2026-01-28 10:37:16 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:37:16 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:37:24 - AIClient - INFO - API调用成功
+2026-01-28 10:37:24 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_new_issue_momentum
+2026-01-28 10:37:24 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:37:31 - AIClient - INFO - API调用成功
+2026-01-28 10:37:31 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:37:31 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:37:41 - AIClient - INFO - API调用成功
+2026-01-28 10:37:41 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['chemicals']
+2026-01-28 10:37:41 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_titanium_dioxide_recovery
+2026-01-28 10:37:41 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:37:48 - AIClient - INFO - API调用成功
+2026-01-28 10:37:48 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:37:48 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:38:02 - AIClient - INFO - API调用成功
+2026-01-28 10:38:02 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_high_growth_emerging_breakthrough
+2026-01-28 10:38:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:38:09 - AIClient - INFO - API调用成功
+2026-01-28 10:38:09 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:38:09 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:38:19 - AIClient - INFO - API调用成功
+2026-01-28 10:38:19 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_fundamental_improvement
+2026-01-28 10:38:19 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:38:23 - AIClient - INFO - API调用成功
+2026-01-28 10:38:23 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:38:23 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:38:28 - AIClient - INFO - API调用成功
+2026-01-28 10:38:28 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_momentum
+2026-01-28 10:38:28 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:38:36 - AIClient - INFO - API调用成功
+2026-01-28 10:38:36 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:38:36 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:38:44 - AIClient - INFO - API调用成功
+2026-01-28 10:38:44 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_volume_price_momentum
+2026-01-28 10:38:44 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:38:55 - AIClient - INFO - API调用成功
+2026-01-28 10:38:55 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:38:55 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:39:08 - AIClient - INFO - API调用成功
+2026-01-28 10:39:08 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_performance_growth_theme
+2026-01-28 10:39:08 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:39:12 - AIClient - INFO - API调用成功
+2026-01-28 10:39:12 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:39:12 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:39:18 - AIClient - INFO - API调用成功
+2026-01-28 10:39:18 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_negative_impact
+2026-01-28 10:39:18 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:39:25 - AIClient - INFO - API调用成功
+2026-01-28 10:39:25 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:39:25 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:39:34 - AIClient - INFO - API调用成功
+2026-01-28 10:39:34 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_kitchen_appliances_policy_impact
+2026-01-28 10:39:34 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:39:42 - AIClient - INFO - API调用成功
+2026-01-28 10:39:42 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:39:42 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:39:52 - AIClient - INFO - API调用成功
+2026-01-28 10:39:52 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_surprise_momentum
+2026-01-28 10:39:52 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:39:57 - AIClient - INFO - API调用成功
+2026-01-28 10:39:57 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 1 个字段
+2026-01-28 10:39:57 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:40:04 - AIClient - INFO - API调用成功
+2026-01-28 10:40:04 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_capacity_expansion_signal
+2026-01-28 10:40:04 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:40:12 - AIClient - INFO - API调用成功
+2026-01-28 10:40:12 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:40:12 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:40:21 - AIClient - INFO - API调用成功
+2026-01-28 10:40:21 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_revenue_growth_momentum
+2026-01-28 10:40:21 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:40:25 - AIClient - INFO - API调用成功
+2026-01-28 10:40:25 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:40:25 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:40:32 - AIClient - INFO - API调用成功
+2026-01-28 10:40:32 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_supply_chain_stability
+2026-01-28 10:40:32 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:40:39 - AIClient - INFO - API调用成功
+2026-01-28 10:40:39 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:40:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:40:50 - AIClient - INFO - API调用成功
+2026-01-28 10:40:50 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_revenue_profit_growth
+2026-01-28 10:40:50 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:40:59 - AIClient - INFO - API调用成功
+2026-01-28 10:40:59 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:40:59 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:41:30 - AIClient - ERROR - API调用异常: 
+2026-01-28 10:41:44 - AIClient - INFO - API调用成功
+2026-01-28 10:41:44 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['fine', 'nan', 'chemicals']
+2026-01-28 10:41:44 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_nse_finechem_semiconductor
+2026-01-28 10:41:44 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:41:51 - AIClient - INFO - API调用成功
+2026-01-28 10:41:51 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:41:51 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:41:59 - AIClient - INFO - API调用成功
+2026-01-28 10:41:59 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_grid_automation_leader
+2026-01-28 10:41:59 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:42:05 - AIClient - INFO - API调用成功
+2026-01-28 10:42:05 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:42:05 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:42:13 - AIClient - INFO - API调用成功
+2026-01-28 10:42:13 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_volume_price_momentum
+2026-01-28 10:42:13 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:42:19 - AIClient - INFO - API调用成功
+2026-01-28 10:42:19 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:42:19 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:42:32 - AIClient - INFO - API调用成功
+2026-01-28 10:42:32 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['revenue_growth', 'profit_margin']
+2026-01-28 10:42:32 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_domestic_substitution
+2026-01-28 10:42:32 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:42:39 - AIClient - INFO - API调用成功
+2026-01-28 10:42:39 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 0 个字段
+2026-01-28 10:42:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:42:45 - AIClient - INFO - API调用成功
+2026-01-28 10:42:45 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_momentum
+2026-01-28 10:42:45 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:42:50 - AIClient - INFO - API调用成功
+2026-01-28 10:42:50 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:42:50 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:42:58 - AIClient - INFO - API调用成功
+2026-01-28 10:42:58 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_microled_vehicle_lighting_momentum
+2026-01-28 10:42:58 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:43:04 - AIClient - INFO - API调用成功
+2026-01-28 10:43:04 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:43:04 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:43:12 - AIClient - INFO - API调用成功
+2026-01-28 10:43:12 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_repurchase_signal
+2026-01-28 10:43:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:43:19 - AIClient - INFO - API调用成功
+2026-01-28 10:43:19 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-28 10:43:19 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:43:30 - AIClient - INFO - API调用成功
+2026-01-28 10:43:30 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_value_quality_combo
+2026-01-28 10:43:30 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:43:37 - AIClient - INFO - API调用成功
+2026-01-28 10:43:37 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:43:37 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:43:45 - AIClient - INFO - API调用成功
+2026-01-28 10:43:45 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_industry_leader
+2026-01-28 10:43:45 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:43:52 - AIClient - INFO - API调用成功
+2026-01-28 10:43:52 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:43:52 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:44:01 - AIClient - INFO - API调用成功
+2026-01-28 10:44:01 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_dividend_roe_momentum
+2026-01-28 10:44:01 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:44:07 - AIClient - INFO - API调用成功
+2026-01-28 10:44:07 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:44:07 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:44:15 - AIClient - INFO - API调用成功
+2026-01-28 10:44:15 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_turnaround_momentum
+2026-01-28 10:44:15 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:44:22 - AIClient - INFO - API调用成功
+2026-01-28 10:44:22 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:44:22 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:44:30 - AIClient - INFO - API调用成功
+2026-01-28 10:44:30 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gaming_ip_stability
+2026-01-28 10:44:30 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:44:35 - AIClient - INFO - API调用成功
+2026-01-28 10:44:35 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:44:35 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:44:44 - AIClient - INFO - API调用成功
+2026-01-28 10:44:44 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_auto_to_robot_transformation
+2026-01-28 10:44:44 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:44:49 - AIClient - INFO - API调用成功
+2026-01-28 10:44:49 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 1 个字段
+2026-01-28 10:44:49 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:44:54 - AIClient - INFO - API调用成功
+2026-01-28 10:44:54 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_lingnan_holdings_momentum
+2026-01-28 10:44:54 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:45:01 - AIClient - INFO - API调用成功
+2026-01-28 10:45:01 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:45:01 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:45:12 - AIClient - INFO - API调用成功
+2026-01-28 10:45:12 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['anl4_rd_exp_value']
+2026-01-28 10:45:12 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_engineering_consulting_ai_digitalization
+2026-01-28 10:45:12 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:45:18 - AIClient - INFO - API调用成功
+2026-01-28 10:45:18 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:45:18 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:45:25 - AIClient - INFO - API调用成功
+2026-01-28 10:45:25 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_event_driven_volume_price
+2026-01-28 10:45:25 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:45:34 - AIClient - INFO - API调用成功
+2026-01-28 10:45:34 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:45:34 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:45:42 - AIClient - INFO - API调用成功
+2026-01-28 10:45:42 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_strong_fundamental_growth
+2026-01-28 10:45:42 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:45:48 - AIClient - INFO - API调用成功
+2026-01-28 10:45:48 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:45:48 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:45:59 - AIClient - INFO - API调用成功
+2026-01-28 10:45:59 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_export_manufacturing_growth
+2026-01-28 10:45:59 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:46:06 - AIClient - INFO - API调用成功
+2026-01-28 10:46:06 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:46:06 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:46:16 - AIClient - INFO - API调用成功
+2026-01-28 10:46:16 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_advanced_manufacturing_strategy
+2026-01-28 10:46:16 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:46:22 - AIClient - INFO - API调用成功
+2026-01-28 10:46:22 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:46:22 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:46:31 - AIClient - INFO - API调用成功
+2026-01-28 10:46:31 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_growth_demand
+2026-01-28 10:46:31 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:46:40 - AIClient - INFO - API调用成功
+2026-01-28 10:46:40 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 10:46:40 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:46:48 - AIClient - INFO - API调用成功
+2026-01-28 10:46:48 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['capital_adequacy_proxy', 'npl_ratio_proxy']
+2026-01-28 10:46:48 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_bank_quality_growth
+2026-01-28 10:46:48 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:46:55 - AIClient - INFO - API调用成功
+2026-01-28 10:46:55 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-28 10:46:55 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:47:08 - AIClient - INFO - API调用成功
+2026-01-28 10:47:08 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['uniform']
+2026-01-28 10:47:08 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_bottom_valuation
+2026-01-28 10:47:08 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:47:16 - AIClient - INFO - API调用成功
+2026-01-28 10:47:16 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:47:16 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:47:24 - AIClient - INFO - API调用成功
+2026-01-28 10:47:24 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_earnings_growth_price_momentum
+2026-01-28 10:47:24 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:47:30 - AIClient - INFO - API调用成功
+2026-01-28 10:47:30 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 2 个字段
+2026-01-28 10:47:30 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:47:38 - AIClient - INFO - API调用成功
+2026-01-28 10:47:38 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_positive_event_driven
+2026-01-28 10:47:38 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:47:44 - AIClient - INFO - API调用成功
+2026-01-28 10:47:44 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:47:44 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:47:52 - AIClient - INFO - API调用成功
+2026-01-28 10:47:52 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_3d_printing_momentum
+2026-01-28 10:47:52 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:47:59 - AIClient - INFO - API调用成功
+2026-01-28 10:47:59 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:47:59 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:48:09 - AIClient - INFO - API调用成功
+2026-01-28 10:48:09 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['gaussian']
+2026-01-28 10:48:09 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_ai_optical_suppliers
+2026-01-28 10:48:09 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 10:48:27 - AIClient - INFO - API调用成功
+2026-01-28 10:48:27 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 10:48:27 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 10:48:44 - AIClient - INFO - API调用成功
+2026-01-28 10:48:44 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_gov_backed_culture_tourism
+2026-01-28 11:01:45 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:01:45 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:01:47 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:01:47 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:01:48 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:01:48 - WorldQuantClient - INFO - 开始获取数据字段，总数: 2645
+2026-01-28 11:03:01 - WorldQuantClient - INFO - 成功获取 2645 个数据字段
+2026-01-28 11:03:01 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:03:02 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:03:02 - WorldQuantClient - INFO - 获取数据集: https://api.worldquantbrain.com/data-sets?instrumentType=EQUITY&region=USA&delay=1&universe=TOP3000
+2026-01-28 11:03:02 - WorldQuantClient - INFO - 成功获取 14 个数据集
+2026-01-28 11:04:26 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:04:26 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:04:26 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: return_equity, returns, industry, close, news_pe_ratio
+2026-01-28 11:04:27 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:27 - WorldQuantClient - INFO - Token过期，尝试重新登录...
+2026-01-28 11:04:27 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:04:28 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:04:31 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:31 - WorldQuantClient - INFO - Token过期，尝试重新登录...
+2026-01-28 11:04:31 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:04:32 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:04:35 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:35 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 401
+2026-01-28 11:04:35 - Backtester - INFO - [Backtester] 公式验证: 共使用 4 个字段，匹配 3 个，缺失 1 个
+2026-01-28 11:04:35 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:04:35 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:04:35 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:04:35 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: close, volume
+2026-01-28 11:04:37 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:37 - WorldQuantClient - INFO - Token过期，尝试重新登录...
+2026-01-28 11:04:37 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:04:38 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:04:41 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:41 - WorldQuantClient - INFO - Token过期，尝试重新登录...
+2026-01-28 11:04:41 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:04:42 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:04:45 - WorldQuantClient - ERROR - API调用失败: 401 - {"detail":"Incorrect authentication credentials."}
+2026-01-28 11:04:45 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 401
+2026-01-28 11:04:45 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 4 个，缺失 1 个
+2026-01-28 11:05:31 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:05:31 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:05:31 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: news_pe_ratio, bookvalue_ps, returns, close, industry
+2026-01-28 11:05:31 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:05:32 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:05:32 - WorldQuantClient - INFO - 创建回测，公式: rank(if_else(and(and(less(news_pe_ratio, group_mea...
+2026-01-28 11:05:32 - WorldQuantClient - ERROR - 创建回测失败: 400 - {"settings":{"instrumentType":["This field is required."],"region":["Region USA is not available for instrument type None."],"frequency":["Unexpected property."]}}
+2026-01-28 11:05:32 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 400
+2026-01-28 11:05:32 - Backtester - INFO - [Backtester] 公式验证: 共使用 4 个字段，匹配 3 个，缺失 1 个
+2026-01-28 11:05:32 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:05:32 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:05:32 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:05:32 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: close, volume
+2026-01-28 11:05:32 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:05:33 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:05:33 - WorldQuantClient - INFO - 创建回测，公式: rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)...
+2026-01-28 11:05:33 - WorldQuantClient - ERROR - 创建回测失败: 400 - {"settings":{"instrumentType":["This field is required."],"region":["Region USA is not available for instrument type None."],"frequency":["Unexpected property."]}}
+2026-01-28 11:05:33 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 400
+2026-01-28 11:05:33 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 4 个，缺失 1 个
+2026-01-28 11:06:15 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:06:15 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 11:06:15 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: industry, returns, bookvalue_ps, news_pe_ratio, close
+2026-01-28 11:06:15 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:06:16 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:06:16 - WorldQuantClient - INFO - 创建回测，公式: rank(if_else(and(and(less(news_pe_ratio, group_mea...
+2026-01-28 11:06:16 - WorldQuantClient - ERROR - 创建回测失败: 429 - {"detail":"CONCURRENT_SIMULATION_LIMIT_EXCEEDED"}
+2026-01-28 11:06:16 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 429
+2026-01-28 11:06:16 - Backtester - INFO - [Backtester] 公式验证: 共使用 4 个字段，匹配 3 个，缺失 1 个
+2026-01-28 11:06:16 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:06:16 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:06:16 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:06:16 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: volume, close
+2026-01-28 11:06:16 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:06:17 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:06:17 - WorldQuantClient - INFO - 创建回测，公式: rank(ts_delta(close, 5)) * sign(ts_delta(close, 5)...
+2026-01-28 11:06:18 - WorldQuantClient - ERROR - 创建回测失败: 429 - {"detail":"CONCURRENT_SIMULATION_LIMIT_EXCEEDED"}
+2026-01-28 11:06:18 - Backtester - ERROR - [Backtester] 创建回测失败: HTTP错误: 429
+2026-01-28 11:06:18 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 4 个，缺失 1 个
+2026-01-28 11:08:00 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 11:08:00 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:08:00 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:08:00 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:08:00 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 11:08:00 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:08:00 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:08:00 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:08:00 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:08:00 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:08:00 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-28 11:08:00 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-28 11:08:00 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:08:00 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:08:00 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:08:00 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:08:00 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:08:00 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:08:00 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 11:08:16 - AIClient - INFO - API调用成功
+2026-01-28 11:08:16 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 3 个字段
+2026-01-28 11:08:16 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 11:08:36 - AIClient - INFO - API调用成功
+2026-01-28 11:08:36 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_hemai_growth_momentum
+2026-01-28 11:09:02 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 11:09:02 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:09:02 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:09:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:09:02 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 11:09:02 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:09:02 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:09:02 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:09:02 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:09:02 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:09:02 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-28 11:09:02 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-28 11:09:02 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:09:02 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:09:02 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:09:02 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:09:02 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:09:02 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:09:02 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 11:09:20 - AIClient - INFO - API调用成功
+2026-01-28 11:09:20 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 4 个字段
+2026-01-28 11:09:20 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 11:09:41 - AIClient - INFO - API调用成功
+2026-01-28 11:09:41 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_storage_inverter_growth
+2026-01-28 11:10:23 - StrategyAnalyst - INFO - 智能体 StrategyAnalyst 初始化成功
+2026-01-28 11:10:23 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:10:23 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:10:23 - StrategyAnalyst - INFO - [StrategyAnalyst] 策略分析师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:10:23 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 11:10:23 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 11:10:23 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 11:10:23 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 11:10:23 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:10:23 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:10:23 - DataManager - INFO - 智能体 DataManager 初始化成功
+2026-01-28 11:10:23 - DataManager - INFO - [DataManager] 数据字段管理智能体初始化完成
+2026-01-28 11:10:23 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:10:23 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:10:23 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:10:23 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:10:23 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:10:23 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:10:23 - StrategyAnalyst - INFO - [StrategyAnalyst] 开始使用AI分析研报策略
+2026-01-28 11:10:41 - AIClient - INFO - API调用成功
+2026-01-28 11:10:41 - StrategyAnalyst - INFO - [StrategyAnalyst] AI策略分析完成，识别到 5 个字段
+2026-01-28 11:10:41 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 11:11:05 - AIClient - INFO - API调用成功
+2026-01-28 11:11:05 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_storage_inverter_growth
+2026-01-28 11:11:05 - DataManager - INFO - [DataManager] 从WorldQuant API加载数据规范...
+2026-01-28 11:11:05 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:11:06 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:11:06 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:11:07 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:11:07 - WorldQuantClient - INFO - 开始获取数据字段，总数: 2645
+2026-01-28 11:12:20 - WorldQuantClient - INFO - 成功获取 2645 个数据字段
+2026-01-28 11:12:20 - DataManager - INFO - [DataManager] 成功加载 0 个数据字段
+2026-01-28 11:12:20 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:12:21 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:12:21 - WorldQuantClient - INFO - 获取数据集: https://api.worldquantbrain.com/data-sets?instrumentType=EQUITY&region=USA&delay=1&universe=TOP3000
+2026-01-28 11:12:22 - WorldQuantClient - INFO - 成功获取 14 个数据集
+2026-01-28 11:12:22 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 5 个，缺失 0 个
+2026-01-28 11:12:22 - Backtester - INFO - [Backtester] 开始执行回测
+2026-01-28 11:12:22 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 5 个，缺失 0 个
+2026-01-28 11:12:22 - Backtester - INFO - [Backtester] 公式验证通过，使用的字段: volume, close, bookvalue_ps, return_equity, news_pe_ratio
+2026-01-28 11:12:22 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:12:23 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:12:23 - WorldQuantClient - INFO - 创建回测，公式: multiply(
+    rank(
+        if_else(
+            a...
+2026-01-28 11:12:23 - WorldQuantClient - ERROR - 创建回测异常: Expecting value: line 1 column 1 (char 0)
+2026-01-28 11:12:23 - Backtester - ERROR - [Backtester] 创建回测失败: Expecting value: line 1 column 1 (char 0)
+2026-01-28 11:31:46 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:31:46 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:31:47 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:53:42 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:53:42 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:53:42 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:53:42 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:53:42 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:53:42 - Backtester - INFO - [Backtester] [登录] 尝试登录 (1/3)...
+2026-01-28 11:53:42 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:53:43 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [登录] ✅ 登录成功
+2026-01-28 11:53:43 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:53:43 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 11:53:43 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:53:43 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [分组] 将 50 条公式分成 17 组，每组 3 条
+2026-01-28 11:53:43 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:53:43 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 6/5
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [进度] 加载进度，上次完成到第 5 组
+2026-01-28 11:53:43 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:53:43 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:53:43 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 11:55:11 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:55:11 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:55:11 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:55:11 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:55:11 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:55:11 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 11:55:11 - Backtester - INFO - [Backtester] [登录] 尝试登录 (1/3)...
+2026-01-28 11:55:11 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 11:55:12 - WorldQuantClient - INFO - 登录成功
+2026-01-28 11:55:12 - Backtester - INFO - [Backtester] [登录] ✅ 登录成功
+2026-01-28 11:55:12 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:55:12 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:55:12 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:55:12 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:55:12 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:55:57 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:55:57 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:55:57 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:55:57 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:55:57 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:55:57 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 11:59:19 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:59:19 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:59:19 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:59:19 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 0 个，缺失 1 个
+2026-01-28 11:59:19 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:59:19 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 11:59:19 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 11:59:19 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 11:59:19 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 11:59:20 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 11:59:20 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:00:48 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:00:48 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评估完成，评级: 优秀，评分: 100
+2026-01-28 12:00:48 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 12:00:48 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:00:48 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:04:55 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:04:55 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:04:55 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:04:55 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:04:55 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:04:55 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:04:55 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:04:55 - Backtester - INFO - [Backtester] 公式验证: 共使用 6 个字段，匹配 6 个，缺失 0 个
+2026-01-28 12:04:55 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:04:55 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 12:04:56 - Backtester - INFO - [Backtester] 公式验证: 共使用 4 个字段，匹配 3 个，缺失 1 个
+2026-01-28 12:04:56 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:04:56 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:04:56 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 12:04:57 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 4 个，缺失 1 个
+2026-01-28 12:04:57 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:04:57 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:04:57 - Critic - INFO - [Critic] 评估完成，评级: 一般，评分: 40
+2026-01-28 12:04:58 - Backtester - INFO - [Backtester] 公式验证: 共使用 5 个字段，匹配 4 个，缺失 1 个
+2026-01-28 12:04:58 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:04:58 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:04:58 - Critic - INFO - [Critic] 评估完成，评级: 良好，评分: 70
+2026-01-28 12:04:59 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:04:59 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:04:59 - Critic - INFO - [Critic] 评估完成，评级: 良好，评分: 70
+2026-01-28 12:05:00 - Backtester - INFO - [Backtester] 公式验证: 共使用 3 个字段，匹配 3 个，缺失 0 个
+2026-01-28 12:05:00 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:05:00 - Critic - INFO - [Critic] 评估完成，评级: 优秀，评分: 90
+2026-01-28 12:05:01 - Backtester - INFO - [Backtester] 公式验证: 共使用 3 个字段，匹配 3 个，缺失 0 个
+2026-01-28 12:05:01 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 12:05:01 - Critic - INFO - [Critic] 评估完成，评级: 优秀，评分: 90
+2026-01-28 12:10:36 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:10:36 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:10:36 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:10:36 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:10:36 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:10:36 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:10:36 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] 批量回测开始
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] [分组] 将 50 条公式分成 17 组，每组 3 条
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] [进度] 加载进度，上次完成到第 2 组
+2026-01-28 12:10:37 - Backtester - INFO - [Backtester] [登录] 尝试登录 (1/3)...
+2026-01-28 12:10:37 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 12:10:38 - WorldQuantClient - INFO - 登录成功
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [登录] ✅ 登录成功
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [跳过] 第 1 组已完成，跳过
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [跳过] 第 2 组已完成，跳过
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [组 3/17] 开始回测
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_tech_leader_growth
+2026-01-28 12:10:38 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_net_profit_growth_momentum
+2026-01-28 12:10:39 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_new_issue_momentum
+2026-01-28 12:10:39 - Backtester - INFO - [Backtester] [提交] ✅ 组 3 的 3 条公式已全部提交
+2026-01-28 12:10:39 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:10:39 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:10:49 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:00 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:10 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:20 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:30 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:41 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:11:51 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:11:51 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:11:51 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:12:01 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:12:01 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:12:02 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:12:02 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 3/3
+2026-01-28 12:12:02 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:12:12 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:12:12 - Backtester - INFO - [Backtester] [组 4/17] 开始回测
+2026-01-28 12:12:12 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:12:12 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:12:12 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_new_issue_momentum
+2026-01-28 12:12:13 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_titanium_dioxide_recovery
+2026-01-28 12:12:13 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_high_growth_emerging_breakthrough
+2026-01-28 12:12:13 - Backtester - INFO - [Backtester] [提交] ✅ 组 4 的 3 条公式已全部提交
+2026-01-28 12:12:13 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:12:13 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:12:23 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:12:34 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:12:44 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:12:54 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:04 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:15 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:25 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:13:25 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:13:25 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '4EmUm132L5aXazCwvPI4HFW', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'Chemicals"', 'location': {'line': 1, 'start': 24, 'end': 25, 'property': 'regular'}}
+2026-01-28 12:13:25 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:13:25 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:36 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:46 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:13:56 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:14:07 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:14:17 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:14:27 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:14:27 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 4/4
+2026-01-28 12:14:27 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:14:37 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:14:37 - Backtester - INFO - [Backtester] [组 5/17] 开始回测
+2026-01-28 12:14:37 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:14:37 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:14:38 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_fundamental_improvement
+2026-01-28 12:14:38 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_momentum
+2026-01-28 12:14:38 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_event_volume_price_momentum
+2026-01-28 12:14:38 - Backtester - INFO - [Backtester] [提交] ✅ 组 5 的 3 条公式已全部提交
+2026-01-28 12:14:38 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:14:39 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:14:49 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:14:59 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:15:09 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:15:20 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:15:30 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:15:40 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:15:50 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:01 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:11 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:21 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:16:21 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:16:21 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:32 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:42 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:16:52 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:17:03 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:17:13 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:17:23 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:17:33 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:17:44 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:17:44 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:17:44 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:17:44 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 5/5
+2026-01-28 12:17:44 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:17:54 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:17:54 - Backtester - INFO - [Backtester] [组 6/17] 开始回测
+2026-01-28 12:17:54 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:17:54 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:17:55 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_performance_growth_theme
+2026-01-28 12:17:55 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_event_negative_impact
+2026-01-28 12:17:55 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_kitchen_appliances_policy_impact
+2026-01-28 12:17:55 - Backtester - INFO - [Backtester] [提交] ✅ 组 6 的 3 条公式已全部提交
+2026-01-28 12:17:55 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:17:56 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:06 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:16 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:26 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:37 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:47 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:18:57 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:19:07 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:19:18 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:19:28 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': 'lKSwh4CW4vqb9ly3tn7dLK', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'厨电\', rank"', 'location': {'line': 1, 'start': 20, 'end': 21, 'property': 'regular'}}
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 6/6
+2026-01-28 12:19:28 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:19:38 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:19:38 - Backtester - INFO - [Backtester] [组 7/17] 开始回测
+2026-01-28 12:19:38 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:19:39 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:19:39 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_surprise_momentum
+2026-01-28 12:19:39 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_capacity_expansion_signal
+2026-01-28 12:19:40 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_revenue_growth_momentum
+2026-01-28 12:19:40 - Backtester - INFO - [Backtester] [提交] ✅ 组 7 的 3 条公式已全部提交
+2026-01-28 12:19:40 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:19:40 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:19:50 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:00 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:11 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:21 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:31 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:42 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:20:52 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:21:02 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:21:12 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:21:12 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:21:13 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:21:13 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:21:13 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:21:23 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:21:23 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 7/7
+2026-01-28 12:21:23 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:21:33 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:21:33 - Backtester - INFO - [Backtester] [组 8/17] 开始回测
+2026-01-28 12:21:33 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_supply_chain_stability
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_revenue_profit_growth
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_nse_finechem_semiconductor
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [提交] ✅ 组 8 的 3 条公式已全部提交
+2026-01-28 12:21:34 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:21:35 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:21:45 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:21:55 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:05 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:16 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:26 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:36 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:47 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:22:57 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': 'XROZEcB34K28XCl2J6dgKj', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Got invalid input at index 1, must be an expression', 'location': {'line': 1, 'start': 39, 'end': 72, 'property': 'regular'}}
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 8/8
+2026-01-28 12:22:57 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:23:07 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:23:07 - Backtester - INFO - [Backtester] [组 9/17] 开始回测
+2026-01-28 12:23:07 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:23:08 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:23:08 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_grid_automation_leader
+2026-01-28 12:23:08 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_event_volume_price_momentum
+2026-01-28 12:23:09 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_domestic_substitution
+2026-01-28 12:23:09 - Backtester - INFO - [Backtester] [提交] ✅ 组 9 的 3 条公式已全部提交
+2026-01-28 12:23:09 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:23:09 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '2J9DORbyA5gac5HLRq3tVsK', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'电网自动化设备\',"', 'location': {'line': 1, 'start': 24, 'end': 25, 'property': 'regular'}}
+2026-01-28 12:23:09 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:23:09 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:23:19 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:23:30 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:23:40 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:23:50 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:01 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:11 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:21 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:31 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:42 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:24:52 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:25:02 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:25:13 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:25:13 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 12:25:13 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '4kzAyLXt4wj9LJ1VB1Kz1I', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Attempted to use unknown variable "revenue_growth"', 'location': {'line': 1, 'start': 45, 'end': 59, 'property': 'regular'}}
+2026-01-28 12:25:13 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 9/9
+2026-01-28 12:25:13 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 12:25:23 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:25:23 - Backtester - INFO - [Backtester] [组 10/17] 开始回测
+2026-01-28 12:25:23 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:25:23 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:25:23 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_momentum
+2026-01-28 12:25:24 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_microled_vehicle_lighting_momentum
+2026-01-28 12:25:24 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_repurchase_signal
+2026-01-28 12:25:24 - Backtester - INFO - [Backtester] [提交] ✅ 组 10 的 3 条公式已全部提交
+2026-01-28 12:25:24 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:25:24 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:25:34 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:25:45 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:25:55 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:05 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:16 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:26 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:36 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:46 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:26:57 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:07 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:17 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:27 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:38 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:48 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:27:48 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:27:48 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:27:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:28:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:28:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:28:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:28:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:28:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:29:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:30:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:30:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:30:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:30:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:30:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:31:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:32:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:33:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:34:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:35:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:35:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:35:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:35:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:35:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:36:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:37:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:38:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:39:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:40:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:40:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:40:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:42:30 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:42:30 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:42:30 - Critic - INFO - 智能体 Critic 初始化成功
+2026-01-28 12:42:30 - Critic - INFO - [Critic] 评审员智能体初始化完成
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] 批量回测开始
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] [加载] 成功加载 50 条公式
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] [分组] 将 50 条公式分成 17 组，每组 3 条
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] [进度] 加载进度，上次完成到第 8 组
+2026-01-28 12:42:30 - Backtester - INFO - [Backtester] [登录] 尝试登录 (1/3)...
+2026-01-28 12:42:30 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-28 12:42:31 - WorldQuantClient - INFO - 登录成功
+2026-01-28 12:42:31 - Backtester - INFO - [Backtester] [登录] ✅ 登录成功
+2026-01-28 12:42:31 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 12:42:31 - Backtester - INFO - [Backtester] [组 10/17] 开始回测
+2026-01-28 12:42:31 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 12:42:31 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 12:42:32 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_momentum
+2026-01-28 12:42:32 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_microled_vehicle_lighting_momentum
+2026-01-28 12:42:32 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_repurchase_signal
+2026-01-28 12:42:32 - Backtester - INFO - [Backtester] [提交] ✅ 组 10 的 3 条公式已全部提交
+2026-01-28 12:42:32 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 12:42:33 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:42:43 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:42:53 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:43:04 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:43:14 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:43:24 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:43:35 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 12:43:45 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 12:43:45 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 12:43:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:43:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:07 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:44:07 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:44:07 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:44:07 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:44:07 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:44:07 - Backtester - INFO - [Backtester] [进度] 加载进度，上次完成到第 8 组
+2026-01-28 12:44:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:44:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:45:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:46:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:46:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:46:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:46:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:46:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:47:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:48:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:49:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:50:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:51:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:51:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:51:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:51:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:51:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:52:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:53:48 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 12:53:48 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 12:53:48 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 12:53:48 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 12:53:48 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:53:48 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:53:48 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:53:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:08 - AIClient - INFO - API调用成功
+2026-01-28 12:54:08 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['consumer', 'durables']
+2026-01-28 12:54:08 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_kitchen_appliances_momentum
+2026-01-28 12:54:08 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:54:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:23 - AIClient - INFO - API调用成功
+2026-01-28 12:54:23 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_revenue_growth_returns
+2026-01-28 12:54:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:54:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:55:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:55:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:55:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:55:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:55:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:56:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:13 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 12:57:13 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 12:57:13 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 12:57:13 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 12:57:13 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:57:13 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:57:13 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:57:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:31 - AIClient - INFO - API调用成功
+2026-01-28 12:57:31 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['nan', 'appliances', 'household']
+2026-01-28 12:57:31 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_kitchen_appliances_momentum
+2026-01-28 12:57:31 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:57:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:57:47 - AIClient - INFO - API调用成功
+2026-01-28 12:57:47 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['revenue_growth']
+2026-01-28 12:57:47 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_revenue_growth_returns
+2026-01-28 12:57:47 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:57:47 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:57:47 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:57:47 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:57:47 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:57:47 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 1 个，缺失 1 个
+2026-01-28 12:57:47 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:57:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:04 - AIClient - INFO - API调用成功
+2026-01-28 12:58:04 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_price_volume_momentum
+2026-01-28 12:58:04 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:58:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:58:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:04 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 12:59:04 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 12:59:04 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 12:59:04 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 12:59:04 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:59:04 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:59:04 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:59:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:22 - AIClient - INFO - API调用成功
+2026-01-28 12:59:22 - AlphaEngineer - WARNING - [AlphaEngineer] 公式包含不存在的字段: ['durables', 'household']
+2026-01-28 12:59:22 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_kitchen_appliances
+2026-01-28 12:59:22 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:59:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:39 - AIClient - INFO - API调用成功
+2026-01-28 12:59:39 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_revenue_growth_returns
+2026-01-28 12:59:39 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 12:59:39 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 12:59:39 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 12:59:39 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 12:59:39 - Backtester - INFO - [Backtester] 从WorldQuant API加载了 66 个操作符
+2026-01-28 12:59:39 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:59:39 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 12:59:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 12:59:55 - AIClient - INFO - API调用成功
+2026-01-28 12:59:55 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_price_volume_momentum
+2026-01-28 12:59:55 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 12:59:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:00:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:00:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:00:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:00:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:00:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:01:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:02:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:03:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:04:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:05:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:05:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:05:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:05:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:05:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:06:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:07:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:08:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:09:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:10:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:11:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:11:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:11:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:11:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:11:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:12:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:13:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:13:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:13:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:13:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:14:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:14:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:14:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:14:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:15:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:15:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:15:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:15:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:16:06 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-01-28 13:16:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:16:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:16:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:16:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:16:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:17:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:17:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:17:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:17:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:17:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:18:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:19:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:20:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:21:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:22:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:23:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:23:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:23:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:23:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:23:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:24:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:25:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:26:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:27:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:28:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:28:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:28:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:28:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:28:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:29:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:30:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:31:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:32:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:33:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:34:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:34:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:34:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:34:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:34:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:35:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:36:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:37:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:38:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:39:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:39:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:39:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:39:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:39:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:40:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:41:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:42:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:43:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:43:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:43:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:43:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:43:47 - Backtester - ERROR - [Backtester] [超时] 回测超时
+2026-01-28 13:43:47 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 13:43:48 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:43:48 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 10/10
+2026-01-28 13:43:48 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 13:43:58 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 13:43:58 - Backtester - INFO - [Backtester] [组 11/17] 开始回测
+2026-01-28 13:43:58 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 13:43:58 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 13:43:58 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_value_quality_combo
+2026-01-28 13:43:59 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_industry_leader
+2026-01-28 13:43:59 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_dividend_roe_momentum
+2026-01-28 13:43:59 - Backtester - INFO - [Backtester] [提交] ✅ 组 11 的 3 条公式已全部提交
+2026-01-28 13:43:59 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 13:43:59 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:44:10 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:44:20 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:44:30 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:44:40 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:44:51 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:01 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:11 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:22 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:32 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:42 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:45:52 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:46:03 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:46:13 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:46:23 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 13:46:34 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '2T8C8d5Xz5fNatoVsMX7w9G', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'五金\', rank"', 'location': {'line': 1, 'start': 24, 'end': 25, 'property': 'regular'}}
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 11/11
+2026-01-28 13:46:34 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 13:46:44 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 13:46:44 - Backtester - INFO - [Backtester] [组 12/17] 开始回测
+2026-01-28 13:46:44 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 13:46:45 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 13:46:45 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_turnaround_momentum
+2026-01-28 13:46:45 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_gaming_ip_stability
+2026-01-28 13:46:46 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_auto_to_robot_transformation
+2026-01-28 13:46:46 - Backtester - INFO - [Backtester] [提交] ✅ 组 12 的 3 条公式已全部提交
+2026-01-28 13:46:46 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 13:46:46 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:46:56 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:06 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:17 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:27 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:37 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:48 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:47:58 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:48:08 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:48:08 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 13:48:08 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '38yNI9eiA4CyaBC1drWTuBsb', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "l(ticker, \'巨人网络\'), e"', 'location': {'line': 1, 'start': 26, 'end': 27, 'property': 'regular'}}
+2026-01-28 13:48:08 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 13:48:09 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '1GlOJP2N94XS9pYzFbZf5MK', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'汽车零部件\', c"', 'location': {'line': 1, 'start': 24, 'end': 25, 'property': 'regular'}}
+2026-01-28 13:48:09 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 12/12
+2026-01-28 13:48:09 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 13:48:19 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 13:48:19 - Backtester - INFO - [Backtester] [组 13/17] 开始回测
+2026-01-28 13:48:19 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 13:48:19 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 13:48:20 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_lingnan_holdings_momentum
+2026-01-28 13:48:20 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_engineering_consulting_ai_digitalization
+2026-01-28 13:48:20 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_event_driven_volume_price
+2026-01-28 13:48:20 - Backtester - INFO - [Backtester] [提交] ✅ 组 13 的 3 条公式已全部提交
+2026-01-28 13:48:20 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 13:48:21 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:48:31 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:48:41 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:48:51 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:02 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:12 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:22 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:33 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:43 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:49:53 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:50:03 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:50:14 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:50:24 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:50:34 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:50:34 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 13:50:35 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '3TOgEa1SU4idaAK1fQL8l32R', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'工程咨询\', ts"', 'location': {'line': 1, 'start': 24, 'end': 25, 'property': 'regular'}}
+2026-01-28 13:50:35 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 13:50:35 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:50:35 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 13/13
+2026-01-28 13:50:35 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 13:50:45 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 13:50:45 - Backtester - INFO - [Backtester] [组 14/17] 开始回测
+2026-01-28 13:50:45 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 13:50:49 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 13:50:49 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_strong_fundamental_growth
+2026-01-28 13:50:49 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_export_manufacturing_growth
+2026-01-28 13:50:50 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_advanced_manufacturing_strategy
+2026-01-28 13:50:50 - Backtester - INFO - [Backtester] [提交] ✅ 组 14 的 3 条公式已全部提交
+2026-01-28 13:50:50 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 13:50:50 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:00 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:10 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:21 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:31 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:41 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:51:52 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:02 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:12 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:23 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:33 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:43 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:52:53 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:04 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:15 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:25 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:35 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:46 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 13:53:56 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '3X5Es7ejk4udahADUVEQSGk', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "industry, \'先进制造\'), n"', 'location': {'line': 1, 'start': 28, 'end': 29, 'property': 'regular'}}
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 14/14
+2026-01-28 13:53:56 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 13:54:06 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 13:54:06 - Backtester - INFO - [Backtester] [组 15/17] 开始回测
+2026-01-28 13:54:06 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 13:54:07 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 13:54:07 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_growth_demand
+2026-01-28 13:54:07 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_bank_quality_growth
+2026-01-28 13:54:08 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_bottom_valuation
+2026-01-28 13:54:08 - Backtester - INFO - [Backtester] [提交] ✅ 组 15 的 3 条公式已全部提交
+2026-01-28 13:54:08 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 13:54:08 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:54:18 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:54:29 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:54:43 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:54:53 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:55:03 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:55:13 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:55:24 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 13:55:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:55:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:55:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:56:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:57:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:58:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:58:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:58:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:58:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:58:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 13:59:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:00:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:01:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:02:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:03:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:04:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:04:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:04:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:04:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:04:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:05:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:06:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:07:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:07:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:07:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:07:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:07:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:08:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:09:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:10:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:10:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:10:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:10:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:10:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:11:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:12:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:13:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:14:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:15:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:15:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:15:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:15:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:15:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:16:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:17:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:18:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:19:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:20:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:21:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:21:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:21:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:21:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:21:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:22:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:23:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:24:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:24:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:24:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:24:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:24:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:25:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:26:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:27:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:28:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:29:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:29:20 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:29:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:29:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:29:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:01 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:32 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:30:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:31:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:32:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:33:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:34:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:34:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:34:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:34:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:34:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:35:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:36:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:37:08 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:37:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:37:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:37:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:37:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:38:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:17 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:27 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:39:58 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:40:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:40:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:40:29 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:40:39 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:40:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:10 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:41 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:41:51 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:12 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:22 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:42:53 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:43:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:44:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:48 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:45:59 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:46:09 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:46:19 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:46:30 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:46:40 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:46:50 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:00 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:11 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:21 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:31 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:42 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:47:52 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:02 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:23 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:33 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:43 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:48:54 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:04 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:14 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:35 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:45 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:49:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:06 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:16 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:26 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:37 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:47 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:50:57 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:51:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:51:18 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:51:28 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:51:38 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:51:49 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:03 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:13 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:24 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:34 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:44 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:52:55 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:05 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:15 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:25 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:36 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:46 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:53:56 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:54:07 - Backtester - INFO - [Backtester] [进行中] 回测状态: WARNING
+2026-01-28 14:54:17 - Backtester - ERROR - [Backtester] [超时] 回测超时
+2026-01-28 14:54:17 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 14:54:17 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '6xCqzfPG4JxbIT1luX6n4T', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Attempted to use unknown variable "npl_ratio_proxy"', 'location': {'line': 1, 'start': 68, 'end': 83, 'property': 'regular'}}
+2026-01-28 14:54:17 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 14:54:17 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '3BFVhde6B4scbN1EfYesDM4', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Got invalid input at index 2, must be an expression', 'location': {'line': 3, 'start': 132, 'end': 173, 'property': 'regular'}}
+2026-01-28 14:54:17 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 15/15
+2026-01-28 14:54:17 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 14:54:27 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 14:54:27 - Backtester - INFO - [Backtester] [组 16/17] 开始回测
+2026-01-28 14:54:27 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 14:54:27 - Backtester - INFO - [Backtester] [提交] 提交 3 条公式...
+2026-01-28 14:54:28 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_earnings_growth_price_momentum
+2026-01-28 14:54:28 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_positive_event_driven
+2026-01-28 14:54:28 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_3d_printing_momentum
+2026-01-28 14:54:28 - Backtester - INFO - [Backtester] [提交] ✅ 组 16 的 3 条公式已全部提交
+2026-01-28 14:54:28 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 14:54:29 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:54:39 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:54:49 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:00 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:10 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:20 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:31 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:41 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:55:51 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:56:01 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [等待] 等待第 3 条公式回测完成...
+2026-01-28 14:56:12 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '4gM9Dd2rX50u9P94uQ3MesR', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "dustry == \'3D打印\', ra"', 'location': {'line': 1, 'start': 20, 'end': 21, 'property': 'regular'}}
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 16/16
+2026-01-28 14:56:12 - Backtester - INFO - [Backtester] [等待] 等待10秒后处理下一组...
+2026-01-28 14:56:22 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 14:56:22 - Backtester - INFO - [Backtester] [组 17/17] 开始回测
+2026-01-28 14:56:22 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [提交] 提交 2 条公式...
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_ai_optical_suppliers
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [提交] ✅ 公式已提交: alpha_gov_backed_culture_tourism
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [提交] ✅ 组 17 的 2 条公式已全部提交
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [等待] 等待第 1 条公式回测完成...
+2026-01-28 14:56:23 - Backtester - ERROR - [Backtester] [错误] 回测出错: {'id': '1F6Fma2ai4E0bNrPPiS6c5q', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Unexpected character \'\'\' near "industry, \'光器件\'), gr"', 'location': {'line': 1, 'start': 28, 'end': 29, 'property': 'regular'}}
+2026-01-28 14:56:23 - Backtester - INFO - [Backtester] [等待] 等待第 2 条公式回测完成...
+2026-01-28 14:56:24 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:56:34 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:56:44 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:56:55 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:57:05 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:57:15 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:57:25 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:57:36 - Backtester - ERROR - [Backtester] [异常] 等待回测时发生异常: invalid literal for int() with base 10: '5.0'
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] [完成] 回测完成
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] [进度] 进度已保存，当前组: 17/17
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] 
+================================================================================
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] [完成] 批量回测完成
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] ================================================================================
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] 总组数: 17
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] 完成组数: 17
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] 失败组数: 0
+2026-01-28 14:57:46 - Backtester - INFO - [Backtester] [进度] 加载进度，上次完成到第 16 组
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 开始评估Alpha因子
+2026-01-28 14:57:46 - Critic - INFO - [Critic] 评估完成，评级: 较差，评分: 20
