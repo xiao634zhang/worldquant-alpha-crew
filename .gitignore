@@ -49,3 +49,11 @@ Thumbs.db
 # 临时文件
 *.tmp
 test_report.txt
+
+# 临时结果文件
+results/test_*.json
+results/*_results_*.json
+results/*_progress.json
+
+# 优化历史文件
+optimization_history.json
