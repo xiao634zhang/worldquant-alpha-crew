@@ -44,7 +44,7 @@ class BacktesterAgent(BaseAgent):
     def load_worldquant_specs(self):
         """加载WorldQuant平台的数据字段和操作符"""
         specs_file = 'worldquant_specs.json'
-        common_fields_file = 'common_fields.json'
+        operators_file = 'worldquant_operators.json'
 
         try:
             # 加载完整的数据规范
@@ -57,20 +57,19 @@ class BacktesterAgent(BaseAgent):
                 self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
                 self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns', 'eps']
 
-            # 加载常用字段映射
-            if os.path.exists(common_fields_file):
-                with open(common_fields_file, 'r', encoding='utf-8') as f:
-                    common = json.load(f)
-                    # 获取所有操作符
-                    self.worldquant_operators = common.get('common_operators', [])
-                    self.log_info(f"加载了 {len(self.worldquant_operators)} 个常用操作符")
+            # 加载操作符（从WorldQuant API爬取的完整列表）
+            if os.path.exists(operators_file):
+                with open(operators_file, 'r', encoding='utf-8') as f:
+                    op_data = json.load(f)
+                    self.worldquant_operators = op_data.get('operators', [])
+                    self.log_info(f"从WorldQuant API加载了 {len(self.worldquant_operators)} 个操作符")
             else:
                 self.worldquant_operators = [
                     'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
                     'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
                     'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
                 ]
-                self.log_warning(f"未找到 {common_fields_file}，使用默认操作符列表")
+                self.log_warning(f"未找到 {operators_file}，使用默认操作符列表")
 
         except Exception as e:
             self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
@@ -262,12 +261,13 @@ class BacktesterAgent(BaseAgent):
         pattern = r'\b[a-z_][a-z0-9_]*\b'
         all_words = set(re.findall(pattern, formula.lower()))
 
+        # 从worldquant_operators中提取操作符名称（现在它包含字典）
+        operator_names = [op.get('name', '') for op in self.worldquant_operators if isinstance(op, dict)]
+        
         # 过滤掉操作符和关键字
-        keywords = set(self.worldquant_operators + [
+        keywords = set(operator_names + [
             'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
-            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power',
-            'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
-            'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign'
+            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power'
         ])
 
         # 获取公式中实际使用的字段

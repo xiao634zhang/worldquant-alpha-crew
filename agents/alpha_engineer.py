@@ -42,7 +42,7 @@ class AlphaEngineerAgent(BaseAgent):
     def load_worldquant_specs(self):
         """加载WorldQuant平台的数据字段和操作符"""
         specs_file = 'worldquant_specs.json'
-        common_fields_file = 'common_fields.json'
+        operators_file = 'worldquant_operators.json'
 
         try:
             # 加载完整的数据规范
@@ -55,20 +55,19 @@ class AlphaEngineerAgent(BaseAgent):
                 self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
                 self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns', 'eps']
 
-            # 加载常用字段映射
-            if os.path.exists(common_fields_file):
-                with open(common_fields_file, 'r', encoding='utf-8') as f:
-                    common = json.load(f)
-                    # 获取所有操作符
-                    self.worldquant_operators = common.get('common_operators', [])
-                    self.log_info(f"加载了 {len(self.worldquant_operators)} 个常用操作符")
+            # 加载操作符（从WorldQuant API爬取的完整列表）
+            if os.path.exists(operators_file):
+                with open(operators_file, 'r', encoding='utf-8') as f:
+                    op_data = json.load(f)
+                    self.worldquant_operators = op_data.get('operators', [])
+                    self.log_info(f"从WorldQuant API加载了 {len(self.worldquant_operators)} 个操作符")
             else:
                 self.worldquant_operators = [
                     'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
                     'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
                     'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
                 ]
-                self.log_warning(f"未找到 {common_fields_file}，使用默认操作符列表")
+                self.log_warning(f"未找到 {operators_file}，使用默认操作符列表")
 
         except Exception as e:
             self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
@@ -139,8 +138,20 @@ class AlphaEngineerAgent(BaseAgent):
                 f"- {field}" for field in self.worldquant_fields
             ])
 
-            # 构建操作符列表
-            operators_text = ", ".join(self.worldquant_operators)
+            # 构建操作符列表（包含详细定义和描述）
+            operators_with_details = []
+            for op in self.worldquant_operators:
+                op_name = op.get('name', '')
+                op_def = op.get('definition', '')
+                op_desc = op.get('description', '')
+                op_category = op.get('category', '')
+                
+                op_text = f"- {op_name} ({op_category}): {op_def}"
+                if op_desc:
+                    op_text += f"\n  {op_desc}"
+                operators_with_details.append(op_text)
+            
+            operators_text = "\n".join(operators_with_details)
 
             # 构建AI提示
             system_prompt = f"""你是一位精通WorldQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。
@@ -152,7 +163,7 @@ class AlphaEngineerAgent(BaseAgent):
 1. WorldQuant平台共有 {len(self.worldquant_fields)} 个数据字段（以下为完整列表）：
 {available_fields_text}
 
-2. WorldQuant平台支持的操作符和函数：
+2. WorldQuant平台支持的操作符和函数（共{len(self.worldquant_operators)}个，包含完整定义）：
 {operators_text}
 
 3. 常用字段使用说明：
@@ -164,16 +175,12 @@ class AlphaEngineerAgent(BaseAgent):
    - 收益率：使用 returns
    - 股息率：使用 "news_dividend_yield"
 
-4. 操作符使用规则：
-   - rank(x): 计算排名
-   - ts_mean(x, n): 计算n日均值
-   - ts_stddev(x, n): 计算n日标准差
-   - ts_sum(x, n): 计算n日和
-   - ts_delta(x, n): 计算n日差值
-   - ts_corr(x, y, n): 计算n日相关系数
-   - sign(x): 符号函数
-   - abs(x): 绝对值
-   - log(x): 对数
+4. 重要提醒：
+   - 每个操作符都有详细的定义和使用说明（见上面列表）
+   - 请严格按照操作符的定义格式使用（如ts_mean(x, d)中的d表示天数）
+   - 时间序列操作符需要指定天数参数（如ts_mean(x, 20)表示20日均值）
+   - 逻辑操作符用于条件判断（如and, or, if_else等）
+   - 分组操作符需要指定分组变量（如group_zscore(x, industry)表示行业内归一化）
 
 返回格式要求（必须严格遵循）：
 {{
@@ -286,8 +293,11 @@ class AlphaEngineerAgent(BaseAgent):
         pattern = r'\b[a-z_][a-z0-9_]*\b'
         all_words = set(re.findall(pattern, formula_str.lower()))
 
+        # 从worldquant_operators中提取操作符名称（现在它包含字典）
+        operator_names = [op.get('name', '') for op in self.worldquant_operators if isinstance(op, dict)]
+        
         # 过滤掉操作符和关键字
-        keywords = set(self.worldquant_operators + [
+        keywords = set(operator_names + [
             'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
             'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power'
         ])
