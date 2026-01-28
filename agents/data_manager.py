@@ -89,23 +89,37 @@ class DataManagerAgent(BaseAgent):
             self.log_error(f"加载数据规范失败: {str(e)}")
             return 0.0
 
-    def _parse_fields_data(self, fields_data: Any) -> None:
+def _parse_fields_data(self, fields_data: Any) -> None:
         """
         解析数据字段数据
 
         Args:
             fields_data: API返回的字段数据
         """
-        # 根据实际API响应格式解析
-        if isinstance(fields_data, list):
-            for field in fields_data:
-                if isinstance(field, dict) and "name" in field:
-                    self.all_fields.add(field["name"])
-        elif isinstance(fields_data, dict):
-            if "data" in fields_data:
+        # 处理WorldQuant API返回的格式
+        if isinstance(fields_data, dict):
+            # 如果是单个字段字典
+            if "id" in fields_data or "name" in fields_data:
+                field_id = fields_data.get("id", fields_data.get("name", ""))
+                if field_id:
+                    self.all_fields.add(field_id)
+            # 如果包含results字段（WorldQuant API返回格式）
+            elif "results" in fields_data:
+                results = fields_data["results"]
+                if isinstance(results, list):
+                    for field in results:
+                        if isinstance(field, dict) and "id" in field:
+                            self.all_fields.add(field["id"])
+            # 如果包含data字段（嵌套格式）
+            elif "data" in fields_data:
                 self._parse_fields_data(fields_data["data"])
+            # 如果包含fields字段
             elif "fields" in fields_data:
                 self._parse_fields_data(fields_data["fields"])
+        elif isinstance(fields_data, list):
+            # 如果是字段列表
+            for field in fields_data:
+                self._parse_fields_data(field)
 
     def _parse_datasets_data(self, datasets_data: Any) -> None:
         """
