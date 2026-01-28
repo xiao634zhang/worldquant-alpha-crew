@@ -720,3 +720,38 @@
 2026-01-27 21:53:24 - WordQuantClient - INFO - WordQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
 2026-01-27 21:53:24 - WordQuantClient - INFO - 正在登录WordQuant平台...
 2026-01-27 21:53:25 - WordQuantClient - INFO - 登录成功
+2026-01-27 22:27:47 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 22:27:47 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-27 22:27:48 - WorldQuantClient - INFO - 登录成功
+2026-01-27 22:27:48 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-27 22:27:49 - WorldQuantClient - INFO - 登录成功
+2026-01-27 22:27:50 - WorldQuantClient - INFO - 开始获取数据字段，总数: 2645
+2026-01-27 22:29:01 - WorldQuantClient - INFO - 成功获取 2645 个数据字段
+2026-01-27 22:29:01 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-27 22:29:01 - WorldQuantClient - INFO - 正在登录WorldQuant平台...
+2026-01-27 22:29:02 - WorldQuantClient - INFO - 登录成功
+2026-01-27 22:29:02 - WorldQuantClient - INFO - 获取数据集: https://api.worldquantbrain.com/data-sets?instrumentType=EQUITY&region=USA&delay=1&universe=TOP3000
+2026-01-27 22:29:02 - WorldQuantClient - INFO - 成功获取 14 个数据集
+2026-01-28 09:18:18 - AlphaEngineer - INFO - 智能体 AlphaEngineer 初始化成功
+2026-01-28 09:18:18 - AIClient - INFO - AI客户端初始化完成
+2026-01-28 09:18:18 - AIClient - INFO - DeepSeek客户端初始化完成，模型: deepseek-chat
+2026-01-28 09:18:18 - AlphaEngineer - INFO - [AlphaEngineer] Alpha工程师智能体初始化完成，使用AI模型: deepseek
+2026-01-28 09:18:18 - AlphaEngineer - INFO - [AlphaEngineer] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 09:18:18 - AlphaEngineer - INFO - [AlphaEngineer] 加载了 22 个常用操作符
+2026-01-28 09:18:18 - AlphaEngineer - INFO - [AlphaEngineer] 开始使用AI生成Alpha因子公式
+2026-01-28 09:18:34 - AIClient - INFO - API调用成功
+2026-01-28 09:18:34 - AlphaEngineer - INFO - [AlphaEngineer] AI生成Alpha公式完成: alpha_small_cap_low_pe
+2026-01-28 09:18:34 - Backtester - INFO - 智能体 Backtester 初始化成功
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 回测师智能体初始化完成
+2026-01-28 09:18:34 - WorldQuantClient - INFO - WorldQuant客户端初始化完成，API地址: https://api.worldquantbrain.com
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 从WorldQuant平台加载了 2645 个数据字段
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 加载了 22 个常用操作符
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 2 个字段，匹配 2 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 0 个，缺失 1 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 0 个，缺失 1 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个
+2026-01-28 09:18:34 - Backtester - INFO - [Backtester] 公式验证: 共使用 1 个字段，匹配 1 个，缺失 0 个

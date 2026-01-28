@@ -1,0 +1,122 @@
+{
+  "matched_fields": [
+    {
+      "id": "returns",
+      "type": "MATRIX",
+      "dataset": "pv1"
+    },
+    {
+      "id": "industry",
+      "type": "GROUP",
+      "dataset": "pv1"
+    },
+    {
+      "id": "exchange",
+      "type": "GROUP",
+      "dataset": "pv1"
+    },
+    {
+      "id": "volume",
+      "type": "MATRIX",
+      "dataset": "pv1"
+    },
+    {
+      "id": "close",
+      "type": "MATRIX",
+      "dataset": "pv1"
+    }
+  ],
+  "missing_fields": [
+    "profit_margin",
+    "product_price_change",
+    "profit_growth",
+    "business_segment_revenue",
+    "earnings_growth",
+    "brand_value",
+    "business_model",
+    "revenue_growth_rate",
+    "industry_revenue_growth",
+    "operating_profit",
+    "turnover_rate",
+    "net_profit_growth",
+    "roe",
+    "strategy",
+    "business_segment_growth",
+    "pe_ratio",
+    "industry_export_growth",
+    "supply_chain_position",
+    "business_scope",
+    "new_technology",
+    "industry_sector",
+    "growth_potential",
+    "pb_ratio",
+    "expected_earnings_growth",
+    "order_amount",
+    "repurchase_announcement",
+    "company_name",
+    "customer_concentration",
+    "performance_forecast",
+    "market_expectation",
+    "dividend_yield",
+    "npl_ratio",
+    "company_event",
+    "export_growth",
+    "market_demand",
+    "net_profit_growth_rate",
+    "revenue_growth",
+    "capital_adequacy_ratio",
+    "business_segment",
+    "market_cap",
+    "manufacturing_capability",
+    "overseas_expansion",
+    "industry_index",
+    "industry_trend",
+    "market_position",
+    "industry_revenue_growth_rate",
+    "industry_net_profit_growth_rate"
+  ],
+  "suggestions": {
+    "operating_profit": [
+      "operating_profit_before_depr_amort",
+      "operating_profit_before_depr_amort_max_guidance_qtr",
+      "operating_profit_before_depr_amort_min_guidance_qtr"
+    ],
+    "pe_ratio": [
+      "news_pe_ratio"
+    ],
+    "growth_potential": [
+      "growth_potential_rank_derivative"
+    ],
+    "dividend_yield": [
+      "news_dividend_yield"
+    ]
+  },
+  "mapping_report": [
+    {
+      "old_field": "operating_profit",
+      "suggested_fields": [
+        "operating_profit_before_depr_amort",
+        "operating_profit_before_depr_amort_max_guidance_qtr",
+        "operating_profit_before_depr_amort_min_guidance_qtr"
+      ]
+    },
+    {
+      "old_field": "pe_ratio",
+      "suggested_fields": [
+        "news_pe_ratio"
+      ]
+    },
+    {
+      "old_field": "growth_potential",
+      "suggested_fields": [
+        "growth_potential_rank_derivative"
+      ]
+    },
+    {
+      "old_field": "dividend_yield",
+      "suggested_fields": [
+        "news_dividend_yield"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ Alpha工程师智能体
 """
 
 import json
+import os
 from typing import Dict, Any
 from crewai import Task
 from agents.base_agent import BaseAgent
@@ -32,6 +33,48 @@ class AlphaEngineerAgent(BaseAgent):
         )
         self.ai_client = get_ai_client(ai_model, config_path)
         self.log_info(f"Alpha工程师智能体初始化完成，使用AI模型: {ai_model}")
+
+        # 加载WorldQuant平台数据规范
+        self.worldquant_fields = []
+        self.worldquant_operators = []
+        self.load_worldquant_specs()
+
+    def load_worldquant_specs(self):
+        """加载WorldQuant平台的数据字段和操作符"""
+        specs_file = 'worldquant_specs.json'
+        common_fields_file = 'common_fields.json'
+
+        try:
+            # 加载完整的数据规范
+            if os.path.exists(specs_file):
+                with open(specs_file, 'r', encoding='utf-8') as f:
+                    specs = json.load(f)
+                    self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
+                    self.log_info(f"从WorldQuant平台加载了 {len(self.worldquant_fields)} 个数据字段")
+            else:
+                self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
+                self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns', 'eps']
+
+            # 加载常用字段映射
+            if os.path.exists(common_fields_file):
+                with open(common_fields_file, 'r', encoding='utf-8') as f:
+                    common = json.load(f)
+                    # 获取所有操作符
+                    self.worldquant_operators = common.get('common_operators', [])
+                    self.log_info(f"加载了 {len(self.worldquant_operators)} 个常用操作符")
+            else:
+                self.worldquant_operators = [
+                    'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
+                    'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
+                    'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
+                ]
+                self.log_warning(f"未找到 {common_fields_file}，使用默认操作符列表")
+
+        except Exception as e:
+            self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
+            # 使用默认值
+            self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns']
+            self.worldquant_operators = ['rank', 'ts_mean', 'ts_stddev', 'ts_sum']
 
     def create_formula_task(
         self,
@@ -90,50 +133,65 @@ class AlphaEngineerAgent(BaseAgent):
         try:
             self.log_info("开始使用AI生成Alpha因子公式")
 
+            # 构建WorldQuant真实字段列表
+            available_fields_text = "\n".join([
+                f"- {field}" for field in self.worldquant_fields[:100]  # 只显示前100个
+            ])
+            if len(self.worldquant_fields) > 100:
+                available_fields_text += f"\n... (共{len(self.worldquant_fields)}个字段，详见worldquant_specs.json)"
+
+            # 构建操作符列表
+            operators_text = ", ".join(self.worldquant_operators)
+
             # 构建AI提示
-            system_prompt = """你是一位精通WorldQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。
+            system_prompt = f"""你是一位精通WorldQuant平台的Alpha因子工程师，熟悉平台的所有数据字段、操作符和函数。
 
 请根据策略分析结果，生成符合WorldQuant语法的Alpha因子公式。
 
-WorldQuant常用字段：
-- market_cap: 市值
-- pe_ratio: 市盈率
-- pb_ratio: 市净率
-- close: 收盘价
-- open: 开盘价
-- high: 最高价
-- low: 最低价
-- volume: 成交量
-- returns: 收益率
-- turnover_rate: 换手率
+【重要】你必须严格遵守以下规范：
 
-WorldQuant常用函数：
-- rank(x): 计算排名
-- ts_mean(x, n): 计算n日均值
-- ts_stddev(x, n): 计算n日标准差
-- ts_sum(x, n): 计算n日和
-- delta(x, n): 计算n日差值
-- log(x): 对数
-- abs(x): 绝对值
-- sign(x): 符号函数
-- corr(x, y, n): 计算n日相关系数
-- covariance(x, y, n): 计算n日协方差
+1. 只能使用WorldQuant平台真实存在的字段（以下字段列表）：
+{available_fields_text}
 
-返回格式要求：
-{
+2. 只能使用WorldQuant平台支持的操作符和函数：
+{operators_text}
+
+3. 字段使用规则：
+   - 市值字段：使用 "cap" (不是market_cap)
+   - 市盈率字段：使用 "news_pe_ratio" (不是pe_ratio)
+   - 每股收益：使用 "eps"
+   - 价格字段：使用 close, open, high, low
+   - 成交量：使用 volume
+   - 收益率：使用 returns
+
+4. 操作符使用规则：
+   - rank(x): 计算排名
+   - ts_mean(x, n): 计算n日均值
+   - ts_stddev(x, n): 计算n日标准差
+   - ts_sum(x, n): 计算n日和
+   - ts_delta(x, n): 计算n日差值
+   - ts_corr(x, y, n): 计算n日相关系数
+   - sign(x): 符号函数
+   - abs(x): 绝对值
+   - log(x): 对数
+
+返回格式要求（必须严格遵循）：
+{{
     "formula_name": "alpha_xxx",
-    "formula": "完整的WorldQuant公式",
+    "formula": "完整的WorldQuant公式（只使用上面列出的真实字段）",
     "description": "公式描述（1-2句话）",
-    "fields_used": ["market_cap", "pe_ratio", ...],
+    "fields_used": ["cap", "close", "returns", ...],  // 必须是上面列出的真实字段
     "logic_explanation": "逻辑说明（1-2句话）"
-}
+}}
 
 注意事项：
-1. 公式必须使用WorldQuant支持的语法
-2. 充分利用rank、ts_mean等函数
-3. 处理异常值和极端情况
-4. 确保公式结构清晰、高效
-5. 确保返回的是有效的JSON格式
+1. ⚠️ 公式必须使用WorldQuant平台真实存在的字段，不能使用任何不在列表中的字段
+2. ⚠️ 如果策略分析中提到的字段不在WorldQuant平台，请使用最相似的替代字段
+3. ⚠️ 确保返回的fields_used中所有字段都在WorldQuant平台存在
+4. 充分利用rank、ts_mean等函数
+5. 处理异常值和极端情况
+6. 确保公式结构清晰、高效
+7. 确保返回的是有效的JSON格式
 """
 
             user_prompt = f"""请根据以下策略分析生成Alpha因子公式：
@@ -144,7 +202,7 @@ WorldQuant常用函数：
 预期关系：{strategy_analysis.get('expected_relation', 'positive')}
 关键条件：{strategy_analysis.get('key_conditions', [])}
 
-请生成WorldQuant语法的Alpha因子公式。"""
+请生成WorldQuant语法的Alpha因子公式，必须使用上面列出的真实WorldQuant字段。"""
 
             # 调用AI
             messages = [
@@ -184,6 +242,12 @@ WorldQuant常用函数：
                 if "logic_explanation" not in formula_result:
                     formula_result["logic_explanation"] = formula_result["description"]
 
+                # 验证字段是否都在WorldQuant平台存在
+                validation_result = self.validate_formula_fields(formula_result)
+                if not validation_result["valid"]:
+                    self.log_warning(f"公式包含不存在的字段: {validation_result['missing_fields']}")
+                    formula_result["validation_warning"] = validation_result
+
                 self.log_info(f"AI生成Alpha公式完成: {formula_result['formula_name']}")
                 return formula_result
 
@@ -200,3 +264,47 @@ WorldQuant常用函数：
 
         except Exception as e:
             return self.handle_error(e, "生成Alpha公式时发生错误")
+
+    def validate_formula_fields(self, formula_result: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        验证公式中使用的字段是否都在WorldQuant平台存在
+
+        Args:
+            formula_result: AI生成的公式结果
+
+        Returns:
+            验证结果
+        """
+        used_fields = formula_result.get("fields_used", [])
+        formula_str = formula_result.get("formula", "")
+
+        # 从公式字符串中提取字段名
+        import re
+        pattern = r'\b[a-z_][a-z0-9_]*\b'
+        all_words = set(re.findall(pattern, formula_str.lower()))
+
+        # 过滤掉操作符和关键字
+        keywords = set(self.worldquant_operators + [
+            'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
+            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power'
+        ])
+
+        # 获取公式中实际使用的字段
+        formula_fields = list(all_words - keywords)
+
+        # 合并fields_used和formula中提取的字段
+        all_used_fields = set(used_fields + formula_fields)
+
+        # 验证字段是否存在
+        worldquant_field_set = set(self.worldquant_fields)
+        missing_fields = [f for f in all_used_fields if f not in worldquant_field_set]
+        matched_fields = [f for f in all_used_fields if f in worldquant_field_set]
+
+        return {
+            "valid": len(missing_fields) == 0,
+            "matched_fields": matched_fields,
+            "missing_fields": missing_fields,
+            "total_used": len(all_used_fields),
+            "matched_count": len(matched_fields),
+            "missing_count": len(missing_fields)
+        }

@@ -3,6 +3,9 @@
 调用WorldQuant平台API执行回测并返回指标
 """
 
+import json
+import os
+import re
 from typing import Dict, Any
 from crewai import Task
 from agents.base_agent import BaseAgent
@@ -32,6 +35,48 @@ class BacktesterAgent(BaseAgent):
 
         # 初始化WorldQuant客户端
         self.wq_client = WorldQuantClient(config_path)
+
+        # 加载WorldQuant平台数据规范
+        self.worldquant_fields = []
+        self.worldquant_operators = []
+        self.load_worldquant_specs()
+
+    def load_worldquant_specs(self):
+        """加载WorldQuant平台的数据字段和操作符"""
+        specs_file = 'worldquant_specs.json'
+        common_fields_file = 'common_fields.json'
+
+        try:
+            # 加载完整的数据规范
+            if os.path.exists(specs_file):
+                with open(specs_file, 'r', encoding='utf-8') as f:
+                    specs = json.load(f)
+                    self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
+                    self.log_info(f"从WorldQuant平台加载了 {len(self.worldquant_fields)} 个数据字段")
+            else:
+                self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
+                self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns', 'eps']
+
+            # 加载常用字段映射
+            if os.path.exists(common_fields_file):
+                with open(common_fields_file, 'r', encoding='utf-8') as f:
+                    common = json.load(f)
+                    # 获取所有操作符
+                    self.worldquant_operators = common.get('common_operators', [])
+                    self.log_info(f"加载了 {len(self.worldquant_operators)} 个常用操作符")
+            else:
+                self.worldquant_operators = [
+                    'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
+                    'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
+                    'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
+                ]
+                self.log_warning(f"未找到 {common_fields_file}，使用默认操作符列表")
+
+        except Exception as e:
+            self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
+            # 使用默认值
+            self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns']
+            self.worldquant_operators = ['rank', 'ts_mean', 'ts_stddev', 'ts_sum']
 
     def create_backtest_task(
         self,
@@ -116,6 +161,25 @@ class BacktesterAgent(BaseAgent):
         try:
             self.log_info("开始执行回测")
 
+            # 【重要】先验证公式中的字段是否都在WorldQuant平台存在
+            validation_result = self.validate_formula(formula)
+            if not validation_result["valid"]:
+                error_msg = f"公式包含不存在的WorldQuant字段: {', '.join(validation_result['missing_fields'])}"
+                self.log_error(error_msg)
+                return {
+                    "success": False,
+                    "error": error_msg,
+                    "validation": validation_result,
+                    "hint": "请使用worldquant_specs.json中列出的真实字段"
+                }
+
+            if validation_result["missing_count"] > 0:
+                warning_msg = f"⚠️ 警告: 公式包含 {validation_result['missing_count']} 个不存在的字段: {', '.join(validation_result['missing_fields'][:5])}"
+                self.log_warning(warning_msg)
+                # 继续执行，但返回警告
+
+            self.log_info(f"公式验证通过，使用的字段: {', '.join(validation_result['matched_fields'][:5])}")
+
             config = backtest_config or {}
 
             # 转换配置格式
@@ -183,6 +247,47 @@ class BacktesterAgent(BaseAgent):
 
         except Exception as e:
             return self.handle_error(e, "执行回测时发生错误")
+
+    def validate_formula(self, formula: str) -> Dict[str, Any]:
+        """
+        验证公式中使用的字段是否都在WorldQuant平台存在
+
+        Args:
+            formula: Alpha因子公式
+
+        Returns:
+            验证结果
+        """
+        # 从公式字符串中提取字段名
+        pattern = r'\b[a-z_][a-z0-9_]*\b'
+        all_words = set(re.findall(pattern, formula.lower()))
+
+        # 过滤掉操作符和关键字
+        keywords = set(self.worldquant_operators + [
+            'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
+            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power',
+            'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
+            'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign'
+        ])
+
+        # 获取公式中实际使用的字段
+        formula_fields = list(all_words - keywords)
+
+        # 验证字段是否存在
+        worldquant_field_set = set(self.worldquant_fields)
+        missing_fields = [f for f in formula_fields if f not in worldquant_field_set]
+        matched_fields = [f for f in formula_fields if f in worldquant_field_set]
+
+        self.log_info(f"公式验证: 共使用 {len(formula_fields)} 个字段，匹配 {len(matched_fields)} 个，缺失 {len(missing_fields)} 个")
+
+        return {
+            "valid": len(missing_fields) == 0,
+            "matched_fields": matched_fields,
+            "missing_fields": missing_fields,
+            "total_used": len(formula_fields),
+            "matched_count": len(matched_fields),
+            "missing_count": len(missing_fields)
+        }
 
     def _parse_performance(self, result_data: Dict[str, Any]) -> Dict[str, Any]:
         """
