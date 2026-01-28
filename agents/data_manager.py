@@ -45,7 +45,7 @@ class DataManagerAgent(BaseAgent):
 
     def load_data_from_api(self) -> float:
         """
-        从WorldQuant API加载数据规范
+        从WorldQuant API加载数据规范（优先使用本地文件）
 
         Returns:
             加载耗时（秒）
@@ -54,7 +54,47 @@ class DataManagerAgent(BaseAgent):
         start_time = time.time()
 
         try:
-            self.log_info("从WorldQuant API加载数据规范...")
+            # 优先检查本地文件
+            specs_file = 'worldquant_specs.json'
+            operators_file = 'worldquant_operators.json'
+
+            # 检查本地文件是否存在且不为空
+            specs_exists = os.path.exists(specs_file) and os.path.getsize(specs_file) > 0
+            operators_exists = os.path.exists(operators_file) and os.path.getsize(operators_file) > 0
+
+            if specs_exists and operators_exists:
+                self.log_info("发现本地数据文件，优先使用本地数据")
+
+                # 从specs.json加载字段
+                try:
+                    with open(specs_file, 'r', encoding='utf-8') as f:
+                        specs = json.load(f)
+                        self._parse_fields_data(specs)
+                        self.log_info(f"从本地文件加载 {len(self.all_fields)} 个数据字段")
+                except Exception as e:
+                    self.log_error(f"加载本地字段文件失败: {str(e)}")
+                    specs_exists = False
+
+                # 从operators.json加载操作符
+                try:
+                    with open(operators_file, 'r', encoding='utf-8') as f:
+                        op_data = json.load(f)
+                        operators = op_data.get('operators', [])
+                        for op in operators:
+                            if isinstance(op, dict) and 'name' in op:
+                                self.all_operators.add(op['name'])
+                        self.log_info(f"从本地文件加载 {len(self.all_operators)} 个操作符")
+                except Exception as e:
+                    self.log_error(f"加载本地操作符文件失败: {str(e)}")
+                    operators_exists = False
+
+                # 如果两个文件都成功加载，标记为已加载
+                if specs_exists and operators_exists:
+                    self.loaded = True
+                    return time.time() - start_time
+
+            # 如果本地文件不存在或加载失败，从API加载
+            self.log_info("本地数据文件不存在或加载失败，从API获取...")
 
             # 登录
             login_result = self.wq_client.login_sync()
@@ -72,7 +112,15 @@ class DataManagerAgent(BaseAgent):
             if fields_result["success"]:
                 fields_data = fields_result["data"]
                 self._parse_fields_data(fields_data)
-                self.log_info(f"成功加载 {len(self.all_fields)} 个数据字段")
+                self.log_info(f"成功从API加载 {len(self.all_fields)} 个数据字段")
+                
+                # 保存到本地文件
+                try:
+                    with open(specs_file, 'w', encoding='utf-8') as f:
+                        json.dump(fields_data, f, ensure_ascii=False, indent=2)
+                    self.log_info(f"已保存数据字段到本地文件: {specs_file}")
+                except Exception as e:
+                    self.log_warning(f"保存本地字段文件失败: {str(e)}")
             else:
                 self.log_warning(f"获取数据字段失败: {fields_result['error']}")
 
