@@ -3,6 +3,8 @@
 维护WorldQuant平台的数据字段和操作符规范
 """
 
+import os
+import json
 import re
 from typing import Dict, Any, List
 from crewai import Task
@@ -38,7 +40,8 @@ class DataManagerAgent(BaseAgent):
         # 数据字段和操作符集合
         self.all_fields = set()
         self.all_functions = set()
-        self.all_operators = set()
+        self.all_operators = set()  # 操作符名称集合
+        self.all_operators_dict = []  # 操作符详细信息列表
 
         # 标记是否已加载
         self.loaded = False
@@ -83,6 +86,7 @@ class DataManagerAgent(BaseAgent):
                         for op in operators:
                             if isinstance(op, dict) and 'name' in op:
                                 self.all_operators.add(op['name'])
+                        self.all_operators_dict = operators  # 保存完整的操作符信息
                         self.log_info(f"从本地文件加载 {len(self.all_operators)} 个操作符")
                 except Exception as e:
                     self.log_error(f"加载本地操作符文件失败: {str(e)}")
@@ -137,7 +141,7 @@ class DataManagerAgent(BaseAgent):
             self.log_error(f"加载数据规范失败: {str(e)}")
             return 0.0
 
-def _parse_fields_data(self, fields_data: Any) -> None:
+    def _parse_fields_data(self, fields_data: Any) -> None:
         """
         解析数据字段数据
 
@@ -390,3 +394,23 @@ def _parse_fields_data(self, fields_data: Any) -> None:
             函数列表
         """
         return list(self.all_functions)
+
+    def get_all_operators(self) -> List[str]:
+        """
+        获取所有操作符名称列表
+
+        Returns:
+            操作符名称列表
+        """
+        self._ensure_loaded()
+        return list(self.all_operators)
+
+    def get_all_operators_dict(self) -> List[Dict[str, Any]]:
+        """
+        获取所有操作符详细信息列表
+
+        Returns:
+            操作符详细信息列表
+        """
+        self._ensure_loaded()
+        return self.all_operators_dict

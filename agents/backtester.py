@@ -56,7 +56,11 @@ class BacktesterAgent(BaseAgent):
             if os.path.exists(specs_file):
                 with open(specs_file, 'r', encoding='utf-8') as f:
                     specs = json.load(f)
-                    self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
+                    # specs是一个数组，直接提取id
+                    if isinstance(specs, list):
+                        self.worldquant_fields = [f['id'] for f in specs if isinstance(f, dict) and 'id' in f]
+                    else:
+                        self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
                     self.log_info(f"从WorldQuant平台加载了 {len(self.worldquant_fields)} 个数据字段")
             else:
                 self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
@@ -66,13 +70,41 @@ class BacktesterAgent(BaseAgent):
             if os.path.exists(operators_file):
                 with open(operators_file, 'r', encoding='utf-8') as f:
                     op_data = json.load(f)
-                    self.worldquant_operators = op_data.get('operators', [])
+                    operators = op_data.get('operators', [])
+                    # 确保操作符是字典格式
+                    if isinstance(operators, list):
+                        self.worldquant_operators = [
+                            op if isinstance(op, dict) else {'name': str(op), 'category': 'Unknown', 'definition': str(op)}
+                            for op in operators
+                        ]
+                    else:
+                        self.worldquant_operators = []
                     self.log_info(f"从WorldQuant API加载了 {len(self.worldquant_operators)} 个操作符")
             else:
                 self.worldquant_operators = [
-                    'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
-                    'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
-                    'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
+                    {'name': 'rank', 'category': 'Ranking', 'definition': 'rank(x)'},
+                    {'name': 'zscore', 'category': 'Normalization', 'definition': 'zscore(x)'},
+                    {'name': 'inverse', 'category': 'Math', 'definition': 'inverse(x)'},
+                    {'name': 'ts_mean', 'category': 'Time Series', 'definition': 'ts_mean(x, d)'},
+                    {'name': 'ts_stddev', 'category': 'Time Series', 'definition': 'ts_stddev(x, d)'},
+                    {'name': 'ts_sum', 'category': 'Time Series', 'definition': 'ts_sum(x, d)'},
+                    {'name': 'ts_max', 'category': 'Time Series', 'definition': 'ts_max(x, d)'},
+                    {'name': 'ts_min', 'category': 'Time Series', 'definition': 'ts_min(x, d)'},
+                    {'name': 'ts_rank', 'category': 'Time Series', 'definition': 'ts_rank(x, d)'},
+                    {'name': 'ts_delta', 'category': 'Time Series', 'definition': 'ts_delta(x, d)'},
+                    {'name': 'ts_corr', 'category': 'Time Series', 'definition': 'ts_corr(x, y, d)'},
+                    {'name': 'delay', 'category': 'Time Series', 'definition': 'delay(x, d)'},
+                    {'name': 'sign', 'category': 'Math', 'definition': 'sign(x)'},
+                    {'name': 'abs', 'category': 'Math', 'definition': 'abs(x)'},
+                    {'name': 'log', 'category': 'Math', 'definition': 'log(x)'},
+                    {'name': 'exp', 'category': 'Math', 'definition': 'exp(x)'},
+                    {'name': 'power', 'category': 'Math', 'definition': 'power(x, y)'},
+                    {'name': 'sqrt', 'category': 'Math', 'definition': 'sqrt(x)'},
+                    {'name': 'min', 'category': 'Cross-Sectional', 'definition': 'min(x, y)'},
+                    {'name': 'max', 'category': 'Cross-Sectional', 'definition': 'max(x, y)'},
+                    {'name': 'mean', 'category': 'Cross-Sectional', 'definition': 'mean(x)'},
+                    {'name': 'stddev', 'category': 'Cross-Sectional', 'definition': 'stddev(x)'},
+                    {'name': 'sum', 'category': 'Cross-Sectional', 'definition': 'sum(x)'}
                 ]
                 self.log_warning(f"未找到 {operators_file}，使用默认操作符列表")
 
@@ -80,7 +112,12 @@ class BacktesterAgent(BaseAgent):
             self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
             # 使用默认值
             self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns']
-            self.worldquant_operators = ['rank', 'ts_mean', 'ts_stddev', 'ts_sum']
+            self.worldquant_operators = [
+                {'name': 'rank', 'category': 'Ranking', 'definition': 'rank(x)'},
+                {'name': 'ts_mean', 'category': 'Time Series', 'definition': 'ts_mean(x, d)'},
+                {'name': 'ts_stddev', 'category': 'Time Series', 'definition': 'ts_stddev(x, d)'},
+                {'name': 'delay', 'category': 'Time Series', 'definition': 'delay(x, d)'}
+            ]
 
     def create_backtest_task(
         self,
@@ -231,8 +268,45 @@ class BacktesterAgent(BaseAgent):
 
             result_data = result_result["data"]
 
-            # 解析绩效指标
-            performance = self._parse_performance(result_data)
+            # 添加调试日志查看simulation数据结构
+            self.log_info(f"Simulation数据键: {list(result_data.keys()) if isinstance(result_data, dict) else type(result_data)}")
+            if isinstance(result_data, dict):
+                self.log_info(f"Simulation数据样本: {dict(list(result_data.items())[:5])}")
+                # 检查是否有is对象（WorldQuant性能指标）
+                if "is" in result_data:
+                    self.log_info(f"发现is对象！键: {list(result_data['is'].keys())}")
+                    self.log_info(f"is数据样本: {dict(list(result_data['is'].items())[:5])}")
+                # 检查是否有alpha对象
+                if "alpha" in result_data:
+                    self.log_info(f"发现alpha对象: {result_data['alpha']}")
+
+            # 直接检查simulation数据中是否包含性能指标
+            performance = None
+            
+            if isinstance(result_data, dict) and "is" in result_data:
+                # simulation数据中直接包含性能指标
+                self.log_info("从simulation数据中直接提取性能指标")
+                performance = self._parse_worldquant_performance(result_data)
+            else:
+                # 尝试获取Alpha详情
+                alpha_id = None
+                if isinstance(result_data, dict):
+                    alpha_id = result_data.get("alpha")  # alpha字段直接是字符串ID
+                
+                if alpha_id:
+                    self.log_info(f"从simulation数据中找到alpha_id: {alpha_id}")
+                    alpha_details_result = self.wq_client.get_alpha_details_sync(alpha_id)
+                    
+                    if alpha_details_result["success"]:
+                        alpha_data = alpha_details_result["data"]
+                        performance = self._parse_worldquant_performance(alpha_data)
+                        self.log_info(f"Alpha详情获取成功")
+                    else:
+                        self.log_warning(f"获取Alpha详情失败: {alpha_details_result.get('error', '未知错误')}")
+                        performance = self._parse_performance(result_data)
+                else:
+                    self.log_info("simulation数据中没有找到alpha_id，直接使用simulation数据")
+                    performance = self._parse_performance(result_data)
 
             result = {
                 "success": True,
@@ -243,10 +317,11 @@ class BacktesterAgent(BaseAgent):
                     "end_date": config.get("end_date", "2024-12-31")
                 },
                 "performance": performance,
-                "raw_data": result_data
+                "raw_data": result_data,
+                "alpha_details": alpha_data if alpha_details_result["success"] else None
             }
 
-            self.log_info(f"回测完成，年化收益: {performance.get('annual_return', 0):.2%}")
+            self.log_info(f"回测完成，适配度: {performance.get('fitness', 0):.2f}, 夏普比率: {performance.get('sharpe', 0):.2f}")
             return result
 
         except Exception as e:
@@ -269,10 +344,15 @@ class BacktesterAgent(BaseAgent):
         # 从worldquant_operators中提取操作符名称（现在它包含字典）
         operator_names = [op.get('name', '') for op in self.worldquant_operators if isinstance(op, dict)]
         
-        # 过滤掉操作符和关键字
+        # 过滤掉操作符、关键字和常见参数
         keywords = set(operator_names + [
             'if', 'else', 'and', 'or', 'not', 'true', 'false', 'null',
-            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power'
+            'x', 'n', 'y', 'abs', 'log', 'exp', 'sign', 'sqrt', 'power',
+            # WorldQuant常见参数
+            'scale', 'longscale', 'shortscale', 'delay', 'decay', 'truncation',
+            'pasteurization', 'unithandling', 'nanhandling', 'maxtrade',
+            'language', 'visualization', 'region', 'universe', 'neutralization',
+            'instrumenttype', 'freq', 'frequency', 'start_date', 'end_date'
         ])
 
         # 获取公式中实际使用的字段
@@ -293,6 +373,54 @@ class BacktesterAgent(BaseAgent):
             "matched_count": len(matched_fields),
             "missing_count": len(missing_fields)
         }
+
+    def _parse_worldquant_performance(self, alpha_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        解析WorldQuant Alpha详情中的性能指标（参考machine_lib.py）
+        
+        Args:
+            alpha_data: Alpha详情数据
+            
+        Returns:
+            WorldQuant性能指标字典
+        """
+        try:
+            # WorldQuant性能指标在"is"对象中
+            is_data = alpha_data.get("is", {})
+            
+            # 添加调试日志
+            self.log_info(f"Alpha数据结构: {list(alpha_data.keys()) if isinstance(alpha_data, dict) else type(alpha_data)}")
+            if isinstance(alpha_data, dict) and "is" in alpha_data:
+                self.log_info(f"is对象键: {list(is_data.keys())}")
+                self.log_info(f"is数据样本: {dict(list(is_data.items())[:5])}")
+            
+            performance = {
+                "fitness": is_data.get("fitness", 0),
+                "sharpe": is_data.get("sharpe", 0),
+                "turnover": is_data.get("turnover", 0),
+                "margin": is_data.get("margin", 0),
+                "longCount": is_data.get("longCount", 0),
+                "shortCount": is_data.get("shortCount", 0),
+                # 保留旧指标以便兼容
+                "annual_return": 0,
+                "sharpe_ratio": is_data.get("sharpe", 0),
+                "max_drawdown": 0,
+                "information_ratio": 0,
+                "win_rate": 0
+            }
+            
+            return performance
+            
+        except Exception as e:
+            self.log_error(f"解析WorldQuant性能指标时发生错误: {str(e)}")
+            return {
+                "fitness": 0,
+                "sharpe": 0,
+                "turnover": 0,
+                "margin": 0,
+                "longCount": 0,
+                "shortCount": 0
+            }
 
     def _parse_performance(self, result_data: Dict[str, Any]) -> Dict[str, Any]:
         """

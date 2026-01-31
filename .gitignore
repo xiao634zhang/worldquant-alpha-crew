@@ -55,5 +55,12 @@ results/test_*.json
 results/*_results_*.json
 results/*_progress.json
 
+# 工作流结果文件
+workflow_results_*.json
+workflow_report.html
+
 # 优化历史文件
 optimization_history.json
+
+# 配置文件（包含敏感信息）
+config.yaml

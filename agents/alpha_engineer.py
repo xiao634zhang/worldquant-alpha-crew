@@ -49,7 +49,11 @@ class AlphaEngineerAgent(BaseAgent):
             if os.path.exists(specs_file):
                 with open(specs_file, 'r', encoding='utf-8') as f:
                     specs = json.load(f)
-                    self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
+                    # specs是一个数组，直接提取id
+                    if isinstance(specs, list):
+                        self.worldquant_fields = [f['id'] for f in specs if isinstance(f, dict) and 'id' in f]
+                    else:
+                        self.worldquant_fields = [f['id'] for f in specs.get('fields', [])]
                     self.log_info(f"从WorldQuant平台加载了 {len(self.worldquant_fields)} 个数据字段")
             else:
                 self.log_warning(f"未找到 {specs_file}，将使用通用字段列表")
@@ -63,9 +67,28 @@ class AlphaEngineerAgent(BaseAgent):
                     self.log_info(f"从WorldQuant API加载了 {len(self.worldquant_operators)} 个操作符")
             else:
                 self.worldquant_operators = [
-                    'rank', 'zscore', 'ts_mean', 'ts_stddev', 'ts_sum', 'ts_max', 'ts_min',
-                    'ts_rank', 'ts_delta', 'ts_corr', 'delay', 'sign', 'abs', 'log', 'exp',
-                    'power', 'sqrt', 'min', 'max', 'mean', 'stddev', 'sum'
+                    {'name': 'rank', 'category': 'Ranking', 'definition': 'rank(x)'},
+                    {'name': 'zscore', 'category': 'Normalization', 'definition': 'zscore(x)'},
+                    {'name': 'ts_mean', 'category': 'Time Series', 'definition': 'ts_mean(x, d)'},
+                    {'name': 'ts_stddev', 'category': 'Time Series', 'definition': 'ts_stddev(x, d)'},
+                    {'name': 'ts_sum', 'category': 'Time Series', 'definition': 'ts_sum(x, d)'},
+                    {'name': 'ts_max', 'category': 'Time Series', 'definition': 'ts_max(x, d)'},
+                    {'name': 'ts_min', 'category': 'Time Series', 'definition': 'ts_min(x, d)'},
+                    {'name': 'ts_rank', 'category': 'Time Series', 'definition': 'ts_rank(x, d)'},
+                    {'name': 'ts_delta', 'category': 'Time Series', 'definition': 'ts_delta(x, d)'},
+                    {'name': 'ts_corr', 'category': 'Time Series', 'definition': 'ts_corr(x, y, d)'},
+                    {'name': 'delay', 'category': 'Time Series', 'definition': 'delay(x, d)'},
+                    {'name': 'sign', 'category': 'Math', 'definition': 'sign(x)'},
+                    {'name': 'abs', 'category': 'Math', 'definition': 'abs(x)'},
+                    {'name': 'log', 'category': 'Math', 'definition': 'log(x)'},
+                    {'name': 'exp', 'category': 'Math', 'definition': 'exp(x)'},
+                    {'name': 'power', 'category': 'Math', 'definition': 'power(x, y)'},
+                    {'name': 'sqrt', 'category': 'Math', 'definition': 'sqrt(x)'},
+                    {'name': 'min', 'category': 'Cross-Sectional', 'definition': 'min(x, y)'},
+                    {'name': 'max', 'category': 'Cross-Sectional', 'definition': 'max(x, y)'},
+                    {'name': 'mean', 'category': 'Cross-Sectional', 'definition': 'mean(x)'},
+                    {'name': 'stddev', 'category': 'Cross-Sectional', 'definition': 'stddev(x)'},
+                    {'name': 'sum', 'category': 'Cross-Sectional', 'definition': 'sum(x)'}
                 ]
                 self.log_warning(f"未找到 {operators_file}，使用默认操作符列表")
 
@@ -73,6 +96,15 @@ class AlphaEngineerAgent(BaseAgent):
             self.log_error(f"加载WorldQuant数据规范失败: {str(e)}")
             # 使用默认值
             self.worldquant_fields = ['cap', 'close', 'open', 'high', 'low', 'volume', 'returns']
+            self.worldquant_operators = [
+                {'name': 'rank', 'category': 'Ranking', 'definition': 'rank(x)'},
+                {'name': 'zscore', 'category': 'Normalization', 'definition': 'zscore(x)'},
+                {'name': 'ts_mean', 'category': 'Time Series', 'definition': 'ts_mean(x, d)'},
+                {'name': 'ts_stddev', 'category': 'Time Series', 'definition': 'ts_stddev(x, d)'},
+                {'name': 'delay', 'category': 'Time Series', 'definition': 'delay(x, d)'},
+                {'name': 'sign', 'category': 'Math', 'definition': 'sign(x)'},
+                {'name': 'abs', 'category': 'Math', 'definition': 'abs(x)'}
+            ]
             self.worldquant_operators = ['rank', 'ts_mean', 'ts_stddev', 'ts_sum']
 
     def create_formula_task(
@@ -94,12 +126,27 @@ class AlphaEngineerAgent(BaseAgent):
         策略分析:
         {strategy_analysis}
 
-        要求：
-        1. 使用WorldQuant平台支持的数据字段和操作符
-        2. 公式结构清晰，易于理解和维护
-        3. 充分利用时间序列函数（如ts_mean、rank等）
-        4. 处理异常值和极端情况
-        5. 确保公式能够高效计算
+        关键要求：
+        1. **公式格式**：只输出纯公式字符串，不要包含任何参数设置
+           - 正确示例：rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)
+           - 错误示例：scale(..., scale=1, longscale=1)  ← 不要这样
+
+        2. **操作符输入数量**：严格遵循每个操作符的输入数量要求
+           - scale(x) 只接受1个输入x
+           - ts_mean(x, d) 接受2个输入
+           - ts_delta(x, d) 接受2个输入
+           - 不要随意添加额外的参数
+
+        3. **操作符参数说明**：
+           - 操作符的默认参数（如scale的scale=1, longscale=1）不要写在公式中
+           - 这些参数是操作符的内部默认值，不需要在公式中显式指定
+           - 例如：scale(x) 已经包含了默认参数，不要写成 scale(x, scale=1)
+
+        4. **数据字段**：只使用WorldQuant平台支持的字段（如 close, volume, cap, returns 等）
+
+        5. **公式结构**：清晰、简洁、易于理解和维护
+
+        6. **单位兼容**：确保所有操作符的输入单位兼容（例如 log 函数需要无单位输入）
 
         返回完整的Alpha因子公式，包含公式名称和详细说明。
         """
@@ -107,7 +154,7 @@ class AlphaEngineerAgent(BaseAgent):
         expected_output = """
         {
             "formula_name": "alpha_xxx",
-            "formula": "完整的WorldQuant公式",
+            "formula": "完整的WorldQuant公式（纯公式字符串，不含参数）",
             "description": "公式描述",
             "fields_used": ["使用的字段列表"],
             "logic_explanation": "逻辑说明"
@@ -367,9 +414,16 @@ class AlphaEngineerAgent(BaseAgent):
             # 获取WorldQuant提交条件
             submission_criteria = self.config.get('backtest', {}).get('submission_criteria', {})
 
-            # 构建WorldQuant真实字段列表
+            # 构建WorldQuant真实字段列表（完整列表，确保AI能使用所有字段）
             available_fields_text = "\n".join([
-                f"- {field}" for field in self.worldquant_fields[:100]  # 限制数量以控制token
+                f"- {field}" for field in self.worldquant_fields
+            ])
+
+            # 构建操作符列表（完整列表，包含详细定义和参数说明）
+            operators_text = "\n".join([
+                f"- {op.get('name', '')} ({op.get('category', '')}): {op.get('definition', '')}"
+                f"\n  {op.get('description', '')}"
+                for op in self.worldquant_operators
             ])
 
             # 构建AI提示
@@ -391,14 +445,40 @@ class AlphaEngineerAgent(BaseAgent):
 3. 降低最大回撤：添加风险控制机制，使用截断或对冲
 4. 提高适配度：综合优化多个指标，达到平衡
 
-【WorldQuant字段列表（前100个）】：
+【WorldQuant字段列表（完整列表，共{len(self.worldquant_fields)}个字段）】：
 {available_fields_text}
-（共{len(self.worldquant_fields)}个字段可用）
+
+【字段使用规则】：
+1. ⚠️ 只能使用上述列表中明确列出的字段名称
+2. ⚠️ 绝对禁止使用列表中不存在的字段名（如market_cap→cap, market_value→cap, etc.）
+3. ⚠️ 如果需要某个概念的字段，必须从列表中查找对应的准确字段名
+4. ⚠️ 常见字段映射参考：市值→cap, 市盈率→news_pe_ratio, 每股收益→eps
+
+【WorldQuant操作符列表（完整列表，共{len(self.worldquant_operators)}个操作符）】：
+{operators_text}
+
+【操作符使用规则】：
+1. ⚠️ 只能使用上述列表中明确列出的操作符名称
+2. ⚠️ 操作符名称必须完全匹配（包括大小写和下划线）
+3. ⚠️ 常见错误示例：ts_stddev（错误）→ ts_std_dev（正确）
+4. ⚠️ 所有时间序列操作符都带有ts_前缀
+5. ⚠️ 操作符输入数量必须严格遵循definition中的定义
+   - 例如：scale(x) 在definition中显示为 scale(x, scale=1, longscale=1, shortscale=1)
+   - 这表示scale只接受1个输入x，其他参数(scale, longscale, shortscale)是默认参数
+   - ⚠️ 不要在公式中显式写出这些参数（如 scale(x, scale=1) 是错误的）
+   - 正确用法：scale(x)
+
+【公式格式规则】：
+1. ⚠️ 只输出纯公式字符串，不要包含任何参数设置
+   - 正确示例：rank(ts_delta(close, 5)) * rank(ts_delta(volume, 5)) * inverse(cap)
+   - 错误示例：scale(..., scale=1, longscale=1)  ← 不要这样
+2. ⚠️ 操作符的默认参数（如scale的scale=1, longscale=1）不要写在公式中
+3. ⚠️ 参数设置建议应通过 settings_adjustment 提供，而不是在公式字符串中
 
 你的任务：
 1. 根据评论员的反馈，分析原公式的问题
 2. 提出具体的优化方案
-3. 生成优化后的Alpha公式
+3. 生成优化后的Alpha公式（必须使用上述字段和操作符列表中的名称）
 4. 确保优化后的公式更接近WorldQuant提交条件
 
 返回格式（必须严格遵循）：
@@ -417,13 +497,13 @@ class AlphaEngineerAgent(BaseAgent):
 }}
 
 注意事项：
-1. ⚠️ 优化后的公式必须使用WorldQuant平台真实存在的字段
+1. ⚠️ 优化后的公式必须使用WorldQuant平台真实存在的字段和操作符（从上述列表中选择）
 2. ⚠️ 如果评论员提到某个指标不达标，针对性地优化该指标
 3. ⚠️ 优化方案应该具体可行，不要泛泛而谈
 4. ⚠️ 确保公式结构清晰、高效
 5. ⚠️ 绝对禁止使用中文引号，必须使用英文双引号
 6. ⚠️ 优先使用rank、zscore等归一化函数提高稳健性
-7. ⚠️ 使用ts_mean、ts_stddev等时间序列函数平滑信号
+7. ⚠️ 使用ts_mean、ts_std_dev等时间序列函数平滑信号（注意是ts_std_dev，不是ts_stddev）
 8. ⚠️ 考虑添加group_neutralize进行行业中性化
 """
 
@@ -504,6 +584,95 @@ class AlphaEngineerAgent(BaseAgent):
 
         except Exception as e:
             return self.handle_error(e, "优化Alpha公式时发生错误")
+
+    def optimize_with_feedback(
+        self,
+        strategy_analysis: Dict[str, Any],
+        feedback: List[Dict[str, Any]],
+        previous_formula: str = None,
+        previous_backtest: Dict[str, Any] = None
+    ) -> Dict[str, Any]:
+        """
+        根据反馈优化公式（简化版）
+
+        Args:
+            strategy_analysis: 策略分析结果
+            feedback: 优化建议列表
+            previous_formula: 之前的公式（可选）
+            previous_backtest: 之前的回测结果（可选）
+
+        Returns:
+            优化后的公式结果
+        """
+        try:
+            self.log_info("开始根据反馈优化Alpha公式")
+
+            # 如果没有之前的公式，先生成一个基础公式
+            if not previous_formula:
+                base_result = self.generate_formula(strategy_analysis)
+                return base_result
+
+            # 如果没有之前的回测结果，使用默认值
+            if not previous_backtest:
+                previous_backtest = {
+                    "performance": {
+                        "annual_return": 0,
+                        "sharpe_ratio": 0,
+                        "max_drawdown": 0,
+                        "information_ratio": 0,
+                        "win_rate": 0,
+                        "turnover": 0
+                    }
+                }
+
+            # 构建critic反馈字典
+            critic_feedback = {
+                "suggestions": feedback,
+                "summary": f"根据{len(feedback)}条优化建议进行改进"
+            }
+
+            # 调用完整的优化方法
+            result = self.optimize_formula(
+                original_formula=previous_formula,
+                original_logic=strategy_analysis.get('core_logic', ''),
+                critic_feedback=critic_feedback,
+                backtest_result=previous_backtest
+            )
+
+            # 转换返回格式以匹配generate_formula
+            if result.get('success'):
+                return {
+                    "formula": result.get('optimized_formula', ''),
+                    "formula_name": result.get('optimized_formula_name', 'optimized_alpha'),
+                    "description": result.get('optimization_description', ''),
+                    "fields_used": result.get('fields_used', []),
+                    "rationale": result.get('optimization_rationale', ''),
+                    "expected_improvement": result.get('expected_improvement', ''),
+                    "settings_adjustment": result.get('settings_adjustment', {})
+                }
+            else:
+                return {
+                    "formula": previous_formula,
+                    "formula_name": "optimized_alpha",
+                    "description": "优化失败，使用原公式",
+                    "fields_used": [],
+                    "rationale": result.get('error', ''),
+                    "expected_improvement": "",
+                    "settings_adjustment": {}
+                }
+
+        except Exception as e:
+            self.log_error(f"根据反馈优化公式时发生错误: {str(e)}")
+            # 如果优化失败，返回原公式
+            return {
+                "formula": previous_formula,
+                "formula_name": "optimized_alpha",
+                "description": "优化失败，使用原公式",
+                "fields_used": [],
+                "rationale": str(e),
+                "expected_improvement": "",
+                "settings_adjustment": {}
+            }
 
     # ==================== 网格搜索功能 ====================
 

@@ -194,31 +194,31 @@ class WorkflowMonitor:
                     </div>
 
                     <div class="performance-section">
-                        <h3 style="margin-bottom: 15px;">回测表现</h3>
+                        <h3 style="margin-bottom: 15px;">WorldQuant性能指标</h3>
                         <div class="metrics-grid">
                             <div class="metric-item">
-                                <div class="metric-label">年化收益率</div>
-                                <div class="metric-value">{performance.get('annual_return', 0):.2%}</div>
+                                <div class="metric-label">适配度</div>
+                                <div class="metric-value">{performance.get('fitness', 0):.2f}</div>
                             </div>
                             <div class="metric-item">
                                 <div class="metric-label">夏普比率</div>
-                                <div class="metric-value">{performance.get('sharpe_ratio', 0):.2f}</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-label">最大回撤</div>
-                                <div class="metric-value">{performance.get('max_drawdown', 0):.2%}</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-label">信息比率</div>
-                                <div class="metric-value">{performance.get('information_ratio', 0):.2f}</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-label">胜率</div>
-                                <div class="metric-value">{performance.get('win_rate', 0):.2%}</div>
+                                <div class="metric-value">{performance.get('sharpe', 0):.2f}</div>
                             </div>
                             <div class="metric-item">
                                 <div class="metric-label">换手率</div>
                                 <div class="metric-value">{performance.get('turnover', 0):.2%}</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">保证金</div>
+                                <div class="metric-value">{performance.get('margin', 0):.2%}</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">做多数量</div>
+                                <div class="metric-value">{performance.get('longCount', 0)}</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">做空数量</div>
+                                <div class="metric-value">{performance.get('shortCount', 0)}</div>
                             </div>
                         </div>
                     </div>
@@ -436,14 +436,16 @@ class WorkflowMonitor:
 class FullWorkflowExecutor:
     """完整工作流执行器"""
 
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: str = "config.yaml", max_iterations: int = 5):
         """
         初始化工作流执行器
 
         Args:
             config_path: 配置文件路径
+            max_iterations: 最大迭代优化次数
         """
         self.config_path = config_path
+        self.max_iterations = max_iterations
         self.monitor = WorkflowMonitor()
         self.monitor.log("初始化完整工作流执行器...", "info")
 
@@ -568,174 +570,243 @@ class FullWorkflowExecutor:
             self.monitor.update_agent_status(3, "failed", f"错误: {str(e)}")
             raise
 
-        # 步骤4: 程序员 - Alpha公式生成
-        self.monitor.update_agent_status(4, "running", "正在生成Alpha因子公式...")
-        step4_start = time.time()
+        # 迭代优化循环：Alpha工程师 → 回测师 → 评审员
+        self.monitor.log("=" * 80, "info")
+        self.monitor.log("🔄 开始迭代优化循环...", "info")
+        self.monitor.log(f"⚙️ 最大迭代次数: {self.max_iterations}", "info")
+        self.monitor.log("=" * 80, "info")
 
-        try:
-            self.monitor.log("🤖 调用AI生成Alpha公式...", "info", 4)
-            self.monitor.log("📤 发送策略分析结果给DeepSeek...", "info", 4)
-            self.monitor.log("⏳ 等待AI生成公式...", "info", 4)
-            
-            formula_result = self.alpha_engineer.generate_formula(strategy_analysis)
+        # 存储迭代历史
+        iteration_history = []
+        optimization_feedback = None  # 初始没有反馈
 
-            if not formula_result.get("formula"):
-                raise Exception("未能生成有效的Alpha公式")
+        for iteration in range(1, self.max_iterations + 1):
+            self.monitor.log(f"\n📍 === 迭代 {iteration}/{self.max_iterations} ===", "info")
 
-            self.monitor.log(f"✨ Alpha公式生成成功: {formula_result['formula_name']}", "success", 4)
-            self.monitor.log(f"📝 公式内容: {formula_result['formula']}", "info", 4)
-            self.monitor.log(f"📊 使用字段: {', '.join(formula_result['fields_used'])}", "info", 4)
-            self.monitor.log(f"📖 公式说明: {formula_result.get('description', 'N/A')}", "info", 4)
-            self.monitor.log(f"📤 传递公式给回测师", "info", 4)
-            self.monitor.log(f"📦 数据包: 公式名称 + 公式内容 + 字段列表", "info", 4)
+            if optimization_feedback:
+                self.monitor.log(f"📥 收到评审员反馈，进行优化...", "info")
+                self.monitor.log(f"📋 反馈内容: {len(optimization_feedback)} 条建议", "info")
 
-            step4_duration = time.time() - step4_start
-            self.monitor.update_agent_status(4, "completed", f"公式: {formula_result['formula_name']}")
+            # 步骤4: 程序员 - Alpha公式生成（可能带反馈）
+            self.monitor.update_agent_status(4, "running", f"正在生成Alpha因子公式 (迭代 {iteration})...")
+            step4_start = time.time()
 
-        except Exception as e:
-            self.monitor.update_agent_status(4, "failed", f"错误: {str(e)}")
-            raise
+            try:
+                self.monitor.log("🤖 调用AI生成Alpha公式...", "info", 4)
+                self.monitor.log("📤 发送策略分析结果给DeepSeek...", "info", 4)
 
-        # 步骤5: 测试员 - 回测执行
-        self.monitor.update_agent_status(5, "running", "正在执行回测...")
-        step5_start = time.time()
+                if optimization_feedback:
+                    self.monitor.log("📤 发送优化建议给Alpha工程师...", "info", 4)
+                    for i, suggestion in enumerate(optimization_feedback[:3], 1):
+                        self.monitor.log(f"   {i}. {suggestion.get('suggestion', '')[:80]}...", "info", 4)
 
-        try:
-            self.monitor.log("🌐 连接WorldQuant平台...", "info", 5)
-            
-            # 检查登录状态
-            self.monitor.log("🔑 检查登录状态...", "info", 5)
-            if not self.backtester.wq_client.session:
-                self.monitor.log("⏳ 未登录，正在登录WorldQuant平台...", "info", 5)
-                login_result = self.backtester.wq_client.login_sync()
-                if not login_result['success']:
-                    raise Exception(f"登录失败: {login_result['error']}")
-                self.monitor.log("✅ 登录成功", "success", 5)
-            else:
-                self.monitor.log("✅ 已登录", "success", 5)
+                self.monitor.log("⏳ 等待AI生成公式...", "info", 4)
 
-            # 验证公式
-            self.monitor.log("🔍 验证Alpha公式...", "info", 5)
-            self.monitor.log(f"📝 公式内容: {formula_result['formula']}", "info", 5)
-            validation = self.backtester.validate_formula(formula_result['formula'])
-            self.monitor.log(f"📊 字段验证结果: 共使用 {validation['total_used']} 个字段", "info", 5)
-            self.monitor.log(f"✅ 匹配字段: {', '.join(validation['matched_fields'][:5])}", "success", 5)
-            if validation['missing_count'] > 0:
-                self.monitor.log(f"⚠️ 缺失字段: {', '.join(validation['missing_fields'][:5])}", "warning", 5)
-            else:
-                self.monitor.log("✅ 所有字段验证通过", "success", 5)
+                # 如果有反馈且不是第一次迭代，传递给Alpha工程师进行优化
+                if optimization_feedback and len(iteration_history) > 0:
+                    # 获取上一次的公式和回测结果
+                    prev_iteration = iteration_history[-1]
+                    previous_formula = prev_iteration['formula']['formula']
+                    previous_backtest = prev_iteration['backtest']
 
-            # 提交回测任务
-            self.monitor.log("📤 提交回测任务到WorldQuant平台...", "info", 5)
-            self.monitor.log(f"📝 公式: {formula_result['formula']}", "info", 5)
-            self.monitor.log(f"⚙️  回测配置:", "info", 5)
-            
-            # 调用真实的WorldQuant API
-            backtest_config = {
-                "universe": "TOP3000",
-                "start_date": "2020-01-01",
-                "end_date": "2024-12-31",
-                "frequency": "daily",
-                "region": "USA",
-                "neutralization": "SECTOR",
-                "decay": 20
-            }
-            
-            for key, value in backtest_config.items():
-                self.monitor.log(f"   {key}: {value}", "info", 5)
-            
-            self.monitor.log("⏳ 等待WorldQuant平台处理回测...", "info", 5)
-            self.monitor.log("💡 提示: 真实回测可能需要较长时间，请耐心等待", "info", 5)
+                    formula_result = self.alpha_engineer.optimize_with_feedback(
+                        strategy_analysis=strategy_analysis,
+                        feedback=optimization_feedback,
+                        previous_formula=previous_formula,
+                        previous_backtest=previous_backtest
+                    )
+                else:
+                    formula_result = self.alpha_engineer.generate_formula(strategy_analysis)
 
-            backtest_result = self.backtester.execute_backtest(
-                formula=formula_result['formula'],
-                backtest_config=backtest_config
-            )
+                if not formula_result.get("formula"):
+                    raise Exception("未能生成有效的Alpha公式")
 
-            if not backtest_result['success']:
-                raise Exception(f"回测失败: {backtest_result.get('error', '未知错误')}")
+                self.monitor.log(f"✨ Alpha公式生成成功: {formula_result['formula_name']}", "success", 4)
+                self.monitor.log(f"📝 公式内容: {formula_result['formula']}", "info", 4)
+                self.monitor.log(f"📊 使用字段: {', '.join(formula_result['fields_used'])}", "info", 4)
+                self.monitor.log(f"📖 公式说明: {formula_result.get('description', 'N/A')}", "info", 4)
+                self.monitor.log(f"📤 传递公式给回测师", "info", 4)
 
-            simulation_id = backtest_result.get('simulation_id')
-            self.monitor.log(f"✅ 回测任务已提交，ID: {simulation_id}", "success", 5)
-            self.monitor.log(f"🌍 在WorldQuant平台查看: https://platform.worldquantbrain.com/simulations/{simulation_id}", "info", 5)
+                step4_duration = time.time() - step4_start
+                self.monitor.update_agent_status(4, "completed", f"公式: {formula_result['formula_name']}")
 
-            # 显示回测结果
-            performance = backtest_result.get('performance', {})
-            self.monitor.log("📊 回测结果详细数据:", "info", 5)
-            self.monitor.log(f"  📈 年化收益率: {performance.get('annual_return', 0):.2%}", "info", 5)
-            self.monitor.log(f"  ⚡ 夏普比率: {performance.get('sharpe_ratio', 0):.2f}", "info", 5)
-            self.monitor.log(f"  📉 最大回撤: {performance.get('max_drawdown', 0):.2%}", "info", 5)
-            self.monitor.log(f"  📊 信息比率: {performance.get('information_ratio', 0):.2f}", "info", 5)
-            self.monitor.log(f"  🎯 胜率: {performance.get('win_rate', 0):.2%}", "info", 5)
-            self.monitor.log(f"  🔄 换手率: {performance.get('turnover', 0):.2%}", "info", 5)
-            self.monitor.log(f"📤 传递回测结果给评审员", "info", 5)
-            self.monitor.log(f"📦 数据包: 回测ID + 性能指标 + 原始数据", "info", 5)
+            except Exception as e:
+                self.monitor.update_agent_status(4, "failed", f"错误: {str(e)}")
+                raise
 
-            step5_duration = time.time() - step5_start
-            self.monitor.update_agent_status(5, "completed", f"夏普比率: {performance.get('sharpe_ratio', 0):.2f}")
+            # 步骤5: 测试员 - 回测执行
+            self.monitor.update_agent_status(5, "running", f"正在执行回测 (迭代 {iteration})...")
+            step5_start = time.time()
 
-        except Exception as e:
-            self.monitor.update_agent_status(5, "failed", f"错误: {str(e)}")
-            raise
+            try:
+                self.monitor.log("🌐 连接WorldQuant平台...", "info", 5)
 
-        # 步骤6: 评审官 - 评估质量
-        self.monitor.update_agent_status(6, "running", "正在评估回测结果...")
-        step6_start = time.time()
+                # 检查登录状态
+                self.monitor.log("🔑 检查登录状态...", "info", 5)
+                if not self.backtester.wq_client.session:
+                    self.monitor.log("⏳ 未登录，正在登录WorldQuant平台...", "info", 5)
+                    login_result = self.backtester.wq_client.login_sync()
+                    if not login_result['success']:
+                        raise Exception(f"登录失败: {login_result['error']}")
+                    self.monitor.log("✅ 登录成功", "success", 5)
+                else:
+                    self.monitor.log("✅ 已登录", "success", 5)
 
-        try:
-            self.monitor.log("🔍 分析回测结果，评估Alpha因子质量...", "info", 6)
-            self.monitor.log("📤 接收回测师的回测结果", "info", 6)
-            self.monitor.log("📤 接收原始策略逻辑", "info", 6)
-            self.monitor.log("📤 接收Alpha公式", "info", 6)
-            self.monitor.log("🤖 调用AI进行深度评估...", "info", 6)
-            self.monitor.log("⏳ 等待AI分析...", "info", 6)
-            
-            evaluation = self.critic.evaluate(
-                backtest_result=backtest_result,
-                original_logic=strategy_analysis['core_logic'],
-                formula=formula_result['formula']
-            )
+                # 验证公式
+                self.monitor.log("🔍 验证Alpha公式...", "info", 5)
+                validation = self.backtester.validate_formula(formula_result['formula'])
+                self.monitor.log(f"📊 字段验证结果: 共使用 {validation['total_used']} 个字段", "info", 5)
+                self.monitor.log(f"✅ 匹配字段: {', '.join(validation['matched_fields'][:5])}", "success", 5)
+                if validation['missing_count'] > 0:
+                    self.monitor.log(f"⚠️ 缺失字段: {', '.join(validation['missing_fields'][:5])}", "warning", 5)
+                else:
+                    self.monitor.log("✅ 所有字段验证通过", "success", 5)
 
-            self.monitor.log(f"✅ 评估完成: {evaluation['overall_rating']}", "success", 6)
-            self.monitor.log(f"🏆 综合评分: {evaluation['score']}/100", "info", 6)
-            self.monitor.log(f"💡 建议: {evaluation['recommendation']}", "info", 6)
+                # 提交回测任务
+                self.monitor.log("📤 提交回测任务到WorldQuant平台...", "info", 5)
+                self.monitor.log(f"⚙️  回测配置:", "info", 5)
 
-            if evaluation.get('strengths'):
-                self.monitor.log(f"✨ 优点:", "info", 6)
-                for i, strength in enumerate(evaluation['strengths'][:3], 1):
-                    self.monitor.log(f"   {i}. {strength}", "info", 6)
+                backtest_config = {
+                    "universe": "TOP3000",
+                    "start_date": "2020-01-01",
+                    "end_date": "2024-12-31",
+                    "frequency": "daily",
+                    "region": "USA",
+                    "neutralization": "SECTOR",
+                    "decay": 20
+                }
 
-            if evaluation.get('weaknesses'):
-                self.monitor.log(f"⚠️ 缺点:", "warning", 6)
-                for i, weakness in enumerate(evaluation['weaknesses'][:3], 1):
-                    self.monitor.log(f"   {i}. {weakness}", "warning", 6)
+                for key, value in backtest_config.items():
+                    self.monitor.log(f"   {key}: {value}", "info", 5)
 
-            if evaluation.get('optimization_suggestions'):
-                self.monitor.log(f"🔧 优化建议:", "info", 6)
-                for i, suggestion in enumerate(evaluation['optimization_suggestions'][:3], 1):
-                    self.monitor.log(f"   {i}. {suggestion}", "info", 6)
+                self.monitor.log("⏳ 等待WorldQuant平台处理回测...", "info", 5)
+                self.monitor.log("💡 提示: 真实回测可能需要较长时间，请耐心等待", "info", 5)
 
-            self.monitor.log(f"✅ 评估流程完成，生成最终报告", "success", 6)
+                backtest_result = self.backtester.execute_backtest(
+                    formula=formula_result['formula'],
+                    backtest_config=backtest_config
+                )
 
-            step6_duration = time.time() - step6_start
-            self.monitor.update_agent_status(6, "completed", f"评级: {evaluation['overall_rating']}")
+                if not backtest_result['success']:
+                    raise Exception(f"回测失败: {backtest_result.get('error', '未知错误')}")
 
-        except Exception as e:
-            self.monitor.update_agent_status(6, "failed", f"错误: {str(e)}")
-            raise
+                simulation_id = backtest_result.get('simulation_id')
+                self.monitor.log(f"✅ 回测任务已提交，ID: {simulation_id}", "success", 5)
+                self.monitor.log(f"🌍 在WorldQuant平台查看: https://platform.worldquantbrain.com/simulations/{simulation_id}", "info", 5)
+
+                # 显示回测结果（WorldQuant提交标准指标）
+                performance = backtest_result.get('performance', {})
+                self.monitor.log("📊 WorldQuant性能指标:", "info", 5)
+                self.monitor.log(f"  🎯 适配度: {performance.get('fitness', 0):.2f}", "info", 5)
+                self.monitor.log(f"  ⚡ 夏普比率: {performance.get('sharpe', 0):.2f}", "info", 5)
+                self.monitor.log(f"  🔄 换手率: {performance.get('turnover', 0):.2%}", "info", 5)
+                self.monitor.log(f"  💰 保证金: {performance.get('margin', 0):.2%}", "info", 5)
+                self.monitor.log(f"  📈 做多数量: {performance.get('longCount', 0)}", "info", 5)
+                self.monitor.log(f"  📉 做空数量: {performance.get('shortCount', 0)}", "info", 5)
+
+                step5_duration = time.time() - step5_start
+                self.monitor.update_agent_status(5, "completed", f"适配度: {performance.get('fitness', 0):.2f}")
+
+            except Exception as e:
+                self.monitor.update_agent_status(5, "failed", f"错误: {str(e)}")
+                raise
+
+            # 步骤6: 评审官 - 评估质量
+            self.monitor.update_agent_status(6, "running", f"正在评估回测结果 (迭代 {iteration})...")
+            step6_start = time.time()
+
+            try:
+                self.monitor.log("🔍 分析回测结果，评估Alpha因子质量...", "info", 6)
+                self.monitor.log("🤖 调用AI进行深度评估...", "info", 6)
+                self.monitor.log("⏳ 等待AI分析...", "info", 6)
+
+                evaluation = self.critic.evaluate(
+                    backtest_result=backtest_result,
+                    original_logic=strategy_analysis['core_logic'],
+                    formula=formula_result['formula']
+                )
+
+                self.monitor.log(f"✅ 评估完成: {evaluation['overall_rating']}", "success", 6)
+                self.monitor.log(f"🏆 综合评分: {evaluation['score']}/100", "info", 6)
+                self.monitor.log(f"💡 建议: {evaluation['recommendation']}", "info", 6)
+
+                if evaluation.get('strengths'):
+                    self.monitor.log(f"✨ 优点:", "info", 6)
+                    for i, strength in enumerate(evaluation['strengths'][:3], 1):
+                        self.monitor.log(f"   {i}. {strength}", "info", 6)
+
+                if evaluation.get('weaknesses'):
+                    self.monitor.log(f"⚠️ 缺点:", "warning", 6)
+                    for i, weakness in enumerate(evaluation['weaknesses'][:3], 1):
+                        self.monitor.log(f"   {i}. {weakness}", "warning", 6)
+
+                if evaluation.get('optimization_suggestions'):
+                    self.monitor.log(f"🔧 优化建议:", "info", 6)
+                    for i, suggestion in enumerate(evaluation['optimization_suggestions'][:3], 1):
+                        self.monitor.log(f"   {i}. {suggestion}", "info", 6)
+
+                step6_duration = time.time() - step6_start
+                self.monitor.update_agent_status(6, "completed", f"评级: {evaluation['overall_rating']}")
+
+                # 保存本次迭代结果
+                iteration_history.append({
+                    "iteration": iteration,
+                    "formula": formula_result,
+                    "backtest": backtest_result,
+                    "evaluation": evaluation
+                })
+
+                # 检查是否满足条件
+                if evaluation.get('is_valid', False):
+                    self.monitor.log(f"\n✅ ✨ 因子满足WorldQuant提交条件！迭代结束。", "success", 6)
+                    self.monitor.log(f"🎉 最佳因子: {formula_result['formula_name']}", "success", 6)
+                    self.monitor.log(f"📝 最佳公式: {formula_result['formula']}", "success", 6)
+                    break
+                else:
+                    self.monitor.log(f"\n⚠️ 因子未满足WorldQuant提交条件", "warning", 6)
+                    if iteration < self.max_iterations:
+                        self.monitor.log(f"🔄 准备进入下一轮迭代优化...", "info", 6)
+                        optimization_feedback = evaluation.get('optimization_suggestions', [])
+                    else:
+                        self.monitor.log(f"⏹️ 已达到最大迭代次数 ({self.max_iterations})，停止优化", "warning", 6)
+
+            except Exception as e:
+                self.monitor.update_agent_status(6, "failed", f"错误: {str(e)}")
+                raise
+
+        # 迭代循环结束
+        self.monitor.log("\n" + "=" * 80, "success")
+        self.monitor.log(f"🎯 迭代优化完成，共执行 {len(iteration_history)} 轮", "success")
+        self.monitor.log("=" * 80, "success")
+
+        # 选择最佳结果（最后一个满足条件的，或者最后一个）
+        best_result = iteration_history[-1] if iteration_history else None
 
         # 工作流完成
         self.monitor.log("=" * 80, "success")
         self.monitor.log("🎉 完整工作流执行成功！", "success")
 
         # 生成最终结果
-        final_result = {
-            "formula": formula_result['formula'],
-            "formula_name": formula_result['formula_name'],
-            "performance": backtest_result['performance'],
-            "evaluation": evaluation,
-            "is_valid": evaluation.get('is_valid', False)
-        }
+        if best_result:
+            final_result = {
+                "formula": best_result['formula']['formula'],
+                "formula_name": best_result['formula']['formula_name'],
+                "performance": best_result['backtest']['performance'],
+                "evaluation": best_result['evaluation'],
+                "is_valid": best_result['evaluation'].get('is_valid', False),
+                "total_iterations": len(iteration_history),
+                "iteration_history": iteration_history
+            }
+        else:
+            final_result = {
+                "formula": "",
+                "formula_name": "",
+                "performance": {},
+                "evaluation": {},
+                "is_valid": False,
+                "total_iterations": 0,
+                "iteration_history": []
+            }
 
         self.monitor.update_final_result(final_result)
 
@@ -762,12 +833,12 @@ def main():
         print(f"\n公式名称: {result['formula_name']}")
         print(f"Alpha公式: {result['formula']}")
         print(f"\n回测表现:")
-        print(f"  年化收益率: {result['performance']['annual_return']:.2%}")
-        print(f"  夏普比率: {result['performance']['sharpe_ratio']:.2f}")
-        print(f"  最大回撤: {result['performance']['max_drawdown']:.2%}")
-        print(f"  信息比率: {result['performance']['information_ratio']:.2f}")
-        print(f"  胜率: {result['performance']['win_rate']:.2%}")
+        print(f"  适配度: {result['performance']['fitness']:.2f}")
+        print(f"  夏普比率: {result['performance']['sharpe']:.2f}")
         print(f"  换手率: {result['performance']['turnover']:.2%}")
+        print(f"  保证金: {result['performance']['margin']:.2%}")
+        print(f"  做多数量: {result['performance']['longCount']}")
+        print(f"  做空数量: {result['performance']['shortCount']}")
         print(f"\n评估结果:")
         print(f"  综合评级: {result['evaluation']['overall_rating']}")
         print(f"  综合评分: {result['evaluation']['score']}/100")

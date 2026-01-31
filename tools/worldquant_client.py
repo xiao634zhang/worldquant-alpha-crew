@@ -562,10 +562,10 @@ class WorldQuantClient:
                     simulation_progress.raise_for_status()
 
                     retry_after = simulation_progress.headers.get("Retry-After", 0)
-                    if retry_after != "0" and int(retry_after) > 0:
+                    if retry_after != "0" and float(retry_after) > 0:
                         self.logger.info(f"回测进行中，等待 {retry_after} 秒...")
                         import time
-                        time.sleep(int(retry_after))
+                        time.sleep(float(retry_after))
                         retry_count += 1
                         continue
 
@@ -575,6 +575,10 @@ class WorldQuantClient:
                     
                     if status == "COMPLETE":
                         self.logger.info(f"回测完成: {progress_url}")
+                        # 额外等待30秒，确保performance数据完全计算完成
+                        import time
+                        self.logger.info("等待performance数据计算完成（30秒）...")
+                        time.sleep(30)
                         return {
                             "success": True,
                             "data": progress_result,
@@ -670,6 +674,58 @@ class WorldQuantClient:
             }
         except Exception as e:
             self.logger.error(f"获取回测结果异常: {str(e)}")
+            return {
+                "success": False,
+                "error": str(e)
+            }
+
+    def get_alpha_details_sync(self, alpha_id: str) -> Dict[str, Any]:
+        """
+        同步获取Alpha详情（包含WorldQuant真实性能指标）
+        
+        Args:
+            alpha_id: Alpha ID
+            
+        Returns:
+            Alpha详情数据，包含is对象中的性能指标
+        """
+        import requests
+    
+        try:
+            # 确保已登录
+            login_result = self.login_sync()
+            if not login_result["success"]:
+                return {
+                    "success": False,
+                    "error": "登录失败"
+                }
+    
+            self.logger.info(f"获取Alpha详情，ID: {alpha_id}")
+    
+            # 使用正确的端点：/alphas/{alpha_id}
+            response = self.session.get(
+                f"{self.base_url}/alphas/{alpha_id}"
+            )
+            response.raise_for_status()
+    
+            result = response.json()
+            self.logger.info(f"Alpha详情获取成功")
+    
+            return {
+                "success": True,
+                "data": result,
+                "raw": result
+            }
+    
+        except requests.exceptions.HTTPError as e:
+            self.logger.error(f"获取Alpha详情失败: {e.response.status_code} - {e.response.text}")
+            return {
+                "success": False,
+                "error": f"HTTP错误: {e.response.status_code}",
+                "detail": e.response.text
+            }
+        except Exception as e:
+            self.logger.error(f"获取Alpha详情异常: {str(e)}")
             return {
                 "success": False,
                 "error": str(e)

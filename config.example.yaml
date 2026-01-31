@@ -1,0 +1,91 @@
+# Alpha因子研究与回测系统配置文件示例
+# 复制此文件为 config.yaml 并填入你的真实配置
+
+# WorldQuant平台配置
+worldquant:
+  base_url: "https://api.worldquantbrain.com"
+  platform_url: "https://platform.worldquantbrain.com"
+  timeout: 30
+  retry_times: 3
+  retry_delay: 2
+  # 登录凭据
+  username: "YOUR_WORLDQUANT_EMAIL"
+  password: "YOUR_WORLDQUANT_PASSWORD"
+
+# AI模型配置
+ai:
+  # DeepSeek配置
+  api_key: "YOUR_DEEPSEEK_API_KEY"
+  base_url: "https://api.deepseek.com/v1"
+  model: "deepseek-chat"
+  temperature: 0.1
+  max_tokens: 2000
+  timeout: 30
+  max_retries: 3
+  retry_delay: 2
+
+  # Qwen配置（支持图片识别）
+  qwen:
+    api_key: "YOUR_QWEN_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-plus"
+    temperature: 0.1
+    max_tokens: 2000
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/alpha_research.log"
+  max_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+# 研报爬取配置
+crawler:
+  timeout: 30
+  retry_times: 3
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  delay_between_requests: 2
+
+# 回测配置
+backtest:
+  default_universe: "all"
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  frequency: "daily"
+  benchmark: "000300.SH"
+
+  # WorldQuant提交条件标准
+  submission_criteria:
+    fitness: 1.0                    # 适配度 ≥1.0
+    sharpe_ratio: 1.25              # 夏普比率 ≥1.25
+    turnover_min: 0.01              # 换手率 ≥1%
+    turnover_max: 0.70              # 换手率 ≤70%
+    max_weight: 0.10                # 最大股票权重 <10%
+    correlation_threshold: 0.7      # 与现有因子相关性 <0.7
+
+  # WorldQuant回测settings配置
+  settings:
+    instrumentType: "EQUITY"        # 证券类型（固定）
+    region: "USA"                   # 区域：USA/CHN/HKG/JPN/EUR/ASI/GLB等
+    universe: "TOP3000"             # 股票池：TOP3000/TOP1000/TOP500/TOP200/ALL等
+    delay: 1                        # 延迟：1(D1,使用昨日数据) 或 0(D0,使用当日估算)
+    decay: 20                       # 衰减：正整数，如4, 5, 10, 20等（影响持仓时间和换手率）
+    neutralization: "SECTOR"        # 中性化：MARKET/INDUSTRY/SUBINDUSTRY/SECTOR/NONE
+    truncation: 0.08                # 截断：小数，如0.01(1%), 0.08(8%)（TOP3000常用0.01）
+    pasteurization: "ON"            # 巴氏处理：ON/OFF
+    testPeriod: "P2Y"               # 测试周期：P0Y(样本内)/P1Y/P2Y/P3Y(样本外)
+    unitHandling: "VERIFY"          # 单位处理：VERIFY(建议开启)
+    nanHandling: "ON"               # 空值处理：ON(自动替换)/OFF(保留空值)
+    language: "FASTEXPR"            # 表达式语言：FASTEXPR
+    visualization: false            # 可视化：false
+
+  # 网格搜索参数范围（用于自动优化）
+  grid_search:
+    enabled: true
+    decay: [5, 10, 15, 20, 25, 30]          # 衰减参数搜索范围
+    neutralization: ["MARKET", "INDUSTRY", "SUBINDUSTRY", "SECTOR"]  # 中性化搜索范围
+    truncation: [0.01, 0.05, 0.08, 0.10]    # 截断参数搜索范围
+    max_iterations: 10                      # 最大迭代次数
+    improvement_threshold: 0.05            # 改进阈值（5%）
